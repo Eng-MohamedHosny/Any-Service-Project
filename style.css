@@ -1,0 +1,659 @@
+/* CSS Reset */
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+	margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		interpolate-size: allow-keywords;
+	}
+}
+
+body {
+	/* 4. Add accessible line-height */
+	line-height: 1.5;
+	/* 5. Improve text rendering */
+	-webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+	text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+	isolation: isolate;
+}
+
+html {
+	font-size: 62.5%;
+	font-family: var(--font-family-sans);
+}
+
+/* Fonts */
+@font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/alfont_com_AlFont_com_SuisseIntl-Bold.woff2") format("woff2");
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 100 - Thin */
+@font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/suisse-intl-100-w250.ttf") format("truetype");
+	font-weight: 100;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 200 - Extra Light */
+@font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/suisse-intl-200-w275.ttf") format("truetype");
+	font-weight: 200;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 300 - Light */
+@font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/suisse-intl-300-light.ttf") format("truetype");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 400 - Regular */
+@font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/suisse-intl-400-regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 500 - Medium */
+@font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/suisse-intl-500-medium.ttf") format("truetype");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 600 - SemiBold */
+@font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/suisse-intl-600-semibold.ttf") format("truetype");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 700 - Bold */
+/* @font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/suisse-intl-700-bold.ttf") format("truetype");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+} */
+
+/* 800 - Heavy */
+@font-face {
+	font-family: "Suisse Intl";
+	src: url("fonts/suisse-intl-800-heavy.ttf") format("truetype");
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+.ibm-plex-sans-arabic-thin {
+	font-family: "IBM Plex Sans Arabic", sans-serif;
+	font-weight: 100;
+	font-style: normal;
+}
+
+.ibm-plex-sans-arabic-extralight {
+	font-family: "IBM Plex Sans Arabic", sans-serif;
+	font-weight: 200;
+	font-style: normal;
+}
+
+.ibm-plex-sans-arabic-light {
+	font-family: "IBM Plex Sans Arabic", sans-serif;
+	font-weight: 300;
+	font-style: normal;
+}
+
+.ibm-plex-sans-arabic-regular {
+	font-family: "IBM Plex Sans Arabic", sans-serif;
+	font-weight: 400;
+	font-style: normal;
+}
+
+.ibm-plex-sans-arabic-medium {
+	font-family: "IBM Plex Sans Arabic", sans-serif;
+	font-weight: 500;
+	font-style: normal;
+}
+
+.ibm-plex-sans-arabic-semibold {
+	font-family: "IBM Plex Sans Arabic", sans-serif;
+	font-weight: 600;
+	font-style: normal;
+}
+
+.ibm-plex-sans-arabic-bold {
+	font-family: "IBM Plex Sans Arabic", sans-serif;
+	font-weight: 700;
+	font-style: normal;
+}
+
+:root {
+	--main-color: #156e57;
+	--font-suisse: "Suisse Intl";
+	--font-ibm-plex: "IBM Plex Sans Arabic";
+	--secondary-color: #8e9093;
+}
+html {
+	font-size: 62.5%;
+}
+
+body {
+	font-family: var(--font-ibm-plex);
+	margin: 0;
+	padding: 0;
+	background-color: #ffffff;
+}
+
+.hero-card {
+	background-color: #f5f6f6;
+	border-radius: 2.4rem;
+	margin: 2.4rem;
+	padding-bottom: 6rem;
+	border: 1px solid #eef0f2;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+	overflow: hidden;
+}
+
+h1,
+h2,
+h3 {
+	font-family: "Suisse Intl", "IBM Plex Sans Arabic", sans-serif;
+	font-weight: bold;
+}
+
+.logo {
+	width: 150px;
+}
+
+nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 20px 136px;
+	height: 6.4rem;
+	margin-top: 2rem;
+}
+
+.nav-wrapper {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.6rem;
+}
+
+nav ul {
+	display: flex;
+	list-style: none;
+	gap: 30px;
+	margin: 0;
+	padding: 0;
+}
+
+nav ul li a {
+	text-decoration: none;
+	color: rgb(66, 66, 66);
+	font-weight: 500;
+	transition: color 0.3s ease;
+	font-size: 1.6rem;
+}
+
+nav ul li a.active {
+	color: var(--main-color);
+	font-weight: 600;
+	font-size: 1.6rem;
+	text-decoration: none;
+	padding-bottom: 6px;
+	border-bottom: 2px solid var(--main-color);
+}
+
+nav ul li a:not(.active):hover {
+	color: var(--main-color);
+	text-decoration: underline;
+}
+
+#btn-lang {
+	padding: 10px 20px;
+	border: none;
+	border-radius: 5px;
+	background: transparent;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 1.4rem;
+	font-weight: 500;
+	display: flex;
+	gap: 0.8rem;
+}
+#btn-lang svg {
+	width: 28px;
+	height: 20px;
+}
+
+main {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	margin-inline: 20rem;
+}
+/* Section 1 */
+.section--1 {
+	width: 100%;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	flex-direction: row;
+	padding-top: 7.2rem;
+}
+.phone-img {
+	width: 80rem;
+	align-self: flex-end;
+	margin-bottom: -6rem;
+}
+.section--1 .content > h3 {
+	color: var(--main-color);
+	font-size: 2rem;
+	font-weight: 700;
+	font-family: var(--font-suisse);
+	line-height: 4.8rem;
+}
+.section--1 .content > h1 {
+	font-weight: 500;
+	font-family: var(--font-suisse);
+	font-size: 4.8rem;
+	line-height: 6rem;
+	margin-block: 1.6rem;
+	font-weight: 600;
+}
+.section--1 .content > p {
+	color: #76797c;
+	font-size: 1.8rem;
+	line-height: 3rem;
+	font-weight: 500;
+}
+
+.tags {
+	display: flex;
+	gap: 1.6rem;
+	margin-block: 3.2rem;
+}
+.tag {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	width: 20rem;
+	height: 7rem;
+	background-color: #fefefe;
+	border-radius: 1.2rem;
+	gap: 1.6rem;
+	border: 2px solid #edeeee;
+}
+.tag .image {
+	border-radius: 50%;
+	background-color: #f5f4f1;
+	width: 5rem;
+	height: 5rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-right: 1.2rem;
+}
+.tag .image img {
+	width: 3rem;
+	height: 3rem;
+}
+.tag .tag-content h4 {
+	font-family: var(--font-suisse);
+	font-size: 14px;
+	margin-bottom: 4px;
+	font-weight: 700;
+}
+
+.tag .tag-content p {
+	font-family: var(--font-suisse);
+	color: var(--secondary-color);
+	font-size: 1.2rem;
+	font-weight: 700;
+}
+
+.statistics {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	margin-block: 4rem;
+}
+
+.stat {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding-inline: 1.6rem;
+}
+
+.stat:not(:last-child) {
+	border-inline-end: 1px solid #e5e7eb;
+}
+
+.stat h4 {
+	font-size: 3.2rem;
+	font-weight: 700;
+	color: var(--main-color);
+	margin-bottom: 0.8rem;
+	line-height: 1;
+}
+
+.stat p {
+	font-size: 1.5rem;
+	font-weight: 600;
+	color: var(--secondary-color);
+	margin: 0;
+	line-height: 1.4;
+}
+
+.rating-value {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem;
+	margin-bottom: 0.8rem;
+}
+
+.rating-value h4 {
+	margin-bottom: 0;
+}
+
+.rating-value img {
+	width: 2.2rem;
+	height: 2.2rem;
+}
+
+.call-to-action-btns {
+	display: flex;
+	gap: 2.4rem;
+	justify-content: center;
+	margin-block: 1.6rem;
+}
+.CTA {
+	width: 22.6rem;
+	height: 4.4rem;
+	border-radius: 8px;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--font-ibm-plex);
+	font-weight: 500;
+	font-size: 1.5rem;
+	gap: 1.6rem;
+	cursor: pointer;
+}
+#btn-provide-service {
+	background-color: #ffffff;
+	color: #1e293b;
+	border: 1px solid #edeeee;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease;
+}
+#btn-provide-service:hover {
+	background-color: #f8fafc;
+	border-color: #cbd5e1;
+}
+#btn-book-service {
+	background-color: #16705a;
+	color: white;
+	transition: background-color 0.2s ease;
+}
+#btn-book-service:hover {
+	background-color: #115745;
+}
+
+#btn-book-service svg {
+	fill: white;
+}
+.CTA img,
+.CTA svg {
+	width: 2rem;
+	height: 2rem;
+}
+.download-part {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1.6rem;
+}
+.download-part > p {
+	font-size: 1.6rem;
+	font-family: var(--font-ibm-plex);
+	color: var(--secondary-color);
+	font-weight: 600;
+}
+.download-part .download-links {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: row;
+	gap: 1.6rem;
+}
+
+/* Services Carousel Section */
+.services-carousel-section {
+	width: 100%;
+	margin-top: 8rem;
+	margin-bottom: 8rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.section-title {
+	font-family: var(--font-suisse);
+	font-size: 2.8rem;
+	font-weight: 700;
+	color: #1e293b;
+	margin-bottom: 3.2rem;
+}
+
+.carousel-wrapper {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	max-width: 1200px;
+	position: relative;
+	gap: 1.6rem;
+	padding: 0 2rem;
+}
+
+.carousel-btn {
+	background-color: #ffffff;
+	border: 1px solid #eef0f2;
+	border-radius: 50%;
+	width: 4.8rem;
+	height: 4.8rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	z-index: 10;
+	transition: all 0.2s ease;
+	flex-shrink: 0;
+}
+
+.carousel-btn:hover {
+	background-color: #f8fafc;
+	border-color: #cbd5e1;
+}
+
+.carousel-btn svg {
+	width: 2.4rem;
+	height: 2.4rem;
+	stroke: #1e293b;
+}
+
+.carousel-track {
+	display: flex;
+	gap: 2.4rem;
+	overflow-x: auto;
+	scroll-behavior: smooth;
+	padding: 2.4rem 0;
+	/* Hide scrollbar */
+	scrollbar-width: none; /* Firefox */
+	width: 100%;
+}
+
+.carousel-track::-webkit-scrollbar {
+	display: none; /* Safari and Chrome */
+}
+
+.service-card {
+	flex: 0 0 auto;
+	width: 18rem;
+	height: 20rem;
+	background-color: #ffffff;
+	border: 1px solid #eef0f2;
+	border-radius: 1.6rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 1.6rem;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	opacity: 0.5; /* Unselected state */
+	transform: scale(0.95);
+}
+
+.service-card.selected {
+	opacity: 1;
+	transform: scale(1.05);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	border-color: var(--main-color);
+}
+
+.img-placeholder {
+	width: 10rem;
+	height: 10rem;
+	background-color: #f5f6f6;
+	border-radius: 50%;
+	margin-bottom: 1.6rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.service-card h3 {
+	font-family: var(--font-suisse);
+	font-size: 1.6rem;
+	font-weight: 700;
+	color: #1e293b;
+	text-align: center;
+	margin: 0;
+}
+
+.view-all-btn {
+	margin-top: 4.8rem;
+	background-color: transparent;
+	color: var(--main-color);
+	border: 1px solid var(--main-color);
+	border-radius: 0.8rem;
+	padding: 1.2rem 2.4rem;
+	font-family: var(--font-ibm-plex);
+	font-size: 1.6rem;
+	font-weight: 600;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+	transition: all 0.2s ease;
+}
+
+.view-all-btn:hover {
+	background-color: #f0fdf4;
+}
+
+.view-all-btn svg {
+	width: 2rem;
+	height: 2rem;
+	stroke: var(--main-color);
+}
