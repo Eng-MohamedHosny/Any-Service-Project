@@ -1,0 +1,171 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('services-track');
+    const leftBtn = document.querySelector('.left-btn');
+    const rightBtn = document.querySelector('.right-btn');
+    let cards = document.querySelectorAll('.service-card');
+
+    if (!track || !leftBtn || !rightBtn || cards.length === 0) return;
+
+    // 1. Clone cards to create an infinite 360 loop
+    const originalCards = Array.from(cards);
+    const numCards = originalCards.length;
+
+    // Append clones (visually to the left in RTL)
+    originalCards.forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.classList.add('clone');
+        track.appendChild(clone);
+    });
+
+    // Prepend clones (visually to the right in RTL)
+    // We append them in reverse so prepend maintains original visual order
+    originalCards.slice().reverse().forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.classList.add('clone');
+        track.prepend(clone);
+    });
+
+    // Update NodeList after DOM manipulation
+    cards = document.querySelectorAll('.service-card');
+
+    // 2. Setup Dimensions
+    const gap = parseInt(window.getComputedStyle(track).gap) || 24;
+    const scrollAmount = originalCards[0].offsetWidth + gap;
+
+    // 3. Initial Centering (Jump to the first original card silently)
+    setTimeout(() => {
+        track.style.scrollBehavior = 'auto';
+        track.style.scrollSnapType = 'none';
+        
+        // Index of the first original card is exactly `numCards`
+        const targetCard = cards[numCards];
+        track.scrollLeft = targetCard.offsetLeft - track.clientWidth / 2 + targetCard.offsetWidth / 2;
+        
+        void track.offsetWidth; // Force reflow
+        
+        track.style.scrollBehavior = 'smooth';
+        track.style.scrollSnapType = 'x mandatory';
+        
+        updateSelectedCard();
+    }, 50);
+
+    // 4. Auto-Scroll Logic
+    let autoScrollInterval;
+
+    function startAutoScroll() {
+        autoScrollInterval = setInterval(() => {
+            track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        }, 2500); 
+    }
+
+    function stopAutoScroll() {
+        clearInterval(autoScrollInterval);
+    }
+
+    startAutoScroll();
+
+    // Pause on Interaction
+    track.addEventListener('mouseenter', stopAutoScroll);
+    track.addEventListener('mouseleave', startAutoScroll);
+    track.addEventListener('touchstart', stopAutoScroll, { passive: true });
+    track.addEventListener('touchend', startAutoScroll);
+
+    rightBtn.addEventListener('click', () => {
+        track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        stopAutoScroll();
+        startAutoScroll();
+    });
+
+    leftBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        stopAutoScroll();
+        startAutoScroll();
+    });
+
+    // 5. Infinite Loop Check on Scroll
+    let isJumping = false;
+
+    track.addEventListener('scroll', () => {
+        if (isJumping) return;
+        requestAnimationFrame(updateSelectedCard);
+    });
+
+    function updateSelectedCard() {
+        if (isJumping) return;
+        
+        const trackCenter = track.getBoundingClientRect().left + track.getBoundingClientRect().width / 2;
+        let closestCard = null;
+        let minDistance = Infinity;
+        let closestIndex = 0;
+
+        cards.forEach((card, index) => {
+            const cardRect = card.getBoundingClientRect();
+            const cardCenter = cardRect.left + cardRect.width / 2;
+            const distance = Math.abs(trackCenter - cardCenter);
+
+            if (distance < minDistance) {
+                minDistance = distance;
+                closestCard = card;
+                closestIndex = index;
+            }
+        });
+
+        cards.forEach(card => card.classList.remove('selected'));
+        if (closestCard) {
+            closestCard.classList.add('selected');
+
+            // 6. Silent Jump Logic
+            // If we are deep enough in the prepended clones (left edge in LTR, right edge in RTL)
+            if (closestIndex <= 1) {
+                jumpToCard(closestIndex + numCards);
+            } 
+            // If we are deep enough in the appended clones (right edge in LTR, left edge in RTL)
+            else if (closestIndex >= numCards * 2 + 1) {
+                jumpToCard(closestIndex - numCards);
+            }
+        }
+    }
+
+    function jumpToCard(targetIndex) {
+        isJumping = true;
+        track.style.scrollBehavior = 'auto';
+        track.style.scrollSnapType = 'none';
+
+        const targetCard = cards[targetIndex];
+        const currentCard = document.querySelector('.service-card.selected');
+        
+        const delta = targetCard.offsetLeft - currentCard.offsetLeft;
+        track.scrollLeft += delta;
+
+        void track.offsetWidth; // Force reflow
+
+        targetCard.classList.add('selected');
+        currentCard.classList.remove('selected');
+
+        track.style.scrollBehavior = 'smooth';
+        track.style.scrollSnapType = 'x mandatory';
+        
+        setTimeout(() => {
+            isJumping = false;
+        }, 50);
+    }
+
+    // Reveal Animations on Scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        root: null,
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+    });
+
+    revealElements.forEach(el => {
+        revealObserver.observe(el);
+    });
+});
