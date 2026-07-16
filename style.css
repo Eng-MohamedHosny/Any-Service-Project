@@ -1148,3 +1148,265 @@ main {
 	opacity: 1;
 	transform: translateY(0);
 }
+
+/* Footer Wrapper */
+.footer-wrapper {
+    position: relative;
+    border: 3px solid #1a1d1f;
+    border-radius: 2.4rem;
+    margin: 12rem 2rem 4rem 2rem;
+    overflow: visible;
+    background-color: #1a1d1f;
+}
+
+/* App Download Banner (Top Half) */
+.app-download-banner {
+    position: relative;
+    width: 100%;
+    min-height: 36rem;
+    background-color: #e5f7ed; /* Light green from reference */
+    border-top-left-radius: 2.1rem;
+    border-top-right-radius: 2.1rem;
+    border-bottom: 3px solid #1a1d1f;
+}
+
+.banner-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    opacity: 1; /* Keep it solid so it doesn't look like two layers */
+    z-index: 1;
+    border-top-left-radius: 2.1rem;
+    border-top-right-radius: 2.1rem;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8rem;
+    height: 100%;
+}
+
+.download-text {
+    flex: 1;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 6.4rem;
+    padding-bottom: 6.4rem;
+}
+
+.download-text h2 {
+    font-family: var(--font-suisse);
+    font-size: 4.8rem;
+    color: #1a1d1f;
+    margin-bottom: 1.6rem;
+}
+
+.download-text p {
+    font-size: 2rem;
+    color: #475569;
+    margin-bottom: 4.8rem;
+}
+
+.store-buttons {
+    display: flex;
+    gap: 1.6rem;
+    justify-content: flex-start; /* Right aligned in RTL */
+}
+
+.store-buttons a img {
+    height: 4.8rem;
+    transition: transform 0.2s ease;
+}
+
+.store-buttons a:hover img {
+    transform: translateY(-3px);
+}
+
+.phone-container {
+    position: absolute;
+    left: 8rem;
+    bottom: -6rem; /* Sticking into the footer */
+    height: calc(100% + 12rem); /* Sticking out of the top and bottom */
+    z-index: 3;
+    pointer-events: none;
+}
+
+.footer-phone-img {
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(-10px 20px 30px rgba(0,0,0,0.15));
+}
+
+/* Main Footer (Bottom Half) */
+.main-footer {
+    background-color: #1a1d1f;
+    color: #ffffff;
+    border-bottom-left-radius: 2.1rem;
+    border-bottom-right-radius: 2.1rem;
+    padding: 6.4rem 4.8rem 3.2rem 4.8rem;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 4.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo-col {
+    flex: 1;
+    text-align: right;
+}
+
+.footer-logo {
+    height: 4.8rem;
+    margin-bottom: 2.4rem;
+    filter: brightness(0) invert(1); /* make logo white if it's dark by default */
+}
+
+.footer-logo-col p {
+    color: #94a3b8;
+    font-size: 1.4rem;
+    line-height: 1.8;
+}
+
+.footer-links-col {
+    flex: 1;
+    text-align: right;
+    padding-right: 4.8rem;
+}
+
+.footer-links-col h3 {
+    font-family: var(--font-suisse);
+    font-size: 1.8rem;
+    margin-bottom: 2.4rem;
+    color: #55e8a5; /* Bright green for titles in footer */
+}
+
+.footer-links-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links-col ul li {
+    margin-bottom: 1.6rem;
+}
+
+.footer-links-col ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links-col ul li a:hover {
+    color: #ffffff;
+}
+
+.footer-spacer {
+    flex: 1;
+}
+
+.footer-middle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3.2rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.security-badges {
+    display: flex;
+    gap: 3.2rem;
+    justify-content: flex-end;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    color: #cbd5e1;
+    font-size: 1.4rem;
+}
+
+.badge svg {
+    width: 2.4rem;
+    height: 2.4rem;
+    stroke: #55e8a5; /* Bright green */
+}
+
+.social-links {
+    display: flex;
+    gap: 1.6rem;
+    justify-content: flex-start;
+}
+
+.social-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cbd5e1;
+    transition: all 0.2s ease;
+}
+
+.social-icon svg {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+.social-icon:hover {
+    border-color: #55e8a5;
+    color: #ffffff;
+}
+
+.social-icon.whatsapp-icon {
+    background-color: #22c55e;
+    border-color: #22c55e;
+    color: #ffffff;
+}
+
+.social-icon.call-icon {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #1a1d1f;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 3.2rem;
+    color: #94a3b8;
+    font-size: 1.4rem;
+}
+
+.legal-links {
+    display: flex;
+    gap: 2.4rem;
+}
+
+.legal-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.legal-links a:hover {
+    color: #ffffff;
+}
