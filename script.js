@@ -168,4 +168,48 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach(el => {
         revealObserver.observe(el);
     });
+    // Testimonials Slider Logic
+    const tTrack = document.getElementById('testimonials-track');
+    const tPrevBtn = document.querySelector('.testimonials-section .prev-btn');
+    const tNextBtn = document.querySelector('.testimonials-section .next-btn');
+    const tCards = document.querySelectorAll('.testimonial-card');
+    const tDots = document.querySelectorAll('.slider-dots .dot');
+
+    if (tTrack && tPrevBtn && tNextBtn && tCards.length > 0) {
+        const getTScrollAmount = () => {
+            const gap = parseInt(window.getComputedStyle(tTrack).gap) || 24;
+            return tCards[0].offsetWidth + gap;
+        };
+
+        tNextBtn.addEventListener('click', () => {
+            tTrack.scrollBy({ left: -getTScrollAmount(), behavior: 'smooth' }); // Negative goes left (forward in RTL)
+        });
+
+        tPrevBtn.addEventListener('click', () => {
+            tTrack.scrollBy({ left: getTScrollAmount(), behavior: 'smooth' }); // Positive goes right (backward in RTL)
+        });
+
+        tTrack.addEventListener('scroll', () => {
+            const maxScrollLeft = tTrack.scrollWidth - tTrack.clientWidth;
+            if (maxScrollLeft <= 0) return;
+            const scrollPercent = Math.abs(tTrack.scrollLeft) / maxScrollLeft;
+            const index = Math.min(Math.round(scrollPercent * (tDots.length - 1)), tDots.length - 1);
+            
+            tDots.forEach(dot => dot.classList.remove('active'));
+            if(tDots[index]) tDots[index].classList.add('active');
+        });
+
+        tDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const maxScrollLeft = tTrack.scrollWidth - tTrack.clientWidth;
+                // In standard RTL, scrollLeft is negative
+                const isRTLNative = window.getComputedStyle(tTrack).direction === 'rtl';
+                let targetScroll = maxScrollLeft * (index / (tDots.length - 1));
+                if (isRTLNative && tTrack.scrollLeft <= 0) {
+                     targetScroll = -targetScroll;
+                }
+                tTrack.scrollTo({ left: targetScroll, behavior: 'smooth' });
+            });
+        });
+    }
 });
