@@ -294,11 +294,12 @@ nav.floating .logo {
 .nav-wrapper {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: flex-start;
 	gap: 1.6rem;
+	width: 100%;
 }
 
-nav ul {
+nav ul.nav-links {
 	display: flex;
 	list-style: none;
 	gap: 30px;
@@ -629,201 +630,6 @@ main {
 }
 
 .service-card {
-	flex: 0 0 auto;
-	width: 18rem;
-	height: 20rem;
-	background-color: #ffffff;
-	border: 1px solid #eef0f2;
-	border-radius: 1.6rem;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	padding: 1.6rem;
-	transition: all 0.3s ease;
-	cursor: pointer;
-	opacity: 0.8; /* Unselected state more visible */
-	transform: scale(0.95);
-	scroll-snap-align: center;
-}
-
-.service-card.selected {
-	opacity: 1;
-	transform: scale(1.05);
-	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-	border-color: var(--main-color);
-}
-
-.img-placeholder {
-	width: 13rem;
-	height: 12rem;
-	background-color: #f5f6f6;
-	border-radius: 1.6rem;
-	margin-bottom: 1.6rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden;
-}
-
-.img-placeholder img {
-	width: 10rem;
-	height: 10rem;
-	object-fit: contain;
-}
-
-.service-card h3 {
-	font-family: var(--font-suisse);
-	font-size: 1.6rem;
-	font-weight: 700;
-	color: #1e293b;
-	text-align: center;
-	margin: 0;
-}
-
-.view-all-btn {
-	margin-top: 4.8rem;
-	background-color: transparent;
-	color: var(--main-color);
-	border: 1px solid var(--main-color);
-	border-radius: 0.8rem;
-	padding: 1.2rem 2.4rem;
-	font-family: var(--font-ibm-plex);
-	font-size: 1.6rem;
-	font-weight: 600;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	gap: 0.8rem;
-	transition: all 0.2s ease;
-}
-
-.view-all-btn:hover {
-	background-color: #f0fdf4;
-}
-
-.view-all-btn svg {
-	width: 2rem;
-	height: 2rem;
-	stroke: var(--main-color);
-}
-
-/* Why Us Section */
-.why-us-section {
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	margin-top: 8rem;
-	margin-bottom: 8rem;
-	padding: 0 2rem;
-}
-
-.why-us-grid {
-	max-width: 1200px;
-	width: 100%;
-	border: 1px solid #eef0f2;
-	border-radius: 1.6rem;
-	overflow: hidden;
-	background-color: #fafafa;
-}
-
-.why-row {
-	display: flex;
-	border-bottom: 1px solid #eef0f2;
-}
-
-.why-row:last-child {
-	border-bottom: none;
-}
-
-.why-row.reverse {
-	flex-direction: row-reverse;
-}
-
-.why-content {
-	flex: 0 0 50%;
-	width: 50%;
-	padding: 6.4rem;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	border-left: 1px solid #eef0f2;
-}
-
-.why-row.reverse .why-content {
-	border-left: none;
-	border-right: 1px solid #eef0f2;
-}
-
-.why-image {
-	flex: 0 0 50%;
-	width: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 4.8rem;
-	background-color: #f5f6f6;
-}
-
-.why-row.reverse .why-image {
-	background-color: #ffffff;
-}
-
-.why-image img {
-	max-width: 100%;
-	max-height: 40rem;
-	object-fit: contain;
-}
-
-.why-icon {
-	width: 6.4rem;
-	height: 6.4rem;
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	margin-bottom: 2.4rem;
-}
-
-.why-icon svg {
-	width: 3.2rem;
-	height: 3.2rem;
-}
-
-.why-content h3 {
-	font-family: var(--font-suisse);
-	font-size: 2.4rem;
-	font-weight: 700;
-	color: #1e293b;
-	margin-bottom: 1.6rem;
-}
-
-.why-content p {
-	font-family: var(--font-ibm-plex);
-	font-size: 1.6rem;
-	line-height: 1.8;
-	color: #64748b;
-	font-weight: 500;
-}
-
-/* Payment Methods Grid */
-.payment-methods-grid {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 2.4rem;
-	width: 100%;
-	max-width: 40rem;
-}
-
-.payment-card {
-	background-color: #ffffff;
-	border: 1px solid #eef0f2;
-	border-radius: 1.6rem;
-	padding: 2.4rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
 	flex: 0 0 auto;
 	width: 18rem;
 	height: 20rem;
@@ -1796,6 +1602,11 @@ main {
 	display: none;
 }
 
+/* Mobile dropdown menu — hidden by default at all sizes */
+.mobile-nav-menu {
+	display: none;
+}
+
 /* =========================================
    Responsive Design (Media Queries)
    ========================================= */
@@ -1867,20 +1678,19 @@ main {
 	.hero-card {
 		margin: 1.2rem;
 		padding-bottom: 3.2rem;
+		overflow: visible;
 	}
 	
 	/* Navbar & Mobile Menu */
 	nav {
-		padding: 1.6rem 2rem;
-		flex-wrap: wrap;
-		position: relative;
+		padding: 1.2rem 1.6rem;
 		height: auto;
 	}
 	nav .logo, nav.floating .logo {
 		width: 100px;
 	}
 	nav.floating {
-		padding: 1.6rem 2.4rem;
+		padding: 1.2rem 1.6rem;
 		width: calc(100% - 3.2rem);
 		height: auto;
 	}
@@ -1890,8 +1700,11 @@ main {
 		justify-content: space-between;
 		align-items: center;
 	}
+	/* Show burger button on mobile */
 	.mobile-menu-btn {
-		display: block;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		background: none;
 		border: none;
 		cursor: pointer;
@@ -1902,26 +1715,60 @@ main {
 		width: 2.8rem;
 		height: 2.8rem;
 	}
+	/* Hide the desktop nav-links on mobile */
 	.nav-links {
-		display: none;
-		width: 100%;
-		flex-direction: column;
-		gap: 1.6rem;
-		padding: 2.4rem 0;
-		background: #ffffff;
-		position: absolute;
-		top: 100%;
-		left: 0;
-		border-radius: 1.6rem;
-		box-shadow: 0 10px 24px rgba(0,0,0,0.05);
-		z-index: 1000;
-		text-align: center;
+		display: none !important;
 	}
-	.nav-links.active {
-		display: flex;
+	/* Mobile dropdown: fixed position, shown with .open class */
+	.mobile-nav-menu.open {
+		display: block;
+		position: fixed;
+		top: 5rem;
+		left: 1rem;
+		right: 1rem;
+		background: #ffffff;
+		border-radius: 1.6rem;
+		box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+		border: 1px solid #eef0f2;
+		z-index: 99999;
+		overflow: hidden;
+		animation: slideDown 0.25s ease-out forwards;
+	}
+	@keyframes slideDown {
+		from {
+			opacity: 0;
+			transform: translateY(-1rem);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	.mobile-nav-menu ul {
+		list-style: none;
+		margin: 0;
+		padding: 0.8rem 0;
+	}
+	.mobile-nav-menu ul li a {
+		display: block;
+		padding: 1.4rem 2.4rem;
+		font-size: 1.6rem;
+		font-weight: 500;
+		color: #1e293b;
+		text-decoration: none;
+		border-bottom: 1px solid #f1f5f9;
+		text-align: center;
+		transition: background-color 0.2s ease, color 0.2s ease;
+	}
+	.mobile-nav-menu ul li:last-child a {
+		border-bottom: none;
+	}
+	.mobile-nav-menu ul li a:hover {
+		background-color: #f0fdf4;
+		color: var(--main-color);
 	}
 	#btn-lang {
-		display: none; 
+		display: none;
 	}
 
 	/* Hero Section */
