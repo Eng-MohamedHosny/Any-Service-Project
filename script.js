@@ -218,11 +218,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroCard = document.querySelector('.hero-card');
     if (navBar && heroCard) {
         window.addEventListener('scroll', () => {
-            const triggerPoint = heroCard.offsetTop + heroCard.offsetHeight - 80; // slightly before the exact pixel it leaves
+            const triggerPoint = heroCard.offsetTop + heroCard.offsetHeight - 80;
             if (window.scrollY > triggerPoint) {
                 navBar.classList.add('floating');
             } else {
                 navBar.classList.remove('floating');
+            }
+        });
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const isActive = navLinks.classList.contains('active');
+            if (isActive) {
+                mobileMenuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'; // Close icon
+            } else {
+                mobileMenuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>'; // Hamburger icon
             }
         });
     }
