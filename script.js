@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rightBtn = document.querySelector('.right-btn');
     let cards = document.querySelectorAll('.service-card');
 
-    if (!track || !leftBtn || !rightBtn || cards.length === 0) return;
+    if (track && leftBtn && rightBtn && cards.length > 0) {
 
     // 1. Clone cards to create an infinite 360 loop
     const originalCards = Array.from(cards);
@@ -149,6 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
             isJumping = false;
         }, 50);
     }
+    }
 
     // Reveal Animations on Scroll
     const revealElements = document.querySelectorAll('.reveal');
@@ -239,6 +240,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 mobileMenuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'; // Close icon
             } else {
                 mobileMenuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>'; // Hamburger icon
+            }
+        });
+    }
+
+    // Video Modal Logic
+    const youtubeBtn = document.querySelector('.youtube-btn');
+    const videoModal = document.getElementById('video-modal');
+    const closeVideoModal = document.getElementById('close-video-modal');
+    const promoVideo = document.getElementById('promo-video');
+
+    if (youtubeBtn && videoModal && closeVideoModal && promoVideo) {
+        youtubeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            videoModal.classList.add('active');
+            promoVideo.play();
+        });
+
+        closeVideoModal.addEventListener('click', () => {
+            videoModal.classList.remove('active');
+            promoVideo.pause();
+            promoVideo.currentTime = 0;
+        });
+
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.remove('active');
+                promoVideo.pause();
+                promoVideo.currentTime = 0;
             }
         });
     }
