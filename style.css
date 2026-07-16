@@ -245,6 +245,9 @@ h3 {
 .logo {
 	width: 150px;
 }
+header {
+	min-height: 8.4rem;
+}
 
 nav {
 	display: flex;
@@ -253,6 +256,34 @@ nav {
 	padding: 20px 136px;
 	height: 6.4rem;
 	margin-top: 2rem;
+}
+
+@keyframes floatDown {
+	0% {
+		opacity: 0;
+		transform: translate(-50%, -150%);
+	}
+	100% {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+}
+
+nav.floating {
+	position: fixed;
+	top: 2rem;
+	left: 50%;
+	transform: translateX(-50%);
+	width: calc(100% - 4.8rem);
+	max-width: 1400px;
+	background-color: #f5f6f6;
+	border-radius: 2rem;
+	padding: 1.6rem 4.8rem;
+	margin-top: 0;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+	border: 1px solid #eef0f2;
+	z-index: 9999;
+	animation: floatDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .nav-wrapper {
@@ -1272,7 +1303,9 @@ main {
 	align-items: center;
 	cursor: pointer;
 	color: #059669;
-	transition: background-color 0.2s ease, transform 0.2s ease;
+	transition:
+		background-color 0.2s ease,
+		transform 0.2s ease;
 	flex-shrink: 0;
 }
 
@@ -1296,8 +1329,8 @@ main {
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
-	-ms-overflow-style: none;  /* IE and Edge */
-	scrollbar-width: none;  /* Firefox */
+	-ms-overflow-style: none; /* IE and Edge */
+	scrollbar-width: none; /* Firefox */
 }
 
 .slider-track::-webkit-scrollbar {

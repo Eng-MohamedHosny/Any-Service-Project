@@ -212,4 +212,18 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // Floating Navbar Logic
+    const navBar = document.querySelector('nav');
+    const heroCard = document.querySelector('.hero-card');
+    if (navBar && heroCard) {
+        window.addEventListener('scroll', () => {
+            const triggerPoint = heroCard.offsetTop + heroCard.offsetHeight - 80; // slightly before the exact pixel it leaves
+            if (window.scrollY > triggerPoint) {
+                navBar.classList.add('floating');
+            } else {
+                navBar.classList.remove('floating');
+            }
+        });
+    }
 });
