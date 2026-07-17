@@ -173,43 +173,177 @@ document.addEventListener('DOMContentLoaded', () => {
     const tTrack = document.getElementById('testimonials-track');
     const tPrevBtn = document.querySelector('.testimonials-section .prev-btn');
     const tNextBtn = document.querySelector('.testimonials-section .next-btn');
-    const tCards = document.querySelectorAll('.testimonial-card');
+    let tCards = document.querySelectorAll('.testimonial-card');
     const tDots = document.querySelectorAll('.slider-dots .dot');
 
     if (tTrack && tPrevBtn && tNextBtn && tCards.length > 0) {
-        const getTScrollAmount = () => {
-            const gap = parseInt(window.getComputedStyle(tTrack).gap) || 24;
-            return tCards[0].offsetWidth + gap;
-        };
+        const originalTCards = Array.from(tCards);
+        const numTCards = originalTCards.length;
+
+        // Append clones
+        originalTCards.forEach(card => {
+            const clone = card.cloneNode(true);
+            clone.classList.add('clone');
+            tTrack.appendChild(clone);
+        });
+
+        // Prepend clones
+        originalTCards.slice().reverse().forEach(card => {
+            const clone = card.cloneNode(true);
+            clone.classList.add('clone');
+            tTrack.prepend(clone);
+        });
+
+        tCards = document.querySelectorAll('.testimonial-card');
+        
+        const gap = parseInt(window.getComputedStyle(tTrack).gap) || 24;
+        let tScrollAmount = originalTCards[0].offsetWidth + gap;
+
+        // Initial Centering
+        setTimeout(() => {
+            tTrack.style.scrollBehavior = 'auto';
+            tTrack.style.scrollSnapType = 'none';
+            
+            const targetCard = tCards[numTCards];
+            tTrack.scrollLeft = targetCard.offsetLeft - tTrack.clientWidth / 2 + targetCard.offsetWidth / 2;
+            
+            void tTrack.offsetWidth; // Force reflow
+            
+            tTrack.style.scrollBehavior = 'smooth';
+            tTrack.style.scrollSnapType = 'x mandatory';
+            
+            updateSelectedTCard();
+        }, 50);
+
+        let tIsJumping = false;
+
+        function goToTCard(direction) {
+            const currentCard = tTrack.querySelector('.testimonial-card.selected');
+            if (!currentCard) return;
+            const currentIndex = Array.from(tCards).indexOf(currentCard);
+            let nextIndex = currentIndex + direction;
+            if (nextIndex < 0) nextIndex = 0;
+            if (nextIndex >= tCards.length) nextIndex = tCards.length - 1;
+
+            const targetCard = tCards[nextIndex];
+            tTrack.scrollTo({
+                left: targetCard.offsetLeft - tTrack.clientWidth / 2 + targetCard.offsetWidth / 2,
+                behavior: 'smooth'
+            });
+        }
+
+        let tAutoScrollInterval;
+
+        function startTAutoScroll() {
+            tAutoScrollInterval = setInterval(() => {
+                goToTCard(1);
+            }, 3000); 
+        }
+
+        function stopTAutoScroll() {
+            clearInterval(tAutoScrollInterval);
+        }
+
+        startTAutoScroll();
+
+        // Pause on Interaction
+        tTrack.addEventListener('mouseenter', stopTAutoScroll);
+        tTrack.addEventListener('mouseleave', startTAutoScroll);
+        tTrack.addEventListener('touchstart', stopTAutoScroll, { passive: true });
+        tTrack.addEventListener('touchend', startTAutoScroll);
 
         tNextBtn.addEventListener('click', () => {
-            tTrack.scrollBy({ left: -getTScrollAmount(), behavior: 'smooth' }); // Negative goes left (forward in RTL)
+            goToTCard(1);
+            stopTAutoScroll();
+            startTAutoScroll();
         });
 
         tPrevBtn.addEventListener('click', () => {
-            tTrack.scrollBy({ left: getTScrollAmount(), behavior: 'smooth' }); // Positive goes right (backward in RTL)
+            goToTCard(-1);
+            stopTAutoScroll();
+            startTAutoScroll();
         });
 
         tTrack.addEventListener('scroll', () => {
-            const maxScrollLeft = tTrack.scrollWidth - tTrack.clientWidth;
-            if (maxScrollLeft <= 0) return;
-            const scrollPercent = Math.abs(tTrack.scrollLeft) / maxScrollLeft;
-            const index = Math.min(Math.round(scrollPercent * (tDots.length - 1)), tDots.length - 1);
-            
-            tDots.forEach(dot => dot.classList.remove('active'));
-            if(tDots[index]) tDots[index].classList.add('active');
+            if (tIsJumping) return;
+            requestAnimationFrame(updateSelectedTCard);
         });
 
+        function updateSelectedTCard() {
+            if (tIsJumping) return;
+            
+            const trackCenter = tTrack.getBoundingClientRect().left + tTrack.getBoundingClientRect().width / 2;
+            let closestCard = null;
+            let minDistance = Infinity;
+            let closestIndex = 0;
+
+            tCards.forEach((card, index) => {
+                const cardRect = card.getBoundingClientRect();
+                const cardCenter = cardRect.left + cardRect.width / 2;
+                const distance = Math.abs(trackCenter - cardCenter);
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestCard = card;
+                    closestIndex = index;
+                }
+            });
+
+            tCards.forEach(card => card.classList.remove('selected'));
+            if (closestCard) {
+                closestCard.classList.add('selected');
+
+                // Silent Jump Logic
+                if (closestIndex <= 1) {
+                    jumpToTCard(closestIndex + numTCards);
+                } 
+                else if (closestIndex >= numTCards * 2 + 1) {
+                    jumpToTCard(closestIndex - numTCards);
+                }
+
+                // Update Dots
+                let originalIndex = closestIndex - numTCards;
+                if (originalIndex < 0) originalIndex += numTCards;
+                if (originalIndex >= numTCards) originalIndex -= numTCards;
+                
+                tDots.forEach(dot => dot.classList.remove('active'));
+                if(tDots[originalIndex]) tDots[originalIndex].classList.add('active');
+            }
+        }
+
+        function jumpToTCard(targetIndex) {
+            tIsJumping = true;
+            tTrack.style.scrollBehavior = 'auto';
+            tTrack.style.scrollSnapType = 'none';
+
+            const targetCard = tCards[targetIndex];
+            const currentCard = tTrack.querySelector('.testimonial-card.selected');
+            
+            tTrack.scrollLeft = targetCard.offsetLeft - tTrack.clientWidth / 2 + targetCard.offsetWidth / 2;
+
+            void tTrack.offsetWidth;
+
+            targetCard.classList.add('selected');
+            if (currentCard) currentCard.classList.remove('selected');
+
+            tTrack.style.scrollBehavior = 'smooth';
+            tTrack.style.scrollSnapType = 'x mandatory';
+            
+            setTimeout(() => {
+                tIsJumping = false;
+            }, 50);
+        }
+
+        // Dot Click Logic
         tDots.forEach((dot, index) => {
             dot.addEventListener('click', () => {
-                const maxScrollLeft = tTrack.scrollWidth - tTrack.clientWidth;
-                // In standard RTL, scrollLeft is negative
-                const isRTLNative = window.getComputedStyle(tTrack).direction === 'rtl';
-                let targetScroll = maxScrollLeft * (index / (tDots.length - 1));
-                if (isRTLNative && tTrack.scrollLeft <= 0) {
-                     targetScroll = -targetScroll;
-                }
-                tTrack.scrollTo({ left: targetScroll, behavior: 'smooth' });
+                const targetIndex = index + numTCards;
+                const targetCard = tCards[targetIndex];
+                
+                tTrack.scrollTo({
+                    left: targetCard.offsetLeft - tTrack.clientWidth / 2 + targetCard.offsetWidth / 2,
+                    behavior: 'smooth'
+                });
             });
         });
     }

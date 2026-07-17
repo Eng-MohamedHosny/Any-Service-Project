@@ -1166,7 +1166,7 @@ main {
 .testimonial-card {
 	flex: 0 0 calc(25% - 1.8rem);
 	min-width: 28rem;
-	scroll-snap-align: start;
+	scroll-snap-align: center;
 	background-color: #ffffff;
 	border-radius: 1.6rem;
 	padding: 2.4rem;
