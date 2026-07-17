@@ -573,6 +573,14 @@ main {
 	gap: 1.6rem;
 }
 
+.download-part .download-links a img {
+	transition: transform 0.2s ease;
+}
+
+.download-part .download-links a:hover img {
+	transform: translateY(-3px);
+}
+
 /* Services Carousel Section */
 .services-carousel-section {
 	width: 100%;
