@@ -608,17 +608,19 @@ nav.floating .logo {
 	border-radius: 2.4rem;
 	padding: 3.2rem 4.8rem;
 	display: flex;
-	justify-content: space-between;
+	justify-content: center;
 	align-items: center;
-	margin: 2.4rem;
+	margin: 2.4rem auto;
+	max-width: 1200px;
+	gap: 4rem;
 }
 
 .feature-item {
 	display: flex;
-	flex-direction: row;
+	flex-direction: column;
 	align-items: center;
-	text-align: right;
-	gap: 1.6rem;
+	text-align: center;
+	gap: 1.2rem;
 }
 
 .feature-icon {
@@ -638,7 +640,7 @@ nav.floating .logo {
 	color: #1a1d1f;
 	font-size: 1.6rem;
 	margin-bottom: 0.4rem;
-	font-family: var(--font-suisse);
+	font-weight: 700;
 }
 
 .feature-text p {
@@ -648,7 +650,45 @@ nav.floating .logo {
 }
 
 .feature-divider {
-	display: none;
+	width: 1px;
+	height: 6.4rem;
+	background-color: #e2e8f0;
+}
+
+@media (max-width: 992px) {
+	.features-banner {
+		flex-direction: row;
+		flex-wrap: wrap;
+		text-align: center;
+		justify-content: center;
+		gap: 2.4rem;
+		padding: 3.2rem 2.4rem;
+	}
+	.feature-divider {
+		display: none;
+	}
+}
+
+@media (max-width: 768px) {
+	.features-banner {
+		flex-direction: column;
+		gap: 2rem;
+		padding: 2rem 1.6rem;
+	}
+	.feature-icon {
+		width: 3.6rem;
+		height: 3.6rem;
+	}
+	.feature-icon svg {
+		width: 2.4rem;
+		height: 2.4rem;
+	}
+	.feature-text h4 {
+		font-size: 1.4rem;
+	}
+	.feature-text p {
+		font-size: 1.2rem;
+	}
 }
 
 /* ── Footer ────────────────────────────────────────────────── */
