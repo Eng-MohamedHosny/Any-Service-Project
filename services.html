@@ -177,12 +177,16 @@
                     <p>حلول سريعة لمشاكل يومية</p>
                 </div>
                 <div class="qs-slider-wrapper">
-                    <div class="qs-track" id="qs-track">
+                    <button class="qs-btn" aria-label="السابق" id="qs-btn-prev">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                    <div class="qs-track-container">
+                        <div class="qs-track" id="qs-track">
                         <div class="qs-card">
                             <div class="qs-info">
                                 <h4>تركيب حنفية</h4>
                                 <p>يبدأ من</p>
-                                <span class="price">120 ر.س</span>
+                                <span class="price">120 ج.م</span>
                             </div>
                             <div class="qs-img"><img src="services-images/حنفية-Photoroom.png" alt="تركيب حنفية"></div>
                         </div>
@@ -190,7 +194,7 @@
                             <div class="qs-info">
                                 <h4>تركيب أنبوبة غاز</h4>
                                 <p>يبدأ من</p>
-                                <span class="price">150 ر.س</span>
+                                <span class="price">150 ج.م</span>
                             </div>
                             <div class="qs-img"><img src="services-images/انبوبه-Photoroom.png" alt="تركيب أنبوبة غاز"></div>
                         </div>
@@ -198,7 +202,7 @@
                             <div class="qs-info">
                                 <h4>تسليك مجاري</h4>
                                 <p>يبدأ من</p>
-                                <span class="price">180 ر.س</span>
+                                <span class="price">180 ج.م</span>
                             </div>
                             <div class="qs-img"><img src="services-images/مصفاية حوض-Photoroom.png" alt="تسليك مجاري"></div>
                         </div>
@@ -206,7 +210,7 @@
                             <div class="qs-info">
                                 <h4>تركيب ستارة</h4>
                                 <p>يبدأ من</p>
-                                <span class="price">100 ر.س</span>
+                                <span class="price">100 ج.م</span>
                             </div>
                             <div class="qs-img"><img src="services-images/ستاره-Photoroom.png" alt="تركيب ستارة"></div>
                         </div>
@@ -214,7 +218,7 @@
                             <div class="qs-info">
                                 <h4>تركيب تلفزيون</h4>
                                 <p>يبدأ من</p>
-                                <span class="price">150 ر.س</span>
+                                <span class="price">150 ج.م</span>
                             </div>
                             <div class="qs-img"><img src="services-images/علاقة تلفيزيون-Photoroom.png" alt="تركيب تلفزيون"></div>
                         </div>
@@ -222,19 +226,15 @@
                             <div class="qs-info">
                                 <h4>تركيب مروحة سقف</h4>
                                 <p>يبدأ من</p>
-                                <span class="price">180 ر.س</span>
+                                <span class="price">180 ج.م</span>
                             </div>
                             <div class="qs-img"><img src="services-images/مروحة-Photoroom.png" alt="تركيب مروحة سقف"></div>
                         </div>
+                        </div>
                     </div>
-                    <div class="qs-nav-buttons">
-                        <button class="qs-btn" aria-label="السابق" id="qs-btn-prev">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                        <button class="qs-btn" aria-label="التالي" id="qs-btn-next">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        </button>
-                    </div>
+                    <button class="qs-btn" aria-label="التالي" id="qs-btn-next">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -329,15 +329,124 @@
             });
         });
 
-        // Quick services slider
-        const track   = document.getElementById('qs-track');
+        // Discrete step-by-step slider for RTL
+        const track = document.getElementById('qs-track');
+        const trackContainer = document.querySelector('.qs-track-container');
         const btnPrev = document.getElementById('qs-btn-prev');
         const btnNext = document.getElementById('qs-btn-next');
-        const scrollAmt = 250;
 
-        if (btnPrev && btnNext && track) {
-            btnPrev.addEventListener('click', () => track.scrollBy({ left:  scrollAmt, behavior: 'smooth' }));
-            btnNext.addEventListener('click', () => track.scrollBy({ left: -scrollAmt, behavior: 'smooth' }));
+        if (track && trackContainer) {
+            const originalCards = Array.from(track.children);
+            const numOriginalCards = originalCards.length;
+            
+            // Clone all original cards to the end to ensure seamless looping
+            originalCards.forEach(card => {
+                const clone = card.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                track.appendChild(clone);
+            });
+
+            let currentIndex = 0;
+            let autoSlideInterval;
+            let isHovering = false;
+            let isTransitioning = false;
+
+            function getItemWidth() {
+                const cardWidth = originalCards[0].offsetWidth;
+                const gap = parseFloat(window.getComputedStyle(track).gap) || 0;
+                return cardWidth + gap;
+            }
+
+            function updateSliderPosition(animate = true) {
+                if (animate) {
+                    track.style.transition = 'transform 0.5s ease-in-out';
+                    isTransitioning = true;
+                    setTimeout(() => {
+                        isTransitioning = false;
+                    }, 500);
+                } else {
+                    track.style.transition = 'none';
+                    isTransitioning = false;
+                }
+                const itemWidth = getItemWidth();
+                // In RTL, translating positive X moves the track right, revealing items on the left
+                track.style.transform = `translateX(${currentIndex * itemWidth}px)`;
+            }
+
+            function moveToNext() {
+                if (isTransitioning) return;
+                currentIndex++;
+                updateSliderPosition(true);
+
+                // If we reached the first cloned card
+                if (currentIndex === numOriginalCards) {
+                    // Wait for transition to finish, then snap back
+                    setTimeout(() => {
+                        currentIndex = 0;
+                        updateSliderPosition(false);
+                    }, 500); // matches CSS transition duration
+                }
+            }
+
+            function moveToPrev() {
+                if (isTransitioning) return;
+                if (currentIndex === 0) {
+                    // Instantly snap to the cloned version
+                    currentIndex = numOriginalCards;
+                    updateSliderPosition(false);
+                    
+                    // Force a reflow so the instant jump takes effect
+                    track.offsetHeight; 
+                }
+                currentIndex--;
+                updateSliderPosition(true);
+            }
+
+            function startAutoSlide() {
+                if (!autoSlideInterval && !isHovering) {
+                    autoSlideInterval = setInterval(moveToNext, 3000); // Slide every 3 seconds
+                }
+            }
+
+            function stopAutoSlide() {
+                clearInterval(autoSlideInterval);
+                autoSlideInterval = null;
+            }
+
+            function resetAutoSlide() {
+                stopAutoSlide();
+                startAutoSlide();
+            }
+
+            startAutoSlide();
+
+            // Pause on hover
+            trackContainer.addEventListener('mouseenter', () => {
+                isHovering = true;
+                stopAutoSlide();
+            });
+            trackContainer.addEventListener('mouseleave', () => {
+                isHovering = false;
+                startAutoSlide();
+            });
+
+            // Adjust on resize
+            window.addEventListener('resize', () => {
+                updateSliderPosition(false);
+            });
+
+            // Manual controls
+            if (btnPrev && btnNext) {
+                btnNext.addEventListener('click', () => {
+                    moveToNext();
+                    resetAutoSlide();
+                });
+                
+                btnPrev.addEventListener('click', () => {
+                    moveToPrev();
+                    resetAutoSlide();
+                });
+            }
         }
 
         // Mobile menu

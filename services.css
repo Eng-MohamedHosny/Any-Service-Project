@@ -459,8 +459,8 @@ nav.floating .logo {
 }
 
 .qs-container {
-	max-width: 1200px;
-	margin: 0 auto;
+	max-width: 1423px;
+	margin: 0 20px;
 	padding: 0 3rem;
 	display: flex;
 	align-items: center;
@@ -486,7 +486,8 @@ nav.floating .logo {
 }
 
 .qs-header p {
-	font-size: 1.8rem;
+	font-size: 1.4rem;
+	font-weight: 700;
 	color: #64748b;
 }
 
@@ -498,18 +499,18 @@ nav.floating .logo {
 	overflow: hidden;
 }
 
+.qs-track-container {
+	flex-grow: 1;
+	overflow: hidden;
+	position: relative;
+}
+
 .qs-track {
 	display: flex;
 	gap: 1.5rem;
-	overflow-x: auto;
-	scroll-behavior: smooth;
-	scrollbar-width: none;
+	width: max-content;
 	padding: 1rem 0;
-	flex-grow: 1;
-}
-
-.qs-track::-webkit-scrollbar {
-	display: none;
+	will-change: transform;
 }
 
 .qs-card {
@@ -574,16 +575,10 @@ nav.floating .logo {
 	object-fit: contain;
 }
 
-.qs-nav-buttons {
-	display: flex;
-	flex-direction: column;
-	gap: 0.8rem;
-	flex-shrink: 0;
-}
-
 .qs-btn {
 	width: 40px;
 	height: 40px;
+	flex-shrink: 0;
 	border-radius: 50%;
 	background-color: #fff;
 	border: 1px solid #e2e8f0;
