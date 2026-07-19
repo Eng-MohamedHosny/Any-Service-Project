@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - أي خدمة</title>
+    <meta name="description" content="اختر الخدمة التي تناسبك ونحن نصلك بأفضل مقدمي الخدمة في منطقتك">
+    <link rel="stylesheet" href="services.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ── Navbar ── -->
+    <div class="hero-card" style="padding-bottom: 0;">
+        <header>
+            <nav id="main-nav">
+                <div class="nav-wrapper">
+                    <img src="images/logo.png" alt="أي خدمة" class="logo">
+                    <ul class="nav-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a class="active" href="services.html">الخدمات</a></li>
+                        <li><a href="#">كيف نعمل</a></li>
+                        <li><a href="#">انضم كمقدم خدمة</a></li>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="القائمة">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                </div>
+                <button class="btn" id="btn-lang">
+                    <svg enable-background="new 0 0 512 512" height="40" viewBox="0 0 512 512" width="40" xmlns="http://www.w3.org/2000/svg"><g><path d="m495.484 90.839h-231.226l-255.258 176.661v146.833h486.484l16.516-9.688v-30.673l-10.75-10.222v-29l10.75-7.967v-47.189l-9.667-9.261v-29.667l9.667-8.262v-47.188l-9.667-8.549v-26l9.667-12.639v-30.673c0-9.122-7.395-16.516-16.516-16.516z" fill="#e5646e"/><path d="m256.333 138.028h255.667v47.189h-255.667z" fill="#f2f2f6"/><path d="m256 232.405 8.258 47.189h247.742v-47.189z" fill="#f2f2f6"/><path d="m16.516 355.097v-84.097l-16.516 8.594v47.189l7 5.967v31l-7 10.222v30.673c0 9.122 7.395 16.516 16.516 16.516h478.968c9.121 0 16.516-7.395 16.516-16.516h-445.935c-27.365 0-49.549-22.183-49.549-49.548z" fill="#db4655"/><path d="m264.258 90.839h-247.742l-10.516 16.516 10.516 172.239h247.742z" fill="#5055a0"/><path d="m16.516 90.839c-9.121 0-16.516 7.394-16.516 16.516v172.239h16.516z" fill="#3f3f8f"/></g></svg>
+                    English
+                </button>
+            </nav>
+            <div class="mobile-nav-menu" id="mobile-nav-menu">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="#">كيف نعمل</a></li>
+                    <li><a href="#">انضم كمقدم خدمة</a></li>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </header>
+    </div>
+
+    <main class="services-page-main">
+
+        <!-- ── Hero + Search + Grid in one gray card ── -->
+        <div class="hero-card">
+
+            <!-- Hero Text + Search -->
+            <section class="services-hero-section reveal">
+                <h1>جميع الخدمات التي تحتاجها في مكان واحد</h1>
+                <p>اختر الخدمة التي تناسبك ونحن نصلك بأفضل مقدمي الخدمة في منطقتك</p>
+                <div class="search-filter-wrapper">
+                    <div class="search-box">
+                        <input type="text" id="services-search" placeholder="ابحث عن خدمة..." aria-label="البحث عن خدمة">
+                        <button class="search-btn" aria-label="بحث" id="search-submit-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </div>
+                    <button class="filter-btn" id="filter-toggle-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"></path></svg>
+                        فلتر
+                    </button>
+                </div>
+            </section>
+
+            <!-- Services Grid -->
+            <section class="services-page-grid-section reveal" id="services-grid-section">
+                <div class="sp-grid" id="services-grid">
+                    <!-- 1 -->
+                    <div class="sp-card" data-category="نظافة">
+                        <div class="sp-card-img"><img src="images/النظافة والتعقيم.png" alt="النظافة والتعقيم" loading="lazy"></div>
+                        <div class="sp-card-content">
+                            <h3>النظافة والتعقيم</h3>
+                            <p>تنظيف شامل للمنازل والمكاتب وتعقيم احترافي</p>
+                            <button class="sp-arrow-btn" aria-label="عرض خدمة النظافة والتعقيم">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 2 -->
+                    <div class="sp-card" data-category="تشطيب">
+                        <div class="sp-card-img"><img src="images/تشطيب واصلاح-Photoroom.png" alt="التشطيب والإصلاح" loading="lazy"></div>
+                        <div class="sp-card-content">
+                            <h3>التشطيب والإصلاح</h3>
+                            <p>جميع أعمال التشطيب ودهانات والإصلاحات العامة</p>
+                            <button class="sp-arrow-btn" aria-label="عرض خدمة التشطيب والإصلاح">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 3 -->
+                    <div class="sp-card" data-category="صيانة">
+                        <div class="sp-card-img"><img src="images/غسالة واصلاح-Photoroom.png" alt="الصيانة المنزلية" loading="lazy"></div>
+                        <div class="sp-card-content">
+                            <h3>الصيانة المنزلية</h3>
+                            <p>صيانة دورية وإصلاح الأعطال الكهربائية والسباكة وغيرها</p>
+                            <button class="sp-arrow-btn" aria-label="عرض خدمة الصيانة المنزلية">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 4 -->
+                    <div class="sp-card" data-category="نقل">
+                        <div class="sp-card-img"><img src="images/شاحنة-Photoroom.png" alt="النقل والتركيب" loading="lazy"></div>
+                        <div class="sp-card-content">
+                            <h3>النقل والتركيب</h3>
+                            <p>نقل العفش وتركيب الأثاث والأجهزة بأمان واحترافية</p>
+                            <button class="sp-arrow-btn" aria-label="عرض خدمة النقل والتركيب">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 5 -->
+                    <div class="sp-card" data-category="أمن">
+                        <div class="sp-card-img"><img src="images/كاميرة مراقبة-Photoroom.png" alt="الأنظمة الأمنية والضمان" loading="lazy"></div>
+                        <div class="sp-card-content">
+                            <h3>الأنظمة الأمنية والضمان</h3>
+                            <p>تركيب كاميرات المراقبة وأنظمة الأمن والإنذار</p>
+                            <button class="sp-arrow-btn" aria-label="عرض خدمة الأنظمة الأمنية">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 6 -->
+                    <div class="sp-card" data-category="رعاية">
+                        <div class="sp-card-img"><img src="images/رعاية أطفال-Photoroom.png" alt="الخدمات اليومية والرعاية" loading="lazy"></div>
+                        <div class="sp-card-content">
+                            <h3>الخدمات اليومية والرعاية</h3>
+                            <p>خدمات رعاية الأطفال وكبار السن والمساعدات المنزلية</p>
+                            <button class="sp-arrow-btn" aria-label="عرض خدمة الرعاية اليومية">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 7 -->
+                    <div class="sp-card" data-category="حدائق">
+                        <div class="sp-card-img"><img src="images/outdoor-Photoroom.png" alt="خدمات الحدائق والمساحات الخارجية" loading="lazy"></div>
+                        <div class="sp-card-content">
+                            <h3>خدمات الحدائق والمساحات الخارجية</h3>
+                            <p>تنسيق الحدائق، قص العشب، زراعة النباتات وتنظيف المساحات</p>
+                            <button class="sp-arrow-btn" aria-label="عرض خدمة الحدائق">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 8 -->
+                    <div class="sp-card" data-category="سيارات">
+                        <div class="sp-card-img"><img src="images/صيانة سيارات-Photoroom.png" alt="صيانة السيارات" loading="lazy"></div>
+                        <div class="sp-card-content">
+                            <h3>صيانة السيارات</h3>
+                            <p>صيانة دورية، فحص الأعطال، تغيير الزيوت والإطارات وغيرها</p>
+                            <button class="sp-arrow-btn" aria-label="عرض خدمة صيانة السيارات">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <!-- end hero-card -->
+
+        <!-- ── Quick Services Slider ── -->
+        <section class="quick-services-section reveal" aria-label="خدمات سريعة">
+            <div class="qs-container">
+                <div class="qs-header">
+                    <h2>خدمات سريعة<br><span class="highlight">الأكثر طلباً</span></h2>
+                    <p>حلول سريعة لمشاكل يومية</p>
+                </div>
+                <div class="qs-slider-wrapper">
+                    <div class="qs-track" id="qs-track">
+                        <div class="qs-card">
+                            <div class="qs-info">
+                                <h4>تركيب حنفية</h4>
+                                <p>يبدأ من</p>
+                                <span class="price">120 ر.س</span>
+                            </div>
+                            <div class="qs-img"><img src="services-images/حنفية-Photoroom.png" alt="تركيب حنفية"></div>
+                        </div>
+                        <div class="qs-card">
+                            <div class="qs-info">
+                                <h4>تركيب أنبوبة غاز</h4>
+                                <p>يبدأ من</p>
+                                <span class="price">150 ر.س</span>
+                            </div>
+                            <div class="qs-img"><img src="services-images/انبوبه-Photoroom.png" alt="تركيب أنبوبة غاز"></div>
+                        </div>
+                        <div class="qs-card">
+                            <div class="qs-info">
+                                <h4>تسليك مجاري</h4>
+                                <p>يبدأ من</p>
+                                <span class="price">180 ر.س</span>
+                            </div>
+                            <div class="qs-img"><img src="services-images/مصفاية حوض-Photoroom.png" alt="تسليك مجاري"></div>
+                        </div>
+                        <div class="qs-card">
+                            <div class="qs-info">
+                                <h4>تركيب ستارة</h4>
+                                <p>يبدأ من</p>
+                                <span class="price">100 ر.س</span>
+                            </div>
+                            <div class="qs-img"><img src="services-images/ستاره-Photoroom.png" alt="تركيب ستارة"></div>
+                        </div>
+                        <div class="qs-card">
+                            <div class="qs-info">
+                                <h4>تركيب تلفزيون</h4>
+                                <p>يبدأ من</p>
+                                <span class="price">150 ر.س</span>
+                            </div>
+                            <div class="qs-img"><img src="services-images/علاقة تلفيزيون-Photoroom.png" alt="تركيب تلفزيون"></div>
+                        </div>
+                        <div class="qs-card">
+                            <div class="qs-info">
+                                <h4>تركيب مروحة سقف</h4>
+                                <p>يبدأ من</p>
+                                <span class="price">180 ر.س</span>
+                            </div>
+                            <div class="qs-img"><img src="services-images/مروحة-Photoroom.png" alt="تركيب مروحة سقف"></div>
+                        </div>
+                    </div>
+                    <div class="qs-nav-buttons">
+                        <button class="qs-btn" aria-label="السابق" id="qs-btn-prev">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                        <button class="qs-btn" aria-label="التالي" id="qs-btn-next">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Features Banner ── -->
+        <div class="features-banner reveal" role="list">
+            <div class="feature-item" role="listitem">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+                <div class="feature-text"><h4>دعم على مدار الساعة</h4><p>نحن هنا لمساعدتك دائما</p></div>
+            </div>
+            <div class="feature-divider" aria-hidden="true"></div>
+            <div class="feature-item" role="listitem">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
+                <div class="feature-text"><h4>أسعار واضحة وأفضل العروض</h4><p>بدون رسوم مخفية</p></div>
+            </div>
+            <div class="feature-divider" aria-hidden="true"></div>
+            <div class="feature-item" role="listitem">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+                <div class="feature-text"><h4>مقدمو خدمة موثوقون</h4><p>فحص وتقييم مستمر</p></div>
+            </div>
+            <div class="feature-divider" aria-hidden="true"></div>
+            <div class="feature-item" role="listitem">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                <div class="feature-text"><h4>متوفر في جميع المناطق</h4><p>نصلك أينما كنت</p></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ── Footer ── -->
+    <div class="footer-wrapper">
+        <footer class="main-footer reveal">
+            <div class="footer-top">
+                <div class="footer-logo-col">
+                    <img src="images/logo.png" alt="أي خدمة" class="footer-logo">
+                    <p>منصة تجمع بين العملاء ومقدمي الخدمات المحترفين<br>لتجربة سهلة وآمنة وموثوقة</p>
+                </div>
+                <div class="footer-links-col">
+                    <h3>أي خدمة</h3>
+                    <ul>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">انضم إلينا</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#">جميع الخدمات</a></li>
+                        <li><a href="#">الطلب</a></li>
+                        <li><a href="#">العروض</a></li>
+                    </ul>
+                </div>
+                <div class="footer-spacer"></div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <div class="contact-buttons">
+                        <a href="#" class="social-icon whatsapp-icon" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+                        <a href="#" class="social-icon call-icon" aria-label="اتصل بنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="تويتر/إكس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
+                        <a href="#" class="social-icon youtube-btn" aria-label="يوتيوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                        <a href="#" class="social-icon" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" class="social-icon" aria-label="إنستقرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    </div>
+                </div>
+                <div class="footer-bottom-right">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">الشروط والأحكام</a>
+                    <span>جميع الحقوق محفوظة © أي خدمة 2026</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ── Services Page JS ── -->
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('services-search');
+        const cards = document.querySelectorAll('.sp-card');
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.trim().toLowerCase();
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc  = card.querySelector('p').textContent.toLowerCase();
+                card.style.display = (title.includes(query) || desc.includes(query)) ? '' : 'none';
+            });
+        });
+
+        // Quick services slider
+        const track   = document.getElementById('qs-track');
+        const btnPrev = document.getElementById('qs-btn-prev');
+        const btnNext = document.getElementById('qs-btn-next');
+        const scrollAmt = 250;
+
+        if (btnPrev && btnNext && track) {
+            btnPrev.addEventListener('click', () => track.scrollBy({ left:  scrollAmt, behavior: 'smooth' }));
+            btnNext.addEventListener('click', () => track.scrollBy({ left: -scrollAmt, behavior: 'smooth' }));
+        }
+
+        // Mobile menu
+        const mobileBtn  = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-nav-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+        }
+    </script>
+
+</body>
+</html>

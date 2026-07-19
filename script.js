@@ -433,4 +433,30 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Quick Services Slider Logic
+    const qsTrack = document.getElementById('qs-track');
+    const qsBtnPrev = document.getElementById('qs-btn-prev');
+    const qsBtnNext = document.getElementById('qs-btn-next');
+
+    if (qsTrack && qsBtnPrev && qsBtnNext) {
+        // Calculate the width of one card plus gap to scroll
+        const getScrollAmount = () => {
+            const card = qsTrack.querySelector('.qs-card');
+            if (!card) return 300;
+            const style = window.getComputedStyle(qsTrack);
+            const gap = parseInt(style.gap) || 0;
+            return card.offsetWidth + gap;
+        };
+
+        qsBtnPrev.addEventListener('click', () => {
+            // "Previous" in RTL goes right
+            qsTrack.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+        });
+
+        qsBtnNext.addEventListener('click', () => {
+            // "Next" in RTL goes left
+            qsTrack.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+        });
+    }
 });
