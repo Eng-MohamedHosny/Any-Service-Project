@@ -244,7 +244,7 @@ nav.floating .logo {
 
 /* ── Services Hero Section ─────────────────────────────────── */
 .services-hero-section {
-	padding: 4rem 2rem 5rem;
+	padding: 4rem 2rem 2.5rem;
 	text-align: center;
 }
 
@@ -275,7 +275,7 @@ nav.floating .logo {
 	align-items: center;
 	background-color: white;
 	border: 1px solid #e2e8f0;
-	border-radius: 8px;
+	border-radius: 16px;
 	padding: 0 1.5rem;
 	height: 56px;
 	flex-grow: 1;
@@ -292,7 +292,7 @@ nav.floating .logo {
 	outline: none;
 	width: 100%;
 	height: 100%;
-	font-size: 1.6rem;
+	font-size: 2.4rem;
 	color: #1a1d1f;
 	background: transparent;
 	font-family: inherit;
@@ -325,7 +325,7 @@ nav.floating .logo {
 	background-color: white;
 	border: 1px solid #e2e8f0;
 	padding: 0 2.4rem;
-	border-radius: 8px;
+	border-radius: 16px;
 	font-size: 1.6rem;
 	color: #1a1d1f;
 	cursor: pointer;
@@ -459,12 +459,12 @@ nav.floating .logo {
 }
 
 .qs-container {
-	max-width: 1423px;
+	max-width: 1432px;
 	margin: 0 20px;
 	padding: 0 3rem;
 	display: flex;
 	align-items: center;
-	gap: 1.5rem;
+	gap: 1.7rem;
 }
 
 .qs-header {
@@ -946,4 +946,68 @@ nav.floating .logo {
 		margin: 1.2rem;
 		padding: 2.4rem;
 	}
+}
+
+/* ── No Results State ──────────────────────────────────────── */
+.no-results-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 6rem 2rem;
+	text-align: center;
+	background-color: transparent;
+	margin: 2rem;
+	grid-column: 1 / -1;
+	width: calc(100% - 4rem);
+}
+
+.no-results-icon {
+	width: 80px;
+	height: 80px;
+	background-color: #f1f5f9;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 2rem;
+}
+
+.no-results-icon svg {
+	width: 40px;
+	height: 40px;
+	stroke: #64748b;
+}
+
+.no-results-state h3 {
+	font-size: 2rem;
+	color: #1a1d1f;
+	margin-bottom: 1rem;
+	font-weight: 700;
+}
+
+.no-results-state p {
+	font-size: 1.4rem;
+	color: #64748b;
+	max-width: 500px;
+	line-height: 1.6;
+}
+
+.no-results-state .btn-primary {
+	background-color: #e0e0e0;
+	color: rgb(66, 66, 66);
+	padding: 1.2rem 3.2rem;
+	border-radius: 1.6rem;
+	font-size: 1.6rem;
+	font-weight: 500;
+	border: 1px solid #eef0f2;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.no-results-state .btn-primary:hover {
+	box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+	background-color: #d6d6d6;
+	color: #059669; /* var(--main-color) equivalent */
 }

@@ -164,6 +164,16 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- No Results State -->
+                <div id="no-results-state" class="no-results-state" style="display: none;">
+                    <div class="no-results-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
+                    <h3>عذراً، هذه الخدمة غير متوفرة حالياً في منطقتك.</h3>
+                    <p>يمكنك تقديم طلب لإضافة هذه الخدمة وسنقوم بدراستها وتوفيرها في أقرب وقت.</p>
+                    <button class="btn btn-primary" style="margin-top: 1.5rem;">طلب إضافة خدمة جديدة</button>
+                </div>
             </section>
 
         </div>
@@ -319,14 +329,146 @@
         // Search functionality
         const searchInput = document.getElementById('services-search');
         const cards = document.querySelectorAll('.sp-card');
+        const noResultsState = document.getElementById('no-results-state');
+        const servicesGrid = document.getElementById('services-grid');
+
+        const categoriesData = [
+            { id: 1, main_category: "النظافة والتعقيم", sub_categories: ["تنظيف منازل", "تنظيف شقق بعد التشطيب", "سجاد", "كنب ومفروشات", "خزانات", "تعقيم المنازل", "زجاج", "رخام"] },
+            { id: 2, main_category: "التشطيب والإصلاح", sub_categories: ["جبس بورد", "سيراميك ورخام وبلاط", "حدادة وألوميتال", "إصلاح أبواب وشبابيك", "نقاشة"] },
+            { id: 3, main_category: "الصيانة المنزلية", sub_categories: ["سباكة", "نقاشة", "كهربائي", "نجار", "حداد", "فني تكييف", "فني أجهزة"] },
+            { id: 4, main_category: "النقل والتركيب", sub_categories: ["عفش", "فك وتركيب", "تغليف", "ونش"] },
+            { id: 5, main_category: "الأنظمة الأمنية والضمان", sub_categories: ["تركيب كاميرات", "تركيب إنتركم", "تركيب إنذار", "حلول security"] },
+            { id: 6, main_category: "الخدمات اليومية والرعاية", sub_categories: ["رعاية كبار السن", "رعاية الأطفال"] },
+            { id: 7, main_category: "خدمات الحدائق والمساحات الخارجية", sub_categories: ["تنسيق الحدائق", "قص الأشجار", "تركيب شبكات الري", "تنظيف الحدائق"] },
+            { id: 8, main_category: "صيانة السيارات", sub_categories: ["صيانة دورية", "فحص الأعطال", "تغيير الزيوت", "إطارات", "غسيل سيارات"] }
+        ];
+
+        function normalizeArabic(text) {
+            return text.replace(/[أإآا]/g, 'ا')
+                       .replace(/ة/g, 'ه')
+                       .replace(/ي/g, 'ى');
+        }
 
         searchInput.addEventListener('input', function () {
-            const query = this.value.trim().toLowerCase();
+            const query = normalizeArabic(this.value.trim().toLowerCase());
+            
+            if (query === '') {
+                cards.forEach(card => card.style.display = '');
+                noResultsState.style.display = 'none';
+                servicesGrid.style.display = '';
+                return;
+            }
+
+            let hasVisibleCards = false;
+
             cards.forEach(card => {
-                const title = card.querySelector('h3').textContent.toLowerCase();
-                const desc  = card.querySelector('p').textContent.toLowerCase();
-                card.style.display = (title.includes(query) || desc.includes(query)) ? '' : 'none';
+                const title = card.querySelector('h3').textContent.trim();
+                const normalizedTitle = normalizeArabic(title.toLowerCase());
+                
+                // Find corresponding data object
+                const dataObj = categoriesData.find(cat => normalizeArabic(cat.main_category.toLowerCase()) === normalizedTitle);
+                
+                let isMatch = false;
+                
+                if (dataObj) {
+                    // Check if query matches main category
+                    if (normalizedTitle.includes(query)) {
+                        isMatch = true;
+                    } else {
+                        // Check if query matches any sub category
+                        const subMatch = dataObj.sub_categories.some(sub => 
+                            normalizeArabic(sub.toLowerCase()).includes(query)
+                        );
+                        if (subMatch) {
+                            isMatch = true;
+                        }
+                    }
+                } else {
+                    // Fallback just in case dataObj is not found
+                    if (normalizedTitle.includes(query)) isMatch = true;
+                }
+
+                if (isMatch) {
+                    card.style.display = '';
+                    hasVisibleCards = true;
+                } else {
+                    card.style.display = 'none';
+                }
             });
+
+            if (hasVisibleCards) {
+                noResultsState.style.display = 'none';
+                servicesGrid.style.display = '';
+            } else {
+                noResultsState.style.display = 'flex';
+                servicesGrid.style.display = 'none';
+            }
+        });
+
+        // Dynamic placeholder typing effect
+        const placeholderPhrases = [
+            "ابحث عن: تنظيف منازل...", 
+            "ابحث عن: سباكة...", 
+            "ابحث عن: تركيب كاميرات...", 
+            "ابحث عن: فني تكييف...", 
+            "ابحث عن: نقاشة...", 
+            "ابحث عن: عفش ونقل..."
+        ];
+
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let isPausedForTyping = false;
+        let typingTimeout;
+
+        function typePlaceholder() {
+            if (isPausedForTyping) return;
+
+            const currentPhrase = placeholderPhrases[phraseIndex];
+
+            if (isDeleting) {
+                searchInput.setAttribute('placeholder', currentPhrase.substring(0, charIndex - 1));
+                charIndex--;
+            } else {
+                searchInput.setAttribute('placeholder', currentPhrase.substring(0, charIndex + 1));
+                charIndex++;
+            }
+
+            // Typing speed: slower for typing, faster for deleting
+            let typeSpeed = isDeleting ? 30 : 80;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                // Word is fully typed, pause before deleting
+                typeSpeed = 1500;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                // Word is fully deleted, move to next word
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % placeholderPhrases.length;
+                typeSpeed = 500; // Pause briefly before typing next word
+            }
+
+            typingTimeout = setTimeout(typePlaceholder, typeSpeed);
+        }
+
+        // Start the animation
+        typePlaceholder();
+
+        // Handle user interaction (pause animation if user focuses the input)
+        searchInput.addEventListener('focus', () => {
+            isPausedForTyping = true;
+            clearTimeout(typingTimeout);
+            searchInput.setAttribute('placeholder', 'ابحث عن خدمة...');
+        });
+
+        // Resume animation if input is empty upon losing focus
+        searchInput.addEventListener('blur', () => {
+            if (searchInput.value.trim() === '') {
+                isPausedForTyping = false;
+                charIndex = 0;
+                isDeleting = false;
+                typePlaceholder();
+            }
         });
 
         // Discrete step-by-step slider for RTL
