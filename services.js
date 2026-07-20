@@ -462,3 +462,21 @@ document.querySelectorAll(".sp-card[data-cat-id]").forEach((card) => {
 if (subBackBtn) {
 	subBackBtn.addEventListener("click", showMainView);
 }
+
+// Add event delegation for sub-category cards to redirect to booking page
+if (document.getElementById('sub-categories-grid')) {
+    document.getElementById('sub-categories-grid').addEventListener('click', function(e) {
+        const card = e.target.closest('.sub-sp-card');
+        if (card) {
+            const subTitle = card.querySelector('h3').textContent;
+            const subDesc = card.querySelector('p').textContent;
+            const subImg = card.querySelector('img').getAttribute('src');
+            const params = new URLSearchParams({
+                service: subTitle,
+                desc: subDesc,
+                img: subImg
+            });
+            window.location.href = 'booking.html?' + params.toString();
+        }
+    });
+}
