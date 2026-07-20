@@ -55,7 +55,7 @@
         <div class="hero-card">
 
             <!-- Hero Text + Search -->
-            <section class="services-hero-section reveal">
+            <section class="services-hero-section reveal" id="main-hero-section">
                 <h1>جميع الخدمات التي تحتاجها في مكان واحد</h1>
                 <p>اختر الخدمة التي تناسبك ونحن نصلك بأفضل مقدمي الخدمة في منطقتك</p>
                 <div class="search-filter-wrapper">
@@ -72,11 +72,56 @@
                 </div>
             </section>
 
+            <!-- ── Sub-Category View (hidden by default) ── -->
+            <section class="sub-view" id="sub-view" style="display:none;">
+                <div class="sub-hero-wrapper">
+                    
+                    <!-- Back Button at the Top Right -->
+                    <button class="sub-back-btn" id="sub-back-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        العودة للخدمات
+                    </button>
+
+                    <!-- Category Title and Description (Replaces Main Title) -->
+                    <div class="sub-hero-cat-info">
+                        <h2 id="sub-view-title" class="sub-view-title"></h2>
+                        <p id="sub-view-desc" class="sub-view-desc"></p>
+                    </div>
+
+                    <!-- Search Bar + Floating Image on the Right -->
+                    <div class="sub-hero-search-area">
+                        <div class="search-filter-wrapper">
+                            <div class="search-box">
+                                <input type="text" id="sub-search" placeholder="ابحث عن خدمة..." aria-label="البحث عن خدمة">
+                                <button class="search-btn" aria-label="بحث">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                </button>
+                            </div>
+                            <button class="filter-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"></path></svg>
+                                فلتر
+                            </button>
+                        </div>
+                        
+                        <!-- Floating category image on the right -->
+                        <div class="sub-hero-img-wrapper">
+                            <img id="sub-view-img" src="" alt="" class="sub-view-category-img">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Sub-categories grid -->
+                <div class="services-page-grid-section">
+                    <div class="sp-grid" id="sub-categories-grid"></div>
+                </div>
+            </section>
+
             <!-- Services Grid -->
             <section class="services-page-grid-section reveal" id="services-grid-section">
                 <div class="sp-grid" id="services-grid">
                     <!-- 1 -->
-                    <div class="sp-card" data-category="نظافة">
+                    <div class="sp-card" data-cat-id="1" data-cat-img="images/النظافة والتعقيم.png" data-cat-name="النظافة والتعقيم">
                         <div class="sp-card-img"><img src="images/النظافة والتعقيم.png" alt="النظافة والتعقيم" loading="lazy"></div>
                         <div class="sp-card-content">
                             <h3>النظافة والتعقيم</h3>
@@ -87,7 +132,7 @@
                         </div>
                     </div>
                     <!-- 2 -->
-                    <div class="sp-card" data-category="تشطيب">
+                    <div class="sp-card" data-cat-id="2" data-cat-img="images/تشطيب واصلاح-Photoroom.png" data-cat-name="التشطيب والإصلاح">
                         <div class="sp-card-img"><img src="images/تشطيب واصلاح-Photoroom.png" alt="التشطيب والإصلاح" loading="lazy"></div>
                         <div class="sp-card-content">
                             <h3>التشطيب والإصلاح</h3>
@@ -98,7 +143,7 @@
                         </div>
                     </div>
                     <!-- 3 -->
-                    <div class="sp-card" data-category="صيانة">
+                    <div class="sp-card" data-cat-id="3" data-cat-img="images/غسالة واصلاح-Photoroom.png" data-cat-name="الصيانة المنزلية">
                         <div class="sp-card-img"><img src="images/غسالة واصلاح-Photoroom.png" alt="الصيانة المنزلية" loading="lazy"></div>
                         <div class="sp-card-content">
                             <h3>الصيانة المنزلية</h3>
@@ -109,7 +154,7 @@
                         </div>
                     </div>
                     <!-- 4 -->
-                    <div class="sp-card" data-category="نقل">
+                    <div class="sp-card" data-cat-id="4" data-cat-img="images/شاحنة-Photoroom.png" data-cat-name="النقل والتركيب">
                         <div class="sp-card-img"><img src="images/شاحنة-Photoroom.png" alt="النقل والتركيب" loading="lazy"></div>
                         <div class="sp-card-content">
                             <h3>النقل والتركيب</h3>
@@ -120,7 +165,7 @@
                         </div>
                     </div>
                     <!-- 5 -->
-                    <div class="sp-card" data-category="أمن">
+                    <div class="sp-card" data-cat-id="5" data-cat-img="images/كاميرة مراقبة-Photoroom.png" data-cat-name="الأنظمة الأمنية والضمان">
                         <div class="sp-card-img"><img src="images/كاميرة مراقبة-Photoroom.png" alt="الأنظمة الأمنية والضمان" loading="lazy"></div>
                         <div class="sp-card-content">
                             <h3>الأنظمة الأمنية والضمان</h3>
@@ -131,7 +176,7 @@
                         </div>
                     </div>
                     <!-- 6 -->
-                    <div class="sp-card" data-category="رعاية">
+                    <div class="sp-card" data-cat-id="6" data-cat-img="images/رعاية أطفال-Photoroom.png" data-cat-name="الخدمات اليومية والرعاية">
                         <div class="sp-card-img"><img src="images/رعاية أطفال-Photoroom.png" alt="الخدمات اليومية والرعاية" loading="lazy"></div>
                         <div class="sp-card-content">
                             <h3>الخدمات اليومية والرعاية</h3>
@@ -142,7 +187,7 @@
                         </div>
                     </div>
                     <!-- 7 -->
-                    <div class="sp-card" data-category="حدائق">
+                    <div class="sp-card" data-cat-id="7" data-cat-img="images/outdoor-Photoroom.png" data-cat-name="خدمات الحدائق والمساحات الخارجية">
                         <div class="sp-card-img"><img src="images/outdoor-Photoroom.png" alt="خدمات الحدائق والمساحات الخارجية" loading="lazy"></div>
                         <div class="sp-card-content">
                             <h3>خدمات الحدائق والمساحات الخارجية</h3>
@@ -153,7 +198,7 @@
                         </div>
                     </div>
                     <!-- 8 -->
-                    <div class="sp-card" data-category="سيارات">
+                    <div class="sp-card" data-cat-id="8" data-cat-img="images/صيانة سيارات-Photoroom.png" data-cat-name="صيانة السيارات">
                         <div class="sp-card-img"><img src="images/صيانة سيارات-Photoroom.png" alt="صيانة السيارات" loading="lazy"></div>
                         <div class="sp-card-content">
                             <h3>صيانة السيارات</h3>
@@ -337,279 +382,6 @@
     </div>
 
     <!-- ── Services Page JS ── -->
-    <script>
-        // Search functionality
-        const searchInput = document.getElementById('services-search');
-        const cards = document.querySelectorAll('.sp-card');
-        const noResultsState = document.getElementById('no-results-state');
-        const servicesGrid = document.getElementById('services-grid');
-
-        const categoriesData = [
-            { id: 1, main_category: "النظافة والتعقيم", sub_categories: ["تنظيف منازل", "تنظيف شقق بعد التشطيب", "سجاد", "كنب ومفروشات", "خزانات", "تعقيم المنازل", "زجاج", "رخام"] },
-            { id: 2, main_category: "التشطيب والإصلاح", sub_categories: ["جبس بورد", "سيراميك ورخام وبلاط", "حدادة وألوميتال", "إصلاح أبواب وشبابيك", "نقاشة"] },
-            { id: 3, main_category: "الصيانة المنزلية", sub_categories: ["سباكة", "نقاشة", "كهربائي", "نجار", "حداد", "فني تكييف", "فني أجهزة"] },
-            { id: 4, main_category: "النقل والتركيب", sub_categories: ["عفش", "فك وتركيب", "تغليف", "ونش"] },
-            { id: 5, main_category: "الأنظمة الأمنية والضمان", sub_categories: ["تركيب كاميرات", "تركيب إنتركم", "تركيب إنذار", "حلول security"] },
-            { id: 6, main_category: "الخدمات اليومية والرعاية", sub_categories: ["رعاية كبار السن", "رعاية الأطفال"] },
-            { id: 7, main_category: "خدمات الحدائق والمساحات الخارجية", sub_categories: ["تنسيق الحدائق", "قص الأشجار", "تركيب شبكات الري", "تنظيف الحدائق"] },
-            { id: 8, main_category: "صيانة السيارات", sub_categories: ["صيانة دورية", "فحص الأعطال", "تغيير الزيوت", "إطارات", "غسيل سيارات"] }
-        ];
-
-        function normalizeArabic(text) {
-            return text.replace(/[أإآا]/g, 'ا')
-                       .replace(/ة/g, 'ه')
-                       .replace(/ي/g, 'ى');
-        }
-
-        searchInput.addEventListener('input', function () {
-            const query = normalizeArabic(this.value.trim().toLowerCase());
-            
-            if (query === '') {
-                cards.forEach(card => card.style.display = '');
-                noResultsState.style.display = 'none';
-                servicesGrid.style.display = '';
-                return;
-            }
-
-            let hasVisibleCards = false;
-
-            cards.forEach(card => {
-                const title = card.querySelector('h3').textContent.trim();
-                const normalizedTitle = normalizeArabic(title.toLowerCase());
-                
-                // Find corresponding data object
-                const dataObj = categoriesData.find(cat => normalizeArabic(cat.main_category.toLowerCase()) === normalizedTitle);
-                
-                let isMatch = false;
-                
-                if (dataObj) {
-                    // Check if query matches main category
-                    if (normalizedTitle.includes(query)) {
-                        isMatch = true;
-                    } else {
-                        // Check if query matches any sub category
-                        const subMatch = dataObj.sub_categories.some(sub => 
-                            normalizeArabic(sub.toLowerCase()).includes(query)
-                        );
-                        if (subMatch) {
-                            isMatch = true;
-                        }
-                    }
-                } else {
-                    // Fallback just in case dataObj is not found
-                    if (normalizedTitle.includes(query)) isMatch = true;
-                }
-
-                if (isMatch) {
-                    card.style.display = '';
-                    hasVisibleCards = true;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            if (hasVisibleCards) {
-                noResultsState.style.display = 'none';
-                servicesGrid.style.display = '';
-            } else {
-                noResultsState.style.display = 'flex';
-                servicesGrid.style.display = 'none';
-            }
-        });
-
-        // Dynamic placeholder typing effect
-        const placeholderPhrases = [
-            "ابحث عن: تنظيف منازل...", 
-            "ابحث عن: سباكة...", 
-            "ابحث عن: تركيب كاميرات...", 
-            "ابحث عن: فني تكييف...", 
-            "ابحث عن: نقاشة...", 
-            "ابحث عن: عفش ونقل..."
-        ];
-
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let isPausedForTyping = false;
-        let typingTimeout;
-
-        function typePlaceholder() {
-            if (isPausedForTyping) return;
-
-            const currentPhrase = placeholderPhrases[phraseIndex];
-
-            if (isDeleting) {
-                searchInput.setAttribute('placeholder', currentPhrase.substring(0, charIndex - 1));
-                charIndex--;
-            } else {
-                searchInput.setAttribute('placeholder', currentPhrase.substring(0, charIndex + 1));
-                charIndex++;
-            }
-
-            // Typing speed: slower for typing, faster for deleting
-            let typeSpeed = isDeleting ? 30 : 80;
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                // Word is fully typed, pause before deleting
-                typeSpeed = 1500;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                // Word is fully deleted, move to next word
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % placeholderPhrases.length;
-                typeSpeed = 500; // Pause briefly before typing next word
-            }
-
-            typingTimeout = setTimeout(typePlaceholder, typeSpeed);
-        }
-
-        // Start the animation
-        typePlaceholder();
-
-        // Handle user interaction (pause animation if user focuses the input)
-        searchInput.addEventListener('focus', () => {
-            isPausedForTyping = true;
-            clearTimeout(typingTimeout);
-            searchInput.setAttribute('placeholder', 'ابحث عن خدمة...');
-        });
-
-        // Resume animation if input is empty upon losing focus
-        searchInput.addEventListener('blur', () => {
-            if (searchInput.value.trim() === '') {
-                isPausedForTyping = false;
-                charIndex = 0;
-                isDeleting = false;
-                typePlaceholder();
-            }
-        });
-
-        // Discrete step-by-step slider for RTL
-        const track = document.getElementById('qs-track');
-        const trackContainer = document.querySelector('.qs-track-container');
-        const btnPrev = document.getElementById('qs-btn-prev');
-        const btnNext = document.getElementById('qs-btn-next');
-
-        if (track && trackContainer) {
-            const originalCards = Array.from(track.children);
-            const numOriginalCards = originalCards.length;
-            
-            // Clone all original cards to the end to ensure seamless looping
-            originalCards.forEach(card => {
-                const clone = card.cloneNode(true);
-                clone.setAttribute('aria-hidden', 'true');
-                track.appendChild(clone);
-            });
-
-            let currentIndex = 0;
-            let autoSlideInterval;
-            let isHovering = false;
-            let isTransitioning = false;
-
-            function getItemWidth() {
-                const cardWidth = originalCards[0].offsetWidth;
-                const gap = parseFloat(window.getComputedStyle(track).gap) || 0;
-                return cardWidth + gap;
-            }
-
-            function updateSliderPosition(animate = true) {
-                if (animate) {
-                    track.style.transition = 'transform 0.5s ease-in-out';
-                    isTransitioning = true;
-                    setTimeout(() => {
-                        isTransitioning = false;
-                    }, 500);
-                } else {
-                    track.style.transition = 'none';
-                    isTransitioning = false;
-                }
-                const itemWidth = getItemWidth();
-                // In RTL, translating positive X moves the track right, revealing items on the left
-                track.style.transform = `translateX(${currentIndex * itemWidth}px)`;
-            }
-
-            function moveToNext() {
-                if (isTransitioning) return;
-                currentIndex++;
-                updateSliderPosition(true);
-
-                // If we reached the first cloned card
-                if (currentIndex === numOriginalCards) {
-                    // Wait for transition to finish, then snap back
-                    setTimeout(() => {
-                        currentIndex = 0;
-                        updateSliderPosition(false);
-                    }, 500); // matches CSS transition duration
-                }
-            }
-
-            function moveToPrev() {
-                if (isTransitioning) return;
-                if (currentIndex === 0) {
-                    // Instantly snap to the cloned version
-                    currentIndex = numOriginalCards;
-                    updateSliderPosition(false);
-                    
-                    // Force a reflow so the instant jump takes effect
-                    track.offsetHeight; 
-                }
-                currentIndex--;
-                updateSliderPosition(true);
-            }
-
-            function startAutoSlide() {
-                if (!autoSlideInterval && !isHovering) {
-                    autoSlideInterval = setInterval(moveToNext, 3000); // Slide every 3 seconds
-                }
-            }
-
-            function stopAutoSlide() {
-                clearInterval(autoSlideInterval);
-                autoSlideInterval = null;
-            }
-
-            function resetAutoSlide() {
-                stopAutoSlide();
-                startAutoSlide();
-            }
-
-            startAutoSlide();
-
-            // Pause on hover
-            trackContainer.addEventListener('mouseenter', () => {
-                isHovering = true;
-                stopAutoSlide();
-            });
-            trackContainer.addEventListener('mouseleave', () => {
-                isHovering = false;
-                startAutoSlide();
-            });
-
-            // Adjust on resize
-            window.addEventListener('resize', () => {
-                updateSliderPosition(false);
-            });
-
-            // Manual controls
-            if (btnPrev && btnNext) {
-                btnNext.addEventListener('click', () => {
-                    moveToNext();
-                    resetAutoSlide();
-                });
-                
-                btnPrev.addEventListener('click', () => {
-                    moveToPrev();
-                    resetAutoSlide();
-                });
-            }
-        }
-
-        // Mobile menu
-        const mobileBtn  = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-nav-menu');
-        if (mobileBtn && mobileMenu) {
-            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-        }
-    </script>
-
+    <script src="services.js"></script>
 </body>
 </html>
