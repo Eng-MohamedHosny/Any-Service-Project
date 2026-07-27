@@ -459,4 +459,19 @@ document.addEventListener('DOMContentLoaded', () => {
             qsTrack.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
         });
     }
+
+    // Forward clicks on main categories to subcategories view
+    const allCategoryCards = document.querySelectorAll('.s-card, .service-card');
+    allCategoryCards.forEach(card => {
+        // Only apply if the card contains an h3 with the category name
+        const titleEl = card.querySelector('h3');
+        if (titleEl) {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', () => {
+                const categoryName = titleEl.textContent.trim();
+                const params = new URLSearchParams({ category: categoryName });
+                window.location.href = 'services.html?' + params.toString();
+            });
+        }
+    });
 });

@@ -7,7 +7,15 @@
 	bottom: 24px;
 	right: 24px;
 	z-index: 10000;
-	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-family:
+		system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		"Segoe UI",
+		Roboto,
+		"Helvetica Neue",
+		Arial,
+		sans-serif;
 	font-weight: 500;
 	direction: rtl;
 }
@@ -292,7 +300,6 @@
 		transform 0.2s ease,
 		background 0.2s ease;
 	flex-shrink: 0;
-	margin-left: 14px; /* Added more space from the left */
 }
 .chatbot-input button:hover {
 	transform: scale(1.05);
