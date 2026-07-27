@@ -373,7 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			.map(
 				(faq) => `
 			<div class="faq-item">
-				<button class="faq-question">
+				<button type="button" class="faq-question">
 					<span>${faq.q}</span>
 					<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
 				</button>
@@ -383,14 +383,24 @@ document.addEventListener("DOMContentLoaded", () => {
 			)
 			.join("");
 
-		// Accordion toggle
-		faqList.addEventListener("click", (e) => {
-			const btn = e.target.closest(".faq-question");
-			if (!btn) return;
-			const item = btn.closest(".faq-item");
-			const isOpen = item.classList.contains("open");
-			faqList.querySelectorAll(".faq-item.open").forEach((el) => el.classList.remove("open"));
-			if (!isOpen) item.classList.add("open");
+		// Accordion toggle (Direct Binding for maximum reliability)
+		const questions = faqList.querySelectorAll(".faq-question");
+		questions.forEach((btn) => {
+			btn.onclick = function (e) {
+				e.preventDefault();
+				const item = this.closest(".faq-item");
+				if (!item) return;
+
+				const isOpen = item.classList.contains("open");
+
+				// Close all others
+				faqList.querySelectorAll(".faq-item").forEach((el) => {
+					if (el !== item) el.classList.remove("open");
+				});
+
+				// Toggle current
+				item.classList.toggle("open");
+			};
 		});
 	}
 
