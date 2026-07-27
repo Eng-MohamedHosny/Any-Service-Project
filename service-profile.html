@@ -17,6 +17,8 @@
     
     <script src="script.js" defer></script>
     <script src="service-profile.js" defer></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <!-- ── Navbar ── -->
@@ -484,7 +486,7 @@
                 setTimeout(() => toast.classList.add('show'), 10);
                 setTimeout(() => {
                     const urlParams = new URLSearchParams(window.location.search);
-                    urlParams.set('discount', '50');
+                    urlParams.set('discount', 'NEW50');
                     window.location.href = 'booking.html?' + urlParams.toString();
                 }, 2000);
             ">تفعيل الخصم</button>

@@ -21,6 +21,8 @@
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script>
     <script src="src/booking/steps.js" defer></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="booking-page">
     <!-- Header -->
@@ -41,34 +43,30 @@
         <!-- Stepper -->
         <div class="stepper-wrapper">
             <div class="step active" data-step="1">
-                <div class="step-circle">1</div>
+                <div class="step-circle"><i class="fa-solid fa-screwdriver-wrench"></i></div>
                 <div class="step-content">
                     <div class="step-label">توصيف العطل / الطلب</div>
-                    <div class="step-desc">اختر الخدمة ووصف المشكلة بالتفصيل</div>
                 </div>
             </div>
             <div class="step-line"></div>
             <div class="step" data-step="2">
-                <div class="step-circle">2</div>
+                <div class="step-circle"><i class="fa-regular fa-calendar"></i></div>
                 <div class="step-content">
                     <div class="step-label">تحديد موعد</div>
-                    <div class="step-desc">اختر التاريخ والوقت المناسب</div>
                 </div>
             </div>
             <div class="step-line"></div>
             <div class="step" data-step="3">
-                <div class="step-circle">3</div>
+                <div class="step-circle"><i class="fa-solid fa-check-double"></i></div>
                 <div class="step-content">
                     <div class="step-label">تأكيد الطلب</div>
-                    <div class="step-desc">راجع تفاصيل الطلب والموعد قبل التأكيد</div>
                 </div>
             </div>
             <div class="step-line"></div>
             <div class="step" data-step="4">
-                <div class="step-circle">4</div>
+                <div class="step-circle"><i class="fa-regular fa-credit-card"></i></div>
                 <div class="step-content">
                     <div class="step-label">الدفع</div>
-                    <div class="step-desc">اختر طريقة الدفع وأكمل عملية الدفع</div>
                 </div>
             </div>
         </div>
@@ -132,10 +130,13 @@
                 </div>
 
                 <div class="summary-total-block">
+                    <span class="total-label">الإجمالي</span>
                     <div class="total-val">
                         <strong id="summary-price-val">—</strong> ج.م
                     </div>
-                    <span class="total-label">الإجمالي</span>
+                    <div id="summary-savings" class="summary-savings hidden">
+                        لقد وفرت: <strong id="summary-savings-val">0</strong> ج.م
+                    </div>
                 </div>
             </div>
         </aside>
@@ -156,35 +157,58 @@
 
                 <div class="form-group">
                     <label>إرفاق صور (اختياري)</label>
-                    <div class="file-upload-zone" id="file-drop-zone">
-                        <div class="upload-icon">📷</div>
-                        <p>اضغط هنا أو اسحب الصور للإفلات</p>
-                        <span>الحد الأقصى 3 صور (PNG, JPG)</span>
-                        <input type="file" id="file-input" multiple accept="image/png, image/jpeg" style="display: none;">
+                    <div class="gallery-upload-container">
+                        <!-- Upload Area -->
+                        <div class="gallery-drop-zone" id="file-drop-zone">
+                            <div class="upload-icon-circle">
+                                <i class="fa-regular fa-image"></i>
+                            </div>
+                            <div class="upload-text">
+                                <h3>رفع صور للطلب</h3>
+                                <p class="subtitle">اسحب وأفلت الصور هنا أو انقر للتصفح</p>
+                                <p class="limits">الحد الأقصى 3 صور (PNG, JPG) بحجم 5MB لكل صورة</p>
+                            </div>
+                            <button type="button" class="btn-select-images" onclick="document.getElementById('file-input').click()">
+                                <i class="fa-solid fa-upload"></i> اختيار الصور
+                            </button>
+                            <input type="file" id="file-input" multiple accept="image/png, image/jpeg, image/jpg" style="display: none;">
+                        </div>
+
+                        <!-- Gallery Stats -->
+                        <div class="gallery-stats" id="gallery-stats" style="display: none;">
+                            <div class="stats-info">
+                                <h4>الصور المرفقة (<span id="gallery-count">0</span>/3)</h4>
+                                <div class="stats-size">الإجمالي: <span id="gallery-size">0 KB</span></div>
+                            </div>
+                            <button type="button" class="btn-clear-all" id="btn-clear-all">مسح الكل</button>
+                        </div>
+
+                        <!-- Image Grid -->
+                        <div id="file-preview-list" class="gallery-grid"></div>
                     </div>
-                    <div id="file-preview-list" class="file-preview-list"></div>
+
+                    <!-- Fullscreen Preview Modal -->
+                    <div id="image-preview-modal" class="image-preview-modal">
+                        <button type="button" class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                        <img src="" alt="Preview" id="modal-img">
+                    </div>
                 </div>
             </section>
 
             <!-- Step 2: Date & Time -->
             <section class="step-section hidden" id="step-2">
-                <div class="datetime-container">
-                    
-                    <!-- Right Column: Calendar -->
-                    <div class="datetime-col calendar-col">
-                        <h3 class="col-title">اختر التاريخ</h3>
-                        <div class="calendar-wrapper">
+                <div class="shadcn-card">
+                    <div class="shadcn-card-content">
+                        <!-- Right Panel: Calendar -->
+                        <div class="calendar-panel">
                             <input type="text" id="date-picker-inline" style="display: none;">
                         </div>
-                    </div>
-
-                    <div class="vertical-divider"></div>
-
-                    <!-- Left Column: Time Slots -->
-                    <div class="datetime-col timeslots-col">
-                        <h3 class="col-title">اختر الوقت</h3>
-                        <div class="timeslot-grid" id="timeslot-grid">
-                            <!-- Time slots generated by JS -->
+                        
+                        <!-- Left Panel: Time Slots -->
+                        <div class="time-panel no-scrollbar">
+                            <div class="timeslot-grid shadcn-time-grid" id="timeslot-grid">
+                                <!-- Time slots generated by JS -->
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -211,6 +235,7 @@
                         <div>
                             <h5>المرفقات</h5>
                             <p id="review-attachments">0 صور</p>
+                            <div id="review-images-container" style="display: flex; gap: 0.8rem; margin-top: 0.8rem;"></div>
                         </div>
                     </div>
                 </div>
@@ -221,40 +246,159 @@
                 <h2>الدفع</h2>
                 <p class="section-subtitle">اختر طريقة الدفع المناسبة لك.</p>
                 
+                <!-- Payment Methods Tabs -->
                 <div class="payment-methods">
-                    <div class="payment-card active" data-method="credit">
-                        <div class="payment-icon">💳</div>
-                        <span>بطاقة ائتمانية</span>
+                    <div class="payment-card active" data-method="instapay">
+                        <div class="payment-icon"><img src="images/instapay.png" alt="انستا باي"></div>
+                        <span>انستا باي</span>
                     </div>
-                    <div class="payment-card" data-method="mada">
-                        <div class="payment-icon">🏦</div>
-                        <span>محافظ إلكترونية</span>
+                    <div class="payment-card" data-method="wallets">
+                        <div class="payment-icon"><i class="fa-solid fa-wallet" style="color: #475569;"></i></div>
+                        <span>محافظ بنكية</span>
                     </div>
-                    <div class="payment-card" data-method="transfer">
-                        <div class="payment-icon">💸</div>
-                        <span>تحويل بنكي</span>
+                    <div class="payment-card" data-method="fawry">
+                        <div class="payment-icon"><img src="images/فوري.png" alt="فوري"></div>
+                        <span>فوري</span>
                     </div>
                 </div>
 
-                <div class="payment-form" id="payment-credit-form">
-                    <div class="form-group">
-                        <label>رقم البطاقة</label>
-                        <input type="text" placeholder="0000 0000 0000 0000" dir="ltr">
+                <!-- Instapay Form -->
+                <div class="payment-form active" id="payment-instapay-form">
+                    <div class="instapay-options">
+                        <button type="button" class="instapay-tab active" data-tab="qr">
+                            <i class="fa-solid fa-qrcode"></i> QR Code
+                        </button>
+                        <button type="button" class="instapay-tab" data-tab="id">
+                            <i class="fa-solid fa-at"></i> المعرّف
+                        </button>
+                        <button type="button" class="instapay-tab" data-tab="phone">
+                            <i class="fa-solid fa-mobile-screen"></i> رقم الهاتف
+                        </button>
                     </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>تاريخ الانتهاء</label>
-                            <input type="text" placeholder="MM/YY" dir="ltr">
+                    <div class="instapay-content">
+                        <div class="instapay-pane active" id="instapay-qr">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="QR Code" class="qr-image">
+                            <p>قم بمسح الكود أعلاه باستخدام تطبيق انستا باي الخاص بك.</p>
                         </div>
-                        <div class="form-group">
-                            <label>CVV</label>
-                            <input type="text" placeholder="123" dir="ltr">
+                        <div class="instapay-pane hidden" id="instapay-id">
+                            <p>حول إلى المعرّف التالي:</p>
+                            <div class="copy-box">
+                                <span class="copy-text">@any-service</span>
+                                <button type="button" class="btn-copy-code" onclick="copyText('@any-service', this)">نسخ</button>
+                            </div>
+                        </div>
+                        <div class="instapay-pane hidden" id="instapay-phone">
+                            <p>حول إلى رقم الهاتف التالي:</p>
+                            <div class="copy-box">
+                                <span class="copy-text">010038538293</span>
+                                <button type="button" class="btn-copy-code" onclick="copyText('010038538293', this)">نسخ</button>
+                            </div>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label>اسم حامل البطاقة</label>
-                        <input type="text" placeholder="الاسم كما هو على البطاقة">
+                    <div class="form-group mt-4">
+                        <label>الرقم المحول منه</label>
+                        <input type="text" id="instapay-sender-phone" placeholder="أدخل رقم الهاتف الذي حولت منه">
                     </div>
+                    <div class="form-group">
+                        <label>إرفاق إيصال التحويل</label>
+                        <div class="compact-uploader" id="instapay-uploader">
+                            <input type="file" id="instapay-receipt" accept="image/*" class="sr-only" multiple>
+                            <button type="button" class="btn-upload btn-outline">
+                                <i class="fa-solid fa-plus"></i> إضافة صور
+                            </button>
+                            <div class="upload-preview-container">
+                                <p class="upload-placeholder">اسحب الصور هنا أو اضغط للإضافة (بحد أقصى 3 صور)</p>
+                                <div class="upload-preview-list" id="instapay-preview-list"></div>
+                            </div>
+                            <div class="upload-count" id="instapay-upload-count">0/3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wallets Form -->
+                <div class="payment-form hidden" id="payment-wallets-form">
+                    <div class="wallets-grid">
+                        <div class="wallet-option active" data-wallet="vodafone" data-prefix="010" data-number="010038538293" data-ussd="*9*7*010038538293*AMOUNT#">
+                            <img src="images/vodafone.png" alt="فودافون">
+                            <span>010</span>
+                        </div>
+                        <div class="wallet-option" data-wallet="etisalat" data-prefix="011" data-number="011038538293" data-ussd="*777*011038538293*AMOUNT#">
+                            <img src="images/etisalat.png" alt="اتصالات">
+                            <span>011</span>
+                        </div>
+                        <div class="wallet-option" data-wallet="orange" data-prefix="012" data-number="012038538293" data-ussd="*115*1*2*3*012038538293*AMOUNT#">
+                            <img src="images/orange.svg" alt="أورنج">
+                            <span>012</span>
+                        </div>
+                        <div class="wallet-option" data-wallet="we" data-prefix="015" data-number="015038538293" data-ussd="*322*015038538293*AMOUNT#">
+                            <img src="images/we.svg" alt="وي">
+                            <span>015</span>
+                        </div>
+                    </div>
+                    
+                    <div class="wallet-details mt-4">
+                        <p>حول إلى الرقم التالي:</p>
+                        <div class="copy-box">
+                            <span class="copy-text" id="wallet-receiver-number">010038538293</span>
+                            <button type="button" class="btn-copy-code" onclick="copyText(document.getElementById('wallet-receiver-number').innerText, this)">نسخ</button>
+                        </div>
+                        
+                        <p class="mt-3">أو استخدم كود التحويل السريع:</p>
+                        <div class="copy-box ussd-box">
+                            <span class="copy-text" id="wallet-ussd-code">*9*7*010038538293*250#</span>
+                            <button type="button" class="btn-copy-code" onclick="copyText(document.getElementById('wallet-ussd-code').innerText, this)">نسخ</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-4">
+                        <label>الرقم المحول منه</label>
+                        <input type="text" id="wallet-sender-phone" placeholder="أدخل رقم الهاتف الذي حولت منه">
+                    </div>
+                    <div class="form-group">
+                        <label>صورة رسالة التأكيد</label>
+                        <div class="compact-uploader" id="wallet-uploader">
+                            <input type="file" id="wallet-receipt" accept="image/*" class="sr-only" multiple>
+                            <button type="button" class="btn-upload btn-outline">
+                                <i class="fa-solid fa-plus"></i> إضافة صور
+                            </button>
+                            <div class="upload-preview-container">
+                                <p class="upload-placeholder">اسحب الصور هنا أو اضغط للإضافة (بحد أقصى 3 صور)</p>
+                                <div class="upload-preview-list" id="wallet-preview-list"></div>
+                            </div>
+                            <div class="upload-count" id="wallet-upload-count">0/3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fawry Form -->
+                <div class="payment-form hidden" id="payment-fawry-form">
+                    <div id="fawry-loading" class="fawry-loading">
+                        <div class="spinner"></div>
+                        <p>جاري إنشاء كود الدفع...</p>
+                    </div>
+                    <div id="fawry-result" class="fawry-result hidden">
+                        <div class="fawry-code-box">
+                            <span class="fawry-ref" id="fawry-code-val">938475028</span>
+                            <button type="button" class="btn-copy-code" onclick="copyText('938475028', this)">نسخ الكود</button>
+                        </div>
+                        <div class="fawry-instructions">
+                            <p>1. توجه إلى أقرب منفذ فوري.</p>
+                            <p>2. اطلب الدفع باستخدام "كود فوري باي" أو الدفع المرجعي.</p>
+                            <p>3. أعطِ التاجر الكود الموضح أعلاه.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="discount-section">
+                    <h3 class="discount-title">هل لديك كود خصم؟</h3>
+                    <div class="discount-input-wrapper">
+                        <div class="discount-icon-container">
+                            <img src="images/discound-present (1).png" alt="هدية خصم" class="discount-present-icon">
+                        </div>
+                        <input type="text" id="discount-code-input" placeholder="أدخل كود الخصم هنا (مثال: KHDMA50)">
+                        <button type="button" id="btn-activate-discount" class="btn-activate-discount">تفعيل</button>
+                    </div>
+                    <div id="discount-message" class="discount-message hidden"></div>
                 </div>
             </section>
             <!-- Action Buttons -->

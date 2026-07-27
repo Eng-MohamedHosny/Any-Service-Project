@@ -1,69 +1,87 @@
 document.addEventListener("DOMContentLoaded", () => {
 	// ── 0. FLOATING DISCOUNT WIDGET (Event Delegation) ───────────────────────────
-	document.addEventListener('click', (e) => {
-		const floatingDiscount = document.getElementById('floating-discount');
+	document.addEventListener("click", (e) => {
+		const floatingDiscount = document.getElementById("floating-discount");
 		if (!floatingDiscount) return;
 
 		// Toggle Popup
-		if (e.target.closest('#discount-toggle')) {
-			floatingDiscount.classList.toggle('show-popup');
+		if (e.target.closest("#discount-toggle")) {
+			floatingDiscount.classList.toggle("show-popup");
 		}
-		
+
 		// Close Popup
-		if (e.target.closest('#close-discount')) {
-			floatingDiscount.classList.remove('show-popup');
+		if (e.target.closest("#close-discount")) {
+			floatingDiscount.classList.remove("show-popup");
 		}
 
 		// Activate Discount Button
-		if (e.target.closest('#btn-activate-discount')) {
+		if (e.target.closest("#btn-activate-discount")) {
 			e.preventDefault();
-			
+
 			// Create toast if it doesn't exist
-			let toast = document.getElementById('discount-toast');
+			let toast = document.getElementById("discount-toast");
 			if (!toast) {
-				toast = document.createElement('div');
-				toast.id = 'discount-toast';
-				toast.className = 'sp-toast';
+				toast = document.createElement("div");
+				toast.id = "discount-toast";
+				toast.className = "sp-toast";
 				toast.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> <span>تم تفعيل خصم 50% بنجاح! جاري تحويلك للحجز...</span>`;
 				document.body.appendChild(toast);
 			}
-			
+
 			// Show toast
-			setTimeout(() => toast.classList.add('show'), 10);
-			
+			setTimeout(() => toast.classList.add("show"), 10);
+
 			// Redirect to stepper after 2 seconds
 			setTimeout(() => {
 				const urlParams = new URLSearchParams(window.location.search);
-				urlParams.set('discount', '50');
-				window.location.href = 'booking.html?' + urlParams.toString();
+				urlParams.set("discount", "NEW50");
+				window.location.href = "booking.html?" + urlParams.toString();
 			}, 2000);
 		}
 	});
 
-	// ── 1. SCROLL REVEAL ──────────────────────────────────────
-	const revealObserver = new IntersectionObserver((entries) => {
-		entries.forEach(entry => {
-			if (entry.isIntersecting) {
-				entry.target.classList.add('visible');
-				revealObserver.unobserve(entry.target);
+	// Auto-popup logic: show after 10s, hide after 4s, only once per session
+	if (!sessionStorage.getItem("autoPopupShown")) {
+		setTimeout(() => {
+			const floatingDiscount = document.getElementById("floating-discount");
+			if (floatingDiscount && !floatingDiscount.classList.contains("show-popup")) {
+				floatingDiscount.classList.add("show-popup");
+				sessionStorage.setItem("autoPopupShown", "true");
+
+				// Close after 4 seconds
+				setTimeout(() => {
+					floatingDiscount.classList.remove("show-popup");
+				}, 8000);
 			}
-		});
-	}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+		}, 10000);
+	}
+	// ── 1. SCROLL REVEAL ──────────────────────────────────────
+	const revealObserver = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add("visible");
+					revealObserver.unobserve(entry.target);
+				}
+			});
+		},
+		{ threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
+	);
 
 	// Auto-tag all main section wrappers and their children
-	document.querySelectorAll('.sp-container > section').forEach((section, i) => {
-		section.classList.add('sp-reveal');
+	document.querySelectorAll(".sp-container > section").forEach((section, i) => {
+		section.classList.add("sp-reveal");
 	});
-	document.querySelectorAll('.feature-item, .includes-list li, .type-card, .faq-item, .review-sample').forEach((el, i) => {
-		el.classList.add('sp-reveal', `sp-reveal-delay-${Math.min(i % 5 + 1, 5)}`);
+	document.querySelectorAll(".feature-item, .includes-list li, .type-card, .faq-item, .review-sample").forEach((el, i) => {
+		el.classList.add("sp-reveal", `sp-reveal-delay-${Math.min((i % 5) + 1, 5)}`);
 	});
-	document.querySelectorAll('.sp-reveal').forEach(el => revealObserver.observe(el));
+	document.querySelectorAll(".sp-reveal").forEach((el) => revealObserver.observe(el));
 
 	// ── 2. HERO GRADIENT PER CATEGORY ────────────────────────
-	const carousel = document.querySelector('.sp-hero-carousel');
+	const carousel = document.querySelector(".sp-hero-carousel");
 
 	// ── 3. COUNTER ANIMATION ──────────────────────────────────
-	const statsBar = document.getElementById('sp-stats-bar');
+	const statsBar = document.getElementById("sp-stats-bar");
 	let countersStarted = false;
 	const animateCounter = (el) => {
 		const target = parseInt(el.dataset.target, 10);
@@ -72,26 +90,29 @@ document.addEventListener("DOMContentLoaded", () => {
 		const step = (now) => {
 			const progress = Math.min((now - start) / duration, 1);
 			const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-			el.textContent = Math.round(eased * target).toLocaleString('ar-EG');
+			el.textContent = Math.round(eased * target).toLocaleString("ar-EG");
 			if (progress < 1) requestAnimationFrame(step);
 		};
 		requestAnimationFrame(step);
 	};
 
 	if (statsBar) {
-		const statsObserver = new IntersectionObserver((entries) => {
-			if (entries[0].isIntersecting && !countersStarted) {
-				countersStarted = true;
-				// Staggered pop-in for stat items
-				document.querySelectorAll('.stat-item').forEach((item, i) => {
-					setTimeout(() => {
-						item.classList.add('animated');
-						const numEl = item.querySelector('.stat-number');
-						if (numEl) animateCounter(numEl);
-					}, i * 150);
-				});
-			}
-		}, { threshold: 0.4 });
+		const statsObserver = new IntersectionObserver(
+			(entries) => {
+				if (entries[0].isIntersecting && !countersStarted) {
+					countersStarted = true;
+					// Staggered pop-in for stat items
+					document.querySelectorAll(".stat-item").forEach((item, i) => {
+						setTimeout(() => {
+							item.classList.add("animated");
+							const numEl = item.querySelector(".stat-number");
+							if (numEl) animateCounter(numEl);
+						}, i * 150);
+					});
+				}
+			},
+			{ threshold: 0.4 },
+		);
 		statsObserver.observe(statsBar);
 	}
 
@@ -185,14 +206,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		// ── 2. Apply hero gradient based on service category
 		if (carousel) {
-			if (titleParam.includes('حشرات') || titleParam.includes('مكافحة') || titleParam.includes('رش')) {
-				carousel.classList.add('sp-hero-pest');
-			} else if (titleParam.includes('نظافة') || titleParam.includes('تنظيف') || titleParam.includes('غسيل')) {
-				carousel.classList.add('sp-hero-clean');
-			} else if (titleParam.includes('صيانة') || titleParam.includes('تصليح') || titleParam.includes('سباكة') || titleParam.includes('كهرباء')) {
-				carousel.classList.add('sp-hero-maint');
+			if (titleParam.includes("حشرات") || titleParam.includes("مكافحة") || titleParam.includes("رش")) {
+				carousel.classList.add("sp-hero-pest");
+			} else if (titleParam.includes("نظافة") || titleParam.includes("تنظيف") || titleParam.includes("غسيل")) {
+				carousel.classList.add("sp-hero-clean");
+			} else if (titleParam.includes("صيانة") || titleParam.includes("تصليح") || titleParam.includes("سباكة") || titleParam.includes("كهرباء")) {
+				carousel.classList.add("sp-hero-maint");
 			} else {
-				carousel.classList.add('sp-hero-default');
+				carousel.classList.add("sp-hero-default");
 			}
 		}
 	}
@@ -301,55 +322,56 @@ document.addEventListener("DOMContentLoaded", () => {
 	}
 
 	// --- FAQ Accordion (Dynamic per service) ---
-	const faqList = document.getElementById('faq-list');
+	const faqList = document.getElementById("faq-list");
 	if (faqList) {
-
 		// Category-specific FAQ data
 		const faqData = {
 			pest: [
-				{ q: 'هل يجب أن أغادر المنزل أثناء الرش؟', a: 'نعم، ننصح بإخلاء المكان لمدة ساعتين على الأقل بعد انتهاء الرش، خاصةً إذا كان في المنزل أطفال أو حيوانات أليفة. سيُعلمك الفني بالوقت المناسب للعودة.' },
-				{ q: 'هل المبيدات آمنة على أفراد الأسرة؟', a: 'جميع المبيدات التي نستخدمها مرخصة من وزارة الصحة المصرية وذات تأثير ضئيل جداً على الإنسان بعد انتهاء فترة التهوية الموصى بها (ساعتان). تبخّر المادة الفعالة يتم بسرعة دون أثر ضار.' },
-				{ q: 'كم مرة أحتاج الخدمة في السنة؟', a: 'يُنصح بجلسة وقائية كل 3 إلى 6 أشهر للحفاظ على المنزل خالياً من الحشرات تماماً، خاصةً في فصل الصيف. بعض الأماكن تحتاج تكراراً أقل بحسب درجة الإصابة الأولية.' },
-				{ q: 'هل الخدمة مضمونة في حالة عودة الحشرات؟', a: 'نعم، نوفر ضمان 30 يوماً. إذا عادت الحشرات خلال هذه الفترة، نُعيد الخدمة مجاناً دون أي رسوم إضافية. فقط أخبرنا وسيصل الفني في أقرب وقت.' },
-				{ q: 'هل أحتاج إلى تغطية الأطعمة والأواني قبل الرش؟', a: 'نعم، ننصح بتغطية الأطعمة المكشوفة والأواني وإبعادها عن مناطق الرش. الفني سيوجهك بالإرشادات الكاملة قبل بدء العمل للحفاظ على سلامة كل شيء.' },
+				{ q: "هل يجب أن أغادر المنزل أثناء الرش؟", a: "نعم، ننصح بإخلاء المكان لمدة ساعتين على الأقل بعد انتهاء الرش، خاصةً إذا كان في المنزل أطفال أو حيوانات أليفة. سيُعلمك الفني بالوقت المناسب للعودة." },
+				{ q: "هل المبيدات آمنة على أفراد الأسرة؟", a: "جميع المبيدات التي نستخدمها مرخصة من وزارة الصحة المصرية وذات تأثير ضئيل جداً على الإنسان بعد انتهاء فترة التهوية الموصى بها (ساعتان). تبخّر المادة الفعالة يتم بسرعة دون أثر ضار." },
+				{ q: "كم مرة أحتاج الخدمة في السنة؟", a: "يُنصح بجلسة وقائية كل 3 إلى 6 أشهر للحفاظ على المنزل خالياً من الحشرات تماماً، خاصةً في فصل الصيف. بعض الأماكن تحتاج تكراراً أقل بحسب درجة الإصابة الأولية." },
+				{ q: "هل الخدمة مضمونة في حالة عودة الحشرات؟", a: "نعم، نوفر ضمان 30 يوماً. إذا عادت الحشرات خلال هذه الفترة، نُعيد الخدمة مجاناً دون أي رسوم إضافية. فقط أخبرنا وسيصل الفني في أقرب وقت." },
+				{ q: "هل أحتاج إلى تغطية الأطعمة والأواني قبل الرش؟", a: "نعم، ننصح بتغطية الأطعمة المكشوفة والأواني وإبعادها عن مناطق الرش. الفني سيوجهك بالإرشادات الكاملة قبل بدء العمل للحفاظ على سلامة كل شيء." },
 			],
 			cleaning: [
-				{ q: 'هل تحضرون معدات ومواد التنظيف أم أحتاج توفيرها؟', a: 'نحضر معنا جميع المعدات والمواد اللازمة للتنظيف. لا تحتاج إلى توفير أي شيء، فريقنا مجهز بالكامل بأحدث الأدوات ومواد التنظيف المتخصصة.' },
-				{ q: 'كم عدد أفراد الفريق الذي سيأتي للتنظيف؟', a: 'يعتمد ذلك على مساحة المكان. للشقق العادية يأتي فريق من 2 إلى 3 أفراد، وللمساحات الكبيرة أو التنظيف العميق نرسل فريقاً أكبر لإنجاز العمل في وقت أقل.' },
-				{ q: 'كم تستغرق عملية التنظيف لشقة متوسطة الحجم؟', a: 'في المتوسط تستغرق شقة 100م² ما بين ساعتين إلى ثلاث ساعات للتنظيف العادي، وقد تصل إلى 5 ساعات للتنظيف العميق (Deep Cleaning). ستحصل على تقدير دقيق عند الحجز.' },
-				{ q: 'هل يمكنني الحضور أثناء عملية التنظيف؟', a: 'بالتأكيد، يمكنك التواجد في المنزل أثناء التنظيف إذا رغبت. فريقنا محترف ومُدرَّب على الخصوصية والتعامل الاحترافي الكامل مع العملاء.' },
-				{ q: 'هل تنظفون المطابخ والحمامات بشكل عميق أيضاً؟', a: 'نعم، التنظيف يشمل الحمامات والمطابخ بشكل كامل وعميق، بما في ذلك تعقيم وتطهير الأسطح، إزالة الترسبات والجير، وتلميع الأرضيات والسيراميك.' },
+				{ q: "هل تحضرون معدات ومواد التنظيف أم أحتاج توفيرها؟", a: "نحضر معنا جميع المعدات والمواد اللازمة للتنظيف. لا تحتاج إلى توفير أي شيء، فريقنا مجهز بالكامل بأحدث الأدوات ومواد التنظيف المتخصصة." },
+				{ q: "كم عدد أفراد الفريق الذي سيأتي للتنظيف؟", a: "يعتمد ذلك على مساحة المكان. للشقق العادية يأتي فريق من 2 إلى 3 أفراد، وللمساحات الكبيرة أو التنظيف العميق نرسل فريقاً أكبر لإنجاز العمل في وقت أقل." },
+				{ q: "كم تستغرق عملية التنظيف لشقة متوسطة الحجم؟", a: "في المتوسط تستغرق شقة 100م² ما بين ساعتين إلى ثلاث ساعات للتنظيف العادي، وقد تصل إلى 5 ساعات للتنظيف العميق (Deep Cleaning). ستحصل على تقدير دقيق عند الحجز." },
+				{ q: "هل يمكنني الحضور أثناء عملية التنظيف؟", a: "بالتأكيد، يمكنك التواجد في المنزل أثناء التنظيف إذا رغبت. فريقنا محترف ومُدرَّب على الخصوصية والتعامل الاحترافي الكامل مع العملاء." },
+				{ q: "هل تنظفون المطابخ والحمامات بشكل عميق أيضاً؟", a: "نعم، التنظيف يشمل الحمامات والمطابخ بشكل كامل وعميق، بما في ذلك تعقيم وتطهير الأسطح، إزالة الترسبات والجير، وتلميع الأرضيات والسيراميك." },
 			],
 			maintenance: [
-				{ q: 'هل يمكنني معرفة تكلفة الإصلاح قبل البدء؟', a: 'نعم، يقوم الفني بفحص العطل أولاً ثم يُقدّم لك تقديراً واضحاً للتكلفة قبل بدء العمل. لن يُنفَّذ أي شيء دون موافقتك المسبقة على السعر.' },
-				{ q: 'هل قطع الغيار المستخدمة أصلية؟', a: 'نستخدم دائماً قطع غيار أصلية من الموزعين المعتمدين. في حالات نادرة جداً قد نستخدم بدائل معتمدة وعالية الجودة مع إعلامك مسبقاً والحصول على موافقتك.' },
-				{ q: 'ما هي مدة الضمان على أعمال الصيانة؟', a: 'نوفر ضمان 30 يوماً على جميع أعمال الصيانة التي نُنفذها. إذا عاد نفس العطل خلال هذه الفترة، سنُصلحه مجاناً تاماً بدون أي رسوم إضافية.' },
-				{ q: 'كم يستغرق الفني في الوصول بعد الحجز؟', a: 'في حالات الأعطال العاجلة، يمكننا إرسال فني خلال ساعتين في نطاق القاهرة الكبرى. في الحالات العادية، يُحدَّد موعد في نفس اليوم أو اليوم التالي حسب التوافر.' },
-				{ q: 'هل يمكن إجراء الصيانة الدورية الوقائية قبل حدوث الأعطال؟', a: 'بالطبع! نوفر خدمة الصيانة الوقائية الدورية للأجهزة والأنظمة (تكييفات، سباكة، كهرباء). هذه الخدمة توفر عليك تكاليف أعطال كبيرة مستقبلاً.' },
+				{ q: "هل يمكنني معرفة تكلفة الإصلاح قبل البدء؟", a: "نعم، يقوم الفني بفحص العطل أولاً ثم يُقدّم لك تقديراً واضحاً للتكلفة قبل بدء العمل. لن يُنفَّذ أي شيء دون موافقتك المسبقة على السعر." },
+				{ q: "هل قطع الغيار المستخدمة أصلية؟", a: "نستخدم دائماً قطع غيار أصلية من الموزعين المعتمدين. في حالات نادرة جداً قد نستخدم بدائل معتمدة وعالية الجودة مع إعلامك مسبقاً والحصول على موافقتك." },
+				{ q: "ما هي مدة الضمان على أعمال الصيانة؟", a: "نوفر ضمان 30 يوماً على جميع أعمال الصيانة التي نُنفذها. إذا عاد نفس العطل خلال هذه الفترة، سنُصلحه مجاناً تاماً بدون أي رسوم إضافية." },
+				{ q: "كم يستغرق الفني في الوصول بعد الحجز؟", a: "في حالات الأعطال العاجلة، يمكننا إرسال فني خلال ساعتين في نطاق القاهرة الكبرى. في الحالات العادية، يُحدَّد موعد في نفس اليوم أو اليوم التالي حسب التوافر." },
+				{ q: "هل يمكن إجراء الصيانة الدورية الوقائية قبل حدوث الأعطال؟", a: "بالطبع! نوفر خدمة الصيانة الوقائية الدورية للأجهزة والأنظمة (تكييفات، سباكة، كهرباء). هذه الخدمة توفر عليك تكاليف أعطال كبيرة مستقبلاً." },
 			],
 			default: [
-				{ q: 'كيف يمكنني حجز الخدمة؟', a: 'يمكنك الحجز مباشرةً من الموقع بالضغط على "احجز الآن" أو عبر التواصل معنا على واتساب. ستختار الموعد المناسب لك وسيصل الفريق في الوقت المحدد.' },
-				{ q: 'هل هناك رسوم فحص أو زيارة قبل تنفيذ الخدمة؟', a: 'لا، زيارة المعاينة مجانية تماماً. يزور الفني المكان، يُقيّم المتطلبات، ويُقدم لك تسعيراً واضحاً قبل أي التزام.' },
-				{ q: 'ما طرق الدفع المتاحة؟', a: 'نقبل الدفع نقداً عند الانتهاء من الخدمة، كما ندعم التحويل البنكي وبطاقات الدفع الإلكتروني. اختر الطريقة الأنسب لك.' },
-				{ q: 'ما هو نطاق تغطية الخدمة؟', a: 'نغطي حالياً القاهرة الكبرى والجيزة والإسكندرية. نعمل على التوسع المستمر لتغطية المزيد من المناطق قريباً.' },
-				{ q: 'كيف أتأكد من مستوى الفنيين؟', a: 'جميع فنيينا اجتازوا اختبارات كفاءة عملية وتم التحقق من هويتهم. يمكنك أيضاً الاطلاع على تقييمات العملاء السابقين لكل فني قبل الحجز.' },
-			]
+				{ q: "كيف يمكنني حجز الخدمة؟", a: 'يمكنك الحجز مباشرةً من الموقع بالضغط على "احجز الآن" أو عبر التواصل معنا على واتساب. ستختار الموعد المناسب لك وسيصل الفريق في الوقت المحدد.' },
+				{ q: "هل هناك رسوم فحص أو زيارة قبل تنفيذ الخدمة؟", a: "لا، زيارة المعاينة مجانية تماماً. يزور الفني المكان، يُقيّم المتطلبات، ويُقدم لك تسعيراً واضحاً قبل أي التزام." },
+				{ q: "ما طرق الدفع المتاحة؟", a: "نقبل الدفع نقداً عند الانتهاء من الخدمة، كما ندعم التحويل البنكي وبطاقات الدفع الإلكتروني. اختر الطريقة الأنسب لك." },
+				{ q: "ما هو نطاق تغطية الخدمة؟", a: "نغطي حالياً القاهرة الكبرى والجيزة والإسكندرية. نعمل على التوسع المستمر لتغطية المزيد من المناطق قريباً." },
+				{ q: "كيف أتأكد من مستوى الفنيين؟", a: "جميع فنيينا اجتازوا اختبارات كفاءة عملية وتم التحقق من هويتهم. يمكنك أيضاً الاطلاع على تقييمات العملاء السابقين لكل فني قبل الحجز." },
+			],
 		};
 
 		// Determine which FAQ set to use
 		let faqs = faqData.default;
 		if (titleParam) {
-			if (titleParam.includes('حشرات') || titleParam.includes('مكافحة') || titleParam.includes('رش')) {
+			if (titleParam.includes("حشرات") || titleParam.includes("مكافحة") || titleParam.includes("رش")) {
 				faqs = faqData.pest;
-			} else if (titleParam.includes('نظافة') || titleParam.includes('تنظيف') || titleParam.includes('غسيل')) {
+			} else if (titleParam.includes("نظافة") || titleParam.includes("تنظيف") || titleParam.includes("غسيل")) {
 				faqs = faqData.cleaning;
-			} else if (titleParam.includes('صيانة') || titleParam.includes('تصليح') || titleParam.includes('سباكة') || titleParam.includes('كهرباء')) {
+			} else if (titleParam.includes("صيانة") || titleParam.includes("تصليح") || titleParam.includes("سباكة") || titleParam.includes("كهرباء")) {
 				faqs = faqData.maintenance;
 			}
 		}
 
 		// Render FAQ items
-		faqList.innerHTML = faqs.map(faq => `
+		faqList.innerHTML = faqs
+			.map(
+				(faq) => `
 			<div class="faq-item">
 				<button class="faq-question">
 					<span>${faq.q}</span>
@@ -357,16 +379,18 @@ document.addEventListener("DOMContentLoaded", () => {
 				</button>
 				<div class="faq-answer"><p>${faq.a}</p></div>
 			</div>
-		`).join('');
+		`,
+			)
+			.join("");
 
 		// Accordion toggle
-		faqList.addEventListener('click', (e) => {
-			const btn = e.target.closest('.faq-question');
+		faqList.addEventListener("click", (e) => {
+			const btn = e.target.closest(".faq-question");
 			if (!btn) return;
-			const item = btn.closest('.faq-item');
-			const isOpen = item.classList.contains('open');
-			faqList.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
-			if (!isOpen) item.classList.add('open');
+			const item = btn.closest(".faq-item");
+			const isOpen = item.classList.contains("open");
+			faqList.querySelectorAll(".faq-item.open").forEach((el) => el.classList.remove("open"));
+			if (!isOpen) item.classList.add("open");
 		});
 	}
 
