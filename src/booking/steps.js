@@ -129,8 +129,13 @@ document.addEventListener('DOMContentLoaded', () => {
             updateUI();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-            // Submit form logic
-            alert('تم تأكيد الطلب بنجاح! سيتم تحويلك لصفحة الدفع الآمن...');
+            // Submit form logic - Show Success Modal
+            const successModal = document.getElementById('success-modal');
+            if (successModal) {
+                successModal.classList.remove('hidden');
+                successModal.style.display = 'flex';
+                // Optional: trigger confetti or sound here for extra feedback
+            }
         }
     }
 
