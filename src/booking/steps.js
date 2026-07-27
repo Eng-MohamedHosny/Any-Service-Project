@@ -242,13 +242,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Sidebar Back Button
-    const btnSidebarBack = document.querySelector('.sidebar-back');
-    if (btnSidebarBack) {
-        btnSidebarBack.addEventListener('click', () => {
-            window.location.href = 'services.html';
+    // Handle 'Back' Buttons (Main back and Sidebar back)
+    const backButtons = document.querySelectorAll('.back-button, .sidebar-back');
+    backButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.history.back();
         });
-    }
+    });
 
     // Initialize
     parseURLParams();

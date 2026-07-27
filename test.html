@@ -1,0 +1,21 @@
+    <!DOCTYPE html>
+    <html dir="rtl">
+    <style>
+      body { margin: 0; }
+      .container { width: 100px; height: 100px; background: #eee; position: relative; }
+      .dot1 { position: absolute; inset-inline-start: 50%; transform: translateX(-50%); width: 20px; height: 20px; background: red; top: 0; }
+      .dot2 { position: absolute; inset-inline-start: 50%; transform: translateX(50%); width: 20px; height: 20px; background: blue; top: 30px;}
+    </style>
+    <body>
+    <div class="container">
+      <div class="dot1" id="d1"></div>
+      <div class="dot2" id="d2"></div>
+    </div>
+    </body>
+    <script>
+      console.log('d1 x:', document.getElementById('d1').getBoundingClientRect().x);
+      console.log('d2 x:', document.getElementById('d2').getBoundingClientRect().x);
+      const fs = require('fs');
+      fs.writeFileSync('result.txt', document.getElementById('d1').getBoundingClientRect().x + '\n' + document.getElementById('d2').getBoundingClientRect().x);
+    </script>
+    </html>

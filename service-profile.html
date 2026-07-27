@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطهير الحشرات - أي خدمة</title>
+    <meta name="description" content="خدمة متكاملة لمكافحة جميع أنواع الحشرات والقوارض">
+    <link rel="stylesheet" href="services.css">
+    <link rel="stylesheet" href="service-profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Before/After Slider Library -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/styles.css"/>
+    <script defer src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/index.js"></script>
+    
+    <script src="script.js" defer></script>
+    <script src="service-profile.js" defer></script>
+</head>
+<body>
+    <!-- ── Navbar ── -->
+    <div class="hero-card" style="padding-bottom: 0;">
+        <header>
+            <nav id="main-nav">
+                <div class="nav-wrapper">
+                    <img src="images/logo.png" alt="أي خدمة" class="logo">
+                    <ul class="nav-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a class="active" href="services.html">الخدمات</a></li>
+                        <li><a href="#">كيف نعمل</a></li>
+                        <li><a href="#">انضم كمقدم خدمة</a></li>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="القائمة">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                </div>
+                <button class="btn" id="btn-lang">
+                    <svg enable-background="new 0 0 512 512" height="40" viewBox="0 0 512 512" width="40" xmlns="http://www.w3.org/2000/svg"><g><path d="m495.484 90.839h-231.226l-255.258 176.661v146.833h486.484l16.516-9.688v-30.673l-10.75-10.222v-29l10.75-7.967v-47.189l-9.667-9.261v-29.667l9.667-8.262v-47.188l-9.667-8.549v-26l9.667-12.639v-30.673c0-9.122-7.395-16.516-16.516-16.516z" fill="#e5646e"/><path d="m256.333 138.028h255.667v47.189h-255.667z" fill="#f2f2f6"/><path d="m256 232.405 8.258 47.189h247.742v-47.189z" fill="#f2f2f6"/><path d="m16.516 355.097v-84.097l-16.516 8.594v47.189l7 5.967v31l-7 10.222v30.673c0 9.122 7.395 16.516 16.516 16.516h478.968c9.121 0 16.516-7.395 16.516-16.516h-445.935c-27.365 0-49.549-22.183-49.549-49.548z" fill="#db4655"/><path d="m264.258 90.839h-247.742l-10.516 16.516 10.516 172.239h247.742z" fill="#5055a0"/><path d="m16.516 90.839c-9.121 0-16.516 7.394-16.516 16.516v172.239h16.516z" fill="#3f3f8f"/></g></svg>
+                    English
+                </button>
+            </nav>
+            <div class="mobile-nav-menu" id="mobile-nav-menu">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="#">كيف نعمل</a></li>
+                    <li><a href="#">انضم كمقدم خدمة</a></li>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </header>
+    </div>
+
+    <main class="service-profile-main">
+        
+        <!-- Breadcrumb -->
+        <div class="sp-container">
+            <nav class="breadcrumb">
+                <a href="services.html">الخدمات</a> / 
+                <a href="#" id="bc-parent-cat">النظافة والتعقيم</a> / 
+                <span class="current" id="bc-current-cat">تطهير الحشرات</span>
+            </nav>
+        </div>
+
+        <!-- Hero Carousel -->
+        <div class="sp-container">
+            <section class="sp-hero-carousel">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track" id="carousel-track">
+                        <li class="carousel-slide current-slide">
+                            <img src="https://placehold.co/1200x500/eaeaea/888?text=Service+Image+1" alt="تطهير الحشرات" class="carousel-image">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="https://placehold.co/1200x500/eaeaea/888?text=Service+Image+2" alt="تطهير الحشرات" class="carousel-image">
+                        </li>
+                        <li class="carousel-slide">
+                            <img src="https://placehold.co/1200x500/eaeaea/888?text=Service+Image+3" alt="تطهير الحشرات" class="carousel-image">
+                        </li>
+                    </ul>
+                </div>
+                <!-- Controls RTL -->
+                <button class="carousel-button carousel-button-right" id="carousel-btn-next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <button class="carousel-button carousel-button-left" id="carousel-btn-prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="carousel-nav" id="carousel-nav">
+                    <button class="carousel-indicator current-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                    <button class="carousel-indicator"></button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Service Summary Box -->
+        <div class="sp-container">
+            <section class="sp-summary-card" id="section-overview">
+                <div class="summary-header">
+                    <div class="summary-content">
+                        <h1 id="summary-title">تطهير من الحشرات</h1>
+                        <p id="summary-desc">خدمة متكاملة لمكافحة جميع أنواع الحشرات والقوارض بمواد آمنة وفعالة لضمان بيئة صحية لك ولعائلتك.</p>
+                    </div>
+                    <div class="summary-icon">
+                        <img src="https://placehold.co/100x100/e6f5ea/128352?text=Icon" alt="Icon" id="summary-main-icon">
+                    </div>
+                </div>
+                <div class="summary-features">
+                    <div class="feature-item">
+                        <img src="https://placehold.co/40x40/fff/128352?text=1" alt="">
+                        <span id="feature-1">نتائج فعالة ومضمونة</span>
+                    </div>
+                    <div class="feature-item">
+                        <img src="https://placehold.co/40x40/fff/128352?text=2" alt="">
+                        <span id="feature-2">ضمان رضا العميل 100%</span>
+                    </div>
+                    <div class="feature-item">
+                        <img src="https://placehold.co/40x40/fff/128352?text=3" alt="">
+                        <span id="feature-3">فنيون متخصصون ومعتمدون</span>
+                    </div>
+                    <div class="feature-item">
+                        <img src="https://placehold.co/40x40/fff/128352?text=4" alt="">
+                        <span id="feature-4">مواد آمنة للأطفال والحيوانات</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Zigzag Divider -->
+        <div class="sp-zigzag-divider"></div>
+
+        <!-- What is included Section -->
+        <div class="sp-container">
+            <section class="sp-includes" id="section-includes" style="max-width: 900px; margin: 0 auto 5rem;">
+                <div class="section-title">
+                    <span class="line"></span>
+                    <h2>ماذا تشمل هذه الخدمة؟</h2>
+                    <span class="line"></span>
+                </div>
+                <ul class="includes-list">
+                    <li>
+                        <svg class="included-icon" viewBox="0 0 24 24" fill="none" stroke="#008a54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span id="include-1">خدمة احترافية ومضمونة تلبي احتياجاتك</span>
+                    </li>
+                    <li>
+                        <svg class="included-icon" viewBox="0 0 24 24" fill="none" stroke="#008a54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span id="include-2">استخدام أفضل المواد والأدوات لضمان الجودة</span>
+                    </li>
+                    <li>
+                        <svg class="included-icon" viewBox="0 0 24 24" fill="none" stroke="#008a54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span id="include-3">فريق عمل مدرب ومجهز للتعامل مع كافة الظروف</span>
+                    </li>
+                    <li>
+                        <svg class="included-icon" viewBox="0 0 24 24" fill="none" stroke="#008a54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span id="include-4">إنجاز العمل في الوقت المحدد بكل دقة وكفاءة</span>
+                    </li>
+                    <li>
+                        <svg class="included-icon" viewBox="0 0 24 24" fill="none" stroke="#008a54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span id="include-5">متابعة وضمان على العمل لضمان رضاك التام</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+
+        <!-- Supported Types Section -->
+        <div class="sp-container">
+            <section class="sp-pest-types" id="section-types">
+                <h3 class="section-subtitle">نتعامل مع جميع أنواع الحشرات والقوارض</h3>
+                <div class="types-grid" id="types-grid">
+                    <div class="type-card"><img src="https://placehold.co/50x50/fff/333?text=B1" alt=""><span>الصراصير</span></div>
+                    <div class="type-card"><img src="https://placehold.co/50x50/fff/333?text=B2" alt=""><span>النمل الأبيض</span></div>
+                    <div class="type-card"><img src="https://placehold.co/50x50/fff/333?text=B3" alt=""><span>بق الفراش</span></div>
+                    <div class="type-card"><img src="https://placehold.co/50x50/fff/333?text=B4" alt=""><span>الفئران</span></div>
+                    <div class="type-card"><img src="https://placehold.co/50x50/fff/333?text=B5" alt=""><span>النمل</span></div>
+                    <div class="type-card"><img src="https://placehold.co/50x50/fff/333?text=B6" alt=""><span>العث</span></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="sp-container sp-margin-bottom">
+            <section class="sp-reviews" id="section-reviews">
+                <h3 class="section-subtitle">تقييمات العملاء (1,245)</h3>
+                <div class="reviews-layout">
+                    
+                    <div class="review-overall">
+                        <div class="score">4.8</div>
+                        <div class="stars">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <div class="out-of">من 5</div>
+                        <a href="#" class="view-all">عرض جميع التقييمات</a>
+                    </div>
+                    
+                    <div class="review-bars">
+                        <div class="bar-row"><span>5 ★</span><div class="bar"><div class="fill" style="width: 85%;"></div></div><span>980</span></div>
+                        <div class="bar-row"><span>4 ★</span><div class="bar"><div class="fill" style="width: 15%;"></div></div><span>180</span></div>
+                        <div class="bar-row"><span>3 ★</span><div class="bar"><div class="fill" style="width: 5%;"></div></div><span>50</span></div>
+                        <div class="bar-row"><span>2 ★</span><div class="bar"><div class="fill" style="width: 2%;"></div></div><span>20</span></div>
+                        <div class="bar-row"><span>1 ★</span><div class="bar"><div class="fill" style="width: 1%;"></div></div><span>15</span></div>
+                    </div>
+                    
+                    <div class="review-sample">
+                        <div class="reviewer-header">
+                            <div class="reviewer-info">
+                                <h4>أحمد محمد</h4>
+                                <span>منذ أسبوع</span>
+                                <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                            </div>
+                            <img src="https://placehold.co/50x50/eaeaea/888?text=U" alt="User" class="avatar">
+                        </div>
+                        <p>خدمة ممتازة وسريعة، الفني كان محترف واستخدم مواد آمنة وما في أي ريحة مزعجة. أنصح بالتعامل معهم.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Before & After Section -->
+        <div class="sp-container">
+            <section class="sp-before-after" id="section-gallery">
+                <div class="section-title">
+                    <span class="line"></span>
+                    <h2>قبل وبعد</h2>
+                    <span class="line"></span>
+                </div>
+                
+                <div class="ba-slider-container">
+                    <img-comparison-slider>
+                        <img slot="first" src="https://placehold.co/1000x400/3d3d3d/fff?text=Before+(bugs)" alt="قبل" style="width: 100%; height: 100%; object-fit: cover;" />
+                        <img slot="second" src="https://placehold.co/1000x400/806450/fff?text=After+(clean)" alt="بعد" style="width: 100%; height: 100%; object-fit: cover;" />
+                        
+                        <!-- Custom handle -->
+                        <div slot="handle" class="custom-handle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                    </img-comparison-slider>
+                    <div class="ba-labels">
+                        <span class="label-before">قبل</span>
+                        <span class="label-after">بعد</span>
+                    </div>
+                </div>
+                <p class="ba-desc">فرق واضح في النتائج بعد استخدام طرقنا المتقدمة والمواد الآمنة والمعتمدة من وزارة الصحة.</p>
+            </section>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="sp-container">
+            <section class="sp-faq" id="section-faq">
+                <div class="section-title">
+                    <span class="line"></span>
+                    <h2>الأسئلة الشائعة</h2>
+                    <span class="line"></span>
+                </div>
+                <div class="faq-list" id="faq-list">
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>هل يجب أن أغادر المنزل أثناء تنفيذ الخدمة؟</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>ننصح بإخلاء المكان لمدة ساعتين بعد انتهاء العمل لضمان أعلى درجات الأمان لأسرتك، خاصةً إذا كانت لديك أطفال أو حيوانات أليفة. يقوم الفني بإعلامك بالوقت المناسب للعودة.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>هل المواد المستخدمة آمنة على الأطفال والحيوانات الأليفة؟</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>نعم، جميع مواد ومبيدات وأدوات العمل التي نستخدمها معتمدة ومرخصة رسمياً من وزارة الصحة المصرية، وهي آمنة تماماً بعد انتهاء فترة التهوية الموصى بها.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>كم من الوقت تستغرق الخدمة في المتوسط؟</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>يعتمد ذلك على مساحة المكان وطبيعة الخدمة. في المتوسط، تستغرق الشقة المتوسطة (100م²) ما بين ساعة إلى ساعتين. سيُعطيك الفني تقديراً دقيقاً بعد معاينة المكان.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>ما هي فترة الضمان على الخدمة؟</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>نقدم ضماناً كاملاً لمدة 30 يوماً على جميع خدماتنا. إذا ظهرت أي مشكلة خلال هذه الفترة، سنعود لإعادة الخدمة مجاناً دون أي تكاليف إضافية.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>كيف يمكنني إلغاء أو تعديل الحجز؟</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>يمكنك الإلغاء أو التعديل مجاناً حتى 24 ساعة قبل موعد الخدمة. بعد هذه المدة، قد يتم تطبيق رسوم إلغاء رمزية. تواصل مع فريق الدعم عبر واتساب لأي تعديل.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+    </main>
+    
+    <!-- Table of Contents (Floating Nav) -->
+    <div class="sp-toc" id="sp-toc">
+        <a href="#section-overview" class="sp-toc-item active" title="نظرة عامة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>نظرة عامة</span>
+        </a>
+        <a href="#section-includes" class="sp-toc-item" title="ماذا تشمل">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>ماذا تشمل</span>
+        </a>
+        <a href="#section-types" class="sp-toc-item toc-types" title="الأنواع المدعومة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+            <span>الأنواع</span>
+        </a>
+        <a href="#section-reviews" class="sp-toc-item" title="التقييمات">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>التقييمات</span>
+        </a>
+        <a href="#section-gallery" class="sp-toc-item" title="معرض الصور">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <span>معرض الصور</span>
+        </a>
+        <a href="#section-faq" class="sp-toc-item" title="الأسئلة الشائعة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span>الأسئلة الشائعة</span>
+        </a>
+    </div>
+
+    <!-- Stats Counter Bar -->
+    <div class="sp-stats-bar" id="sp-stats-bar">
+        <div class="sp-container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="1245">0</span>
+                    <span class="stat-label">عميل سعيد</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="98">0</span><span class="stat-suffix">%</span>
+                    <span class="stat-label">نسبة رضا العملاء</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="30">0</span>
+                    <span class="stat-label">يوم ضمان</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="2">0</span>
+                    <span class="stat-label">ساعة وصول أقصى</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zigzag Divider -->
+    <div class="sp-zigzag-divider"></div>
+
+    <!-- Footer Benefits (Before real footer) -->
+    <div class="footer-benefits sp-container">
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> خدمة سريعة</div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> ضمان رضا العميل</div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> أسعار تنافسية</div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg> دعم على مدار الساعة</div>
+    </div>
+
+    <!-- ── Footer ── -->
+    <div class="footer-wrapper" style="margin-bottom: 100px;">
+        <footer class="main-footer reveal">
+            <div class="footer-top">
+                <div class="footer-logo-col">
+                    <img src="images/logo.png" alt="أي خدمة" class="footer-logo">
+                    <p>منصة تجمع بين العملاء ومقدمي الخدمات المحترفين<br>لتجربة سهلة وآمنة وموثوقة</p>
+                </div>
+                <div class="footer-links-col">
+                    <h3>أي خدمة</h3>
+                    <ul>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">انضم إلينا</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#">جميع الخدمات</a></li>
+                        <li><a href="#">الطلب</a></li>
+                        <li><a href="#">العروض</a></li>
+                    </ul>
+                </div>
+                <div class="footer-spacer"></div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <div class="contact-buttons">
+                        <a href="#" class="social-icon whatsapp-icon" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+                        <a href="#" class="social-icon call-icon" aria-label="اتصل بنا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="تويتر/إكس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
+                        <a href="#" class="social-icon youtube-btn" aria-label="يوتيوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                        <a href="#" class="social-icon" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" class="social-icon" aria-label="إنستقرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    </div>
+                </div>
+                <div class="footer-bottom-right">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">الشروط والأحكام</a>
+                    <span>جميع الحقوق محفوظة © أي خدمة 2026</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Sticky Booking Bar -->
+    <div class="sticky-booking-bar">
+        <div class="sp-container bar-content">
+            <div class="support-contact">
+                <div class="icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94m-1 7.98v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div>
+                    <h4>تحتاج استشارة؟</h4>
+                    <p>تواصل مع فريق الدعم وسنساعدك</p>
+                </div>
+            </div>
+            <div class="price-info">
+                <span>السعر يبدأ من</span>
+                <div class="price"><strong>150</strong> ج.م</div>
+                <small id="price-note">يختلف السعر حسب حجم ونطاق الخدمة المطلوبة</small>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-primary" id="btn-book-now">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    اطلب الخدمة الآن
+                </button>
+                <button class="btn-outline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    تواصل عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Floating Discount Widget -->
+    <div class="sp-floating-discount" id="floating-discount">
+        <div class="discount-toggle" id="discount-toggle" onclick="document.getElementById('floating-discount').classList.add('show-popup');">
+            <img src="images/discound-present%20(1).png" alt="هدية خصم">
+            <span class="pulse-ring"></span>
+        </div>
+        <div class="discount-popup" id="discount-popup">
+            <button class="close-discount" id="close-discount" onclick="document.getElementById('floating-discount').classList.remove('show-popup');">&times;</button>
+            <div class="discount-badge">عرض خاص</div>
+            <h3>🎉 خصم 50% للعملاء الجدد!</h3>
+            <p>استخدم كود الخصم واستمتع بنصف السعر على أول طلب لك معنا.</p>
+            <div class="discount-code-box">
+                <span class="code-text" id="promo-code">NEW50</span>
+                <button class="btn-copy" onclick="navigator.clipboard.writeText('NEW50'); this.innerHTML='تم النسخ! ✅'; setTimeout(()=>this.innerHTML='نسخ الكود', 2000);">نسخ الكود</button>
+            </div>
+            <button class="btn-order-now" id="btn-activate-discount" onclick="
+                let toast = document.getElementById('discount-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'discount-toast';
+                    toast.className = 'sp-toast';
+                    toast.innerHTML = `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 11.08V12a10 10 0 1 1-5.93-9.14'></path><polyline points='22 4 12 14.01 9 11.01'></polyline></svg> <span>تم تفعيل خصم 50% بنجاح! جاري تحويلك للحجز...</span>`;
+                    document.body.appendChild(toast);
+                }
+                setTimeout(() => toast.classList.add('show'), 10);
+                setTimeout(() => {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    urlParams.set('discount', '50');
+                    window.location.href = 'booking.html?' + urlParams.toString();
+                }, 2000);
+            ">تفعيل الخصم</button>
+        </div>
+    </div>
+    
+    <script>
+        // Check if the present animation has already played in this session
+        if (!sessionStorage.getItem('giftDropped')) {
+            document.getElementById('floating-discount').classList.add('animate-drop');
+            sessionStorage.setItem('giftDropped', 'true');
+        }
+    </script>
+
+    <script src="service-profile.js"></script>
+    <!-- img-comparison-slider script for Before & After -->
+    <script defer src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/index.js"></script>
+</body>
+</html>

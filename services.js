@@ -374,7 +374,7 @@ subSearchInput.addEventListener("input", function () {
 	});
 });
 
-function showSubView(catId, catName, catImg, catDesc) {
+function showSubView(catId, catName, catImg, catDesc, instant = false) {
 	const catData = categoriesData.find((c) => c.id === catId);
 	if (!catData) return;
 
@@ -429,21 +429,30 @@ function showSubView(catId, catName, catImg, catDesc) {
 	subViewImg.src = catImg;
 	subViewImg.alt = catName;
 
-	// Fade out main, fade in sub
 	currentView = "sub";
-	mainHeroSection.style.opacity = "0";
-	gridSection.style.opacity = "0";
 
-	setTimeout(() => {
+	if (instant) {
+		// Instantly hide main and show sub without transitions
 		mainHeroSection.style.display = "none";
 		gridSection.style.display = "none";
 		subView.style.display = "block";
-		subView.style.opacity = "0";
-		subView.style.transition = "opacity 0.4s ease";
-		requestAnimationFrame(() => {
-			subView.style.opacity = "1";
-		});
-	}, 300);
+		subView.style.opacity = "1";
+	} else {
+		// Fade out main, fade in sub
+		mainHeroSection.style.opacity = "0";
+		gridSection.style.opacity = "0";
+
+		setTimeout(() => {
+			mainHeroSection.style.display = "none";
+			gridSection.style.display = "none";
+			subView.style.display = "block";
+			subView.style.opacity = "0";
+			subView.style.transition = "opacity 0.4s ease";
+			requestAnimationFrame(() => {
+				subView.style.opacity = "1";
+			});
+		}, 300);
+	}
 }
 
 // Attach click handlers to all main category cards
@@ -463,7 +472,7 @@ if (subBackBtn) {
 	subBackBtn.addEventListener("click", showMainView);
 }
 
-// Add event delegation for sub-category cards to redirect to booking page
+// Add event delegation for sub-category cards to redirect to service profile page
 if (document.getElementById('sub-categories-grid')) {
     document.getElementById('sub-categories-grid').addEventListener('click', function(e) {
         const card = e.target.closest('.sub-sp-card');
@@ -471,12 +480,31 @@ if (document.getElementById('sub-categories-grid')) {
             const subTitle = card.querySelector('h3').textContent;
             const subDesc = card.querySelector('p').textContent;
             const subImg = card.querySelector('img').getAttribute('src');
+            const parentCat = document.getElementById("sub-view-title").textContent;
             const params = new URLSearchParams({
-                service: subTitle,
+                title: subTitle,
                 desc: subDesc,
-                img: subImg
+                img: subImg,
+                parent: parentCat
             });
-            window.location.href = 'booking.html?' + params.toString();
+            window.location.href = 'service-profile.html?' + params.toString();
         }
     });
 }
+
+// Auto-open a specific main category if 'category' is passed in the URL (e.g. from breadcrumb back button)
+document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const categoryParam = params.get('category');
+    if (categoryParam) {
+        const targetCard = document.querySelector(`.sp-card[data-cat-name="${categoryParam}"]`);
+        if (targetCard) {
+            const catId = parseInt(targetCard.dataset.catId, 10);
+            const catName = targetCard.dataset.catName;
+            const catImg = targetCard.dataset.catImg;
+            const catDesc = targetCard.querySelector(".sp-card-content p").textContent;
+            // Pass 'true' for instant load
+            showSubView(catId, catName, catImg, catDesc, true);
+        }
+    }
+});
