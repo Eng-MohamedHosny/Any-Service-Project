@@ -120,27 +120,23 @@ document.addEventListener("DOMContentLoaded", () => {
 	const track = document.getElementById("carousel-track");
 	if (track) {
 		const slides = Array.from(track.children);
-		const nextButton = document.getElementById("carousel-btn-next");
-		const prevButton = document.getElementById("carousel-btn-prev");
+		const rightButton = document.getElementById("carousel-btn-next"); // Right arrow in UI
+		const leftButton = document.getElementById("carousel-btn-prev");  // Left arrow in UI
 		const dotsNav = document.getElementById("carousel-nav");
 		const dots = Array.from(dotsNav.children);
 
 		// Get slide width based on first slide
 		const slideWidth = slides[0].getBoundingClientRect().width;
 
-		// Arrange the slides next to one another
+		// Arrange the slides next to one another (RTL: next slide is to the left)
 		const setSlidePosition = (slide, index) => {
-			// Since it's RTL, we might want to position them negatively, or just use normal left
-			// Let's rely on standard Left-to-Right positioning in the DOM but navigate appropriately.
-			// Actually, in RTL, translateX(-100%) moves to the left (next).
-			slide.style.left = slideWidth * index + "px";
+			slide.style.left = -(slideWidth * index) + "px";
 		};
 		slides.forEach(setSlidePosition);
 
 		const moveToSlide = (track, currentSlide, targetSlide) => {
-			track.style.transform = "translateX(-" + targetSlide.style.left + ")";
-			// In RTL context with proper layout, you might need positive translateX, but let's test.
-
+			// Translate positively to move track right, revealing slides on the left
+			track.style.transform = "translateX(" + Math.abs(parseFloat(targetSlide.style.left)) + "px)";
 			currentSlide.classList.remove("current-slide");
 			targetSlide.classList.add("current-slide");
 		};
@@ -150,31 +146,43 @@ document.addEventListener("DOMContentLoaded", () => {
 			targetDot.classList.add("current-indicator");
 		};
 
-		// Click Right Arrow (Next in RTL)
-		nextButton.addEventListener("click", (e) => {
+		const moveToNext = () => {
 			const currentSlide = track.querySelector(".current-slide");
-			const nextSlide = currentSlide.nextElementSibling;
+			let nextSlide = currentSlide.nextElementSibling;
 			const currentDot = dotsNav.querySelector(".current-indicator");
-			const nextDot = currentDot.nextElementSibling;
-
-			if (nextSlide) {
-				moveToSlide(track, currentSlide, nextSlide);
-				updateDots(currentDot, nextDot);
+			let nextDot = currentDot.nextElementSibling;
+			
+			if (!nextSlide) {
+				nextSlide = slides[0];
+				nextDot = dots[0];
 			}
-		});
+			moveToSlide(track, currentSlide, nextSlide);
+			updateDots(currentDot, nextDot);
+		};
 
-		// Click Left Arrow (Prev in RTL)
-		prevButton.addEventListener("click", (e) => {
+		const moveToPrev = () => {
 			const currentSlide = track.querySelector(".current-slide");
-			const prevSlide = currentSlide.previousElementSibling;
+			let prevSlide = currentSlide.previousElementSibling;
 			const currentDot = dotsNav.querySelector(".current-indicator");
-			const prevDot = currentDot.previousElementSibling;
-
-			if (prevSlide) {
-				moveToSlide(track, currentSlide, prevSlide);
-				updateDots(currentDot, prevDot);
+			let prevDot = currentDot.previousElementSibling;
+			
+			if (!prevSlide) {
+				prevSlide = slides[slides.length - 1];
+				prevDot = dots[dots.length - 1];
 			}
-		});
+			moveToSlide(track, currentSlide, prevSlide);
+			updateDots(currentDot, prevDot);
+		};
+
+		// Click Left Arrow (Next in RTL)
+		if (leftButton) {
+			leftButton.addEventListener("click", moveToNext);
+		}
+
+		// Click Right Arrow (Prev in RTL)
+		if (rightButton) {
+			rightButton.addEventListener("click", moveToPrev);
+		}
 
 		// Click Indicators
 		dotsNav.addEventListener("click", (e) => {
@@ -188,6 +196,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 			moveToSlide(track, currentSlide, targetSlide);
 			updateDots(currentDot, targetDot);
+		});
+
+		// Auto Scrolling
+		let carouselInterval = setInterval(moveToPrev, 4000);
+
+		// Pause auto-scroll on hover
+		track.parentElement.addEventListener('mouseenter', () => {
+			clearInterval(carouselInterval);
+		});
+		track.parentElement.addEventListener('mouseleave', () => {
+			carouselInterval = setInterval(moveToPrev, 4000);
 		});
 	}
 
@@ -232,6 +251,133 @@ document.addEventListener("DOMContentLoaded", () => {
 		const iconEl = document.getElementById("summary-main-icon");
 		if (iconEl) {
 			iconEl.src = imgParam;
+		}
+	}
+
+	// Dynamically configure carousel banners and before/after images based on service title
+	if (titleParam) {
+		const cleanTitle = titleParam.trim();
+		
+		// 1. Carousel Banners
+		let carouselImages = [];
+		if (cleanTitle.includes("مكاتب") || cleanTitle.toLowerCase().includes("office")) {
+			carouselImages = [
+				"images/تنظيف مكاتب-1.jpg",
+				"images/تنظيف مكاتب-2.jpg",
+				"images/تنظيف مكاتب-3.jpg"
+			];
+		} else if (cleanTitle.includes("كنب") || cleanTitle.includes("مفروشات") || cleanTitle.toLowerCase().includes("sofa")) {
+			carouselImages = [
+				"images/تنظيف كنب و مفروشات-1.jpg",
+				"images/تنظيف كنب و مفروشات-2.jpg",
+				"images/تنظيف كنب و مفروشات-3.jpg"
+			];
+		} else if (cleanTitle.includes("منازل") || cleanTitle.toLowerCase().includes("home") || cleanTitle.toLowerCase().includes("house")) {
+			carouselImages = [
+				"images/تنظيف منازل-1.jpg",
+				"images/تنظيف منازل-2.jpg",
+				"images/تنظيف منازل-3.jpg"
+			];
+		} else if (cleanTitle.includes("شقق") || cleanTitle.toLowerCase().includes("apartment")) {
+			carouselImages = [
+				"images/تنظيف شقق.jpg",
+				"images/تنظيف شقق (2).jpg",
+				"images/تنظيف شقق (3).jpg"
+			];
+		} else if (cleanTitle.includes("عمارات") || cleanTitle.includes("عمارة") || cleanTitle.toLowerCase().includes("building")) {
+			carouselImages = [
+				"images/تنظيف عمارات (1).png",
+				"images/تنظيف عمارات (2).png",
+				"images/تنظيف عمارات (3).png"
+			];
+		} else if (cleanTitle.includes("مطبخ") || cleanTitle.includes("مطابخ") || cleanTitle.toLowerCase().includes("kitchen")) {
+			carouselImages = [
+				"images/تنظيف مطابخ.jpg",
+				"images/تنظيف مطابخ (2).jpg",
+				"images/تنظيف مطابخ.png"
+			];
+		} else if (cleanTitle.includes("حشرات") || cleanTitle.includes("مكافحة") || cleanTitle.includes("تطهير")) {
+			carouselImages = [
+				"images/تطهير من الحشرات (1).jpg",
+				"images/تطهير من الحشرات (2).jpg",
+				"images/تطهير من الحشرات (3).jpg"
+			];
+		} else if (cleanTitle.includes("سباحة") || cleanTitle.toLowerCase().includes("pool")) {
+			carouselImages = [
+				"images/pool cleaing.jpg",
+				"images/pool-cleaning (1).jpg",
+				"images/pool-cleaning (2).jpg"
+			];
+		}
+
+		if (carouselImages.length === 0) {
+			carouselImages = [
+				"https://placehold.co/1200x500/eaeaea/888?text=Service+Image+1",
+				"https://placehold.co/1200x500/eaeaea/888?text=Service+Image+2",
+				"https://placehold.co/1200x500/eaeaea/888?text=Service+Image+3"
+			];
+		}
+
+		const slides = document.querySelectorAll("#carousel-track .carousel-image");
+		slides.forEach((img, idx) => {
+			if (carouselImages[idx]) {
+				img.src = carouselImages[idx];
+				img.alt = cleanTitle;
+			}
+		});
+
+		// 2. Before & After Images
+		let beforeAfterData = null;
+		if (cleanTitle.includes("مطبخ") || cleanTitle.includes("مطابخ") || cleanTitle.toLowerCase().includes("kitchen")) {
+			beforeAfterData = {
+				before: "images/مطبخ متسخ بعد.jpg",
+				after: "images/مطبخ متسخ قبل.png"
+			};
+		}
+
+		if (!beforeAfterData) {
+			beforeAfterData = {
+				before: "https://placehold.co/1000x400/3d3d3d/fff?text=Before+(bugs)",
+				after: "https://placehold.co/1000x400/806450/fff?text=After+(clean)"
+			};
+		}
+
+		if (beforeAfterData) {
+			const comparisonSlider = document.querySelector("img-comparison-slider");
+			if (comparisonSlider) {
+				const firstImg = comparisonSlider.querySelector('img[slot="first"]');
+				const secondImg = comparisonSlider.querySelector('img[slot="second"]');
+				if (firstImg) firstImg.src = beforeAfterData.before;
+				if (secondImg) secondImg.src = beforeAfterData.after;
+			}
+		}
+
+		// Adjust the comparison slider width dynamically based on the loaded image dimensions
+		const comparisonSlider = document.querySelector("img-comparison-slider");
+		if (comparisonSlider) {
+			const firstImg = comparisonSlider.querySelector('img[slot="first"]');
+			if (firstImg) {
+				const adjustDimensions = () => {
+					const naturalWidth = firstImg.naturalWidth;
+					const naturalHeight = firstImg.naturalHeight;
+					if (naturalWidth && naturalHeight) {
+						const aspectRatio = naturalWidth / naturalHeight;
+						const sliderContainer = comparisonSlider.closest(".ba-slider-container");
+						if (sliderContainer) {
+							sliderContainer.style.aspectRatio = `${naturalWidth} / ${naturalHeight}`;
+							const targetHeight = 450; // Match carousel/banner height
+							const dynamicMaxWidth = targetHeight * aspectRatio;
+							sliderContainer.style.maxWidth = `${dynamicMaxWidth}px`;
+						}
+					}
+				};
+
+				if (firstImg.complete) {
+					adjustDimensions();
+				} else {
+					firstImg.addEventListener("load", adjustDimensions);
+				}
+			}
 		}
 	}
 
