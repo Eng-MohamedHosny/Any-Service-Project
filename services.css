@@ -108,7 +108,7 @@ nav {
 	height: 6.4rem;
 	margin-top: 2rem;
 	margin-inline: 10px;
-	width: calc(100% - 4.8rem);
+	width: calc(100% - 3.2rem);
 	max-width: 1400px;
 	background-color: transparent;
 	border-radius: 2rem;
@@ -1017,10 +1017,34 @@ nav.floating .logo {
 }
 
 @media (max-width: 768px) {
-	.nav-wrapper .nav-links {
-		display: none;
+	.hero-card {
+		overflow: visible;
 	}
 
+	/* Navbar & Mobile Menu */
+	nav {
+		padding: 1.2rem 1.6rem;
+		margin-block: 1.5rem;
+	}
+	header {
+		min-height: 7.4rem;
+	}
+	nav .logo,
+	nav.floating .logo {
+		width: 100px;
+	}
+	nav.floating {
+		padding: 1.2rem 1.6rem;
+		width: calc(100% - 3.2rem);
+		height: auto;
+	}
+	.nav-wrapper {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	/* Show burger button on mobile */
 	.mobile-menu-btn {
 		display: flex;
 		align-items: center;
@@ -1028,37 +1052,69 @@ nav.floating .logo {
 		background: none;
 		border: none;
 		cursor: pointer;
-		width: 4rem;
-		height: 4rem;
-		color: #1a1d1f;
+		padding: 0.8rem;
+		color: #1e293b;
 	}
-
 	.mobile-menu-btn svg {
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 2.8rem;
+		height: 2.8rem;
 	}
-
+	/* Hide the desktop nav-links on mobile */
+	.nav-links {
+		display: none !important;
+	}
+	/* Mobile dropdown: fixed position, shown with .open class */
 	.mobile-nav-menu.open {
 		display: block;
-		background: #fff;
-		border-radius: 0 0 1.6rem 1.6rem;
-		padding: 1.6rem 2.4rem;
+		position: fixed;
+		top: 5rem;
+		left: 1rem;
+		right: 1rem;
+		background: #ffffff;
+		border-radius: 1.6rem;
+		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+		border: 1px solid #eef0f2;
+		z-index: 99999;
+		overflow: hidden;
+		animation: slideDown 0.25s ease-out forwards;
 	}
-
+	@keyframes slideDown {
+		from {
+			opacity: 0;
+			transform: translateY(-1rem);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
 	.mobile-nav-menu ul {
 		list-style: none;
-		padding: 0;
 		margin: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 1.2rem;
+		padding: 0.8rem 0;
 	}
-
 	.mobile-nav-menu ul li a {
-		text-decoration: none;
-		color: #1a1d1f;
+		display: block;
+		padding: 1.4rem 2.4rem;
 		font-size: 1.6rem;
 		font-weight: 500;
+		color: #1e293b;
+		text-decoration: none;
+		border-bottom: 1px solid #f1f5f9;
+		text-align: center;
+		transition:
+			background-color 0.2s ease,
+			color 0.2s ease;
+	}
+	.mobile-nav-menu ul li:last-child a {
+		border-bottom: none;
+	}
+	.mobile-nav-menu ul li a:hover {
+		background-color: #f0fdf4;
+		color: var(--main-color);
+	}
+	#btn-lang {
+		display: none;
 	}
 
 	.search-filter-wrapper {
@@ -1076,10 +1132,6 @@ nav.floating .logo {
 
 	.sp-grid {
 		grid-template-columns: repeat(2, 1fr);
-	}
-
-	nav {
-		padding: 1.6rem 2.4rem;
 	}
 
 	.main-footer {

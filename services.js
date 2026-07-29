@@ -271,13 +271,7 @@ if (track && trackContainer) {
 	}
 }
 
-// Mobile menu
-const mobileBtn = document.getElementById("mobile-menu-btn");
-const mobileMenu = document.getElementById("mobile-nav-menu");
-if (mobileBtn && mobileMenu) {
-	mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("open"));
-}
-
+// Mobile menu logic is handled in script.js
 // ── View Switcher: Main → Sub Categories ─────────────────────────
 const mainHeroSection = document.getElementById("main-hero-section");
 const gridSection = document.getElementById("services-grid-section");

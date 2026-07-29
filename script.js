@@ -350,10 +350,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Floating Navbar Logic
     const navBar = document.querySelector('nav');
-    const heroCard = document.querySelector('.hero-card');
-    if (navBar && heroCard) {
+    const heroSection = document.getElementById('main-hero-section') || document.querySelector('.hero-section') || document.querySelector('.profile-header') || document.querySelector('.hero-card');
+    if (navBar && heroSection) {
         window.addEventListener('scroll', () => {
-            const triggerPoint = heroCard.offsetTop + heroCard.offsetHeight - 80;
+            const rect = heroSection.getBoundingClientRect();
+            const triggerPoint = window.scrollY + rect.bottom - 80;
             const wasFloating = navBar.classList.contains('floating');
             if (window.scrollY > triggerPoint) {
                 navBar.classList.add('floating');
