@@ -82,25 +82,85 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Form Submission
+    // Form Submission with Morphing Animation
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
             const submitBtn = this.querySelector('.btn-submit');
-            const originalText = submitBtn.innerHTML;
+            const formCard = document.getElementById('form-card-container');
+            const formWrapper = document.getElementById('form-card-wrapper');
+            const successCard = document.getElementById('success-card');
             
-            // Basic simulation of form sending
+            // Basic UI feedback for submitting
             submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...';
             submitBtn.style.opacity = '0.7';
             submitBtn.disabled = true;
 
             setTimeout(() => {
-                // Success state
-                submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> تم إرسال رسالتك بنجاح!';
-                submitBtn.style.backgroundColor = '#10b981';
+                // 1. Lock the wrapper dimensions to prevent layout shift
+                const wrapperRect = formWrapper.getBoundingClientRect();
+                formWrapper.style.minHeight = `${wrapperRect.height}px`;
                 
-                // Reset form
+                // 2. Fix the form card in its current position to prepare for morphing
+                const cardRect = formCard.getBoundingClientRect();
+                
+                // We use fixed positioning to break out of the layout for the flight
+                formCard.style.position = 'fixed';
+                formCard.style.top = `${cardRect.top}px`;
+                formCard.style.left = `${cardRect.left}px`;
+                formCard.style.width = `${cardRect.width}px`;
+                formCard.style.height = `${cardRect.height}px`;
+                formCard.style.margin = '0';
+                formCard.style.zIndex = '1000';
+                
+                // Force reflow
+                void formCard.offsetWidth;
+                
+                // Fix the internal content wrapper size to prevent squishing when morphing
+                const contentWrapper = document.getElementById('form-content-wrapper');
+                if (contentWrapper) {
+                    contentWrapper.style.width = `${cardRect.width}px`;
+                    contentWrapper.style.height = `${cardRect.height}px`;
+                    contentWrapper.style.position = 'absolute';
+                    contentWrapper.style.top = '0';
+                    contentWrapper.style.left = '0';
+                }
+                
+                // 3. Start Morphing (Shrink to circle)
+                // Center the small circle relative to the original card's position
+                const centerX = cardRect.left + (cardRect.width / 2) - 40;
+                const centerY = cardRect.top + (cardRect.height / 2) - 40;
+                
+                formCard.style.top = `${centerY}px`;
+                formCard.style.left = `${centerX}px`;
+                formCard.classList.add('morphing');
+                
+                // 4. Start Flight Animation after Morphing finishes
+                setTimeout(() => {
+                    formCard.classList.add('flying');
+                    
+                    // 5. Show Success Card after airplane flies away
+                    setTimeout(() => {
+                        successCard.classList.add('active');
+                        formCard.style.display = 'none'; // Hide airplane container permanently
+                    }, 1200); // Wait for flight to almost finish
+                    
+                }, 600); // 600ms matches the morphing transition duration
+                
+            }, 500); // Short delay to simulate network request
+        });
+        
+        // Reset functionality for "New Message"
+        const btnNewMessage = document.getElementById('btn-new-message');
+        if (btnNewMessage) {
+            btnNewMessage.addEventListener('click', () => {
+                const formCard = document.getElementById('form-card-container');
+                const formWrapper = document.getElementById('form-card-wrapper');
+                const successCard = document.getElementById('success-card');
+                const submitBtn = contactForm.querySelector('.btn-submit');
+                
+                // Reset form inputs
                 contactForm.reset();
                 if (charCounter) charCounter.textContent = '0';
                 if (uploadTextDesc) {
@@ -108,16 +168,33 @@ document.addEventListener('DOMContentLoaded', function() {
                     uploadTextDesc.style.color = '#64748b';
                     uploadTextDesc.style.fontWeight = 'normal';
                 }
-
-                // Revert button after 3 seconds
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.style.backgroundColor = '';
-                    submitBtn.style.opacity = '1';
-                    submitBtn.disabled = false;
-                }, 3000);
                 
-            }, 1500);
-        });
+                // Restore button state
+                submitBtn.innerHTML = '<i class="fa-regular fa-paper-plane"></i> إرسال الرسالة';
+                submitBtn.style.opacity = '1';
+                submitBtn.disabled = false;
+                
+                // Reset classes & styles for form card
+                successCard.classList.remove('active');
+                formCard.style.display = '';
+                formCard.classList.remove('flying', 'morphing');
+                formCard.style.position = '';
+                formCard.style.top = '';
+                formCard.style.left = '';
+                formCard.style.width = '';
+                formCard.style.height = '';
+                formCard.style.zIndex = '';
+                formWrapper.style.minHeight = '';
+                
+                const contentWrapper = document.getElementById('form-content-wrapper');
+                if (contentWrapper) {
+                    contentWrapper.style.width = '';
+                    contentWrapper.style.height = '';
+                    contentWrapper.style.position = '';
+                    contentWrapper.style.top = '';
+                    contentWrapper.style.left = '';
+                }
+            });
+        }
     }
 });

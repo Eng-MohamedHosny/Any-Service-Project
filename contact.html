@@ -54,17 +54,30 @@
 
     <main class="contact-page">
         <!-- Main Content -->
-        <section class="contact-main container">
+        <section class="contact-main container" style="margin-bottom: 2rem;">
             <div class="contact-simple-header">
                 <h1>تواصل معنا</h1>
                 <p>نحن هنا للإجابة على جميع استفساراتك</p>
             </div>
+        </section>
 
+        <!-- Zigzag Divider (Full width of .contact-page) -->
+        <div class="contact-zigzag-divider"></div>
+
+        <section class="contact-main container" style="margin-top: 3rem;">
             <div class="contact-grid">
                 
-                <!-- Left: Form Card -->
-                <div class="contact-card form-card">
-                    <div class="card-header">
+                <!-- Left: Form Card Wrapper -->
+                <div class="form-card-wrapper" id="form-card-wrapper">
+                    <div class="contact-card form-card" id="form-card-container">
+                        
+                        <!-- Airplane SVG (Hidden initially) -->
+                        <svg id="paper-airplane" class="paper-airplane-svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"/>
+                        </svg>
+
+                        <div id="form-content-wrapper">
+                            <div class="card-header">
                         <h2>أرسل لنا رسالة</h2>
                         <i class="fa-regular fa-paper-plane text-primary"></i>
                     </div>
@@ -107,13 +120,10 @@
                             <div class="form-group">
                                 <label for="phone">رقم الجوال <span class="required">*</span></label>
                                 <div class="phone-input-group">
-                                    <input type="tel" id="phone" name="phone" placeholder="1x xxx xxxx" required>
                                     <div class="country-code">
-                                        <select>
-                                            <option value="+20">+20</option>
-                                            <option value="+966">+966</option>
-                                        </select>
+                                        <span dir="ltr" style="font-size: 1.6rem; color: #334155;">+20</span>
                                     </div>
+                                    <input type="tel" id="phone" name="phone" placeholder="1x xxx xxxx" required>
                                 </div>
                             </div>
                         </div>
@@ -152,6 +162,17 @@
                             إرسال الرسالة
                         </button>
                     </form>
+                        </div>
+                    </div>
+
+                    <!-- Success Card -->
+                    <div class="contact-card success-card" id="success-card">
+                        <div class="success-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3>رسالتك وصلت، وهنتواصل معاك في أقرب وقت</h3>
+                        <button class="btn-submit" id="btn-new-message">إرسال رسالة جديدة</button>
+                    </div>
                 </div>
 
                 <!-- Right: Info Card -->
@@ -219,7 +240,7 @@
 
     </main>
 
-    <div class="footer-wrapper">
+    <div class="footer-wrapper contact-footer-wrapper">
         <footer class="main-footer reveal">
             <div class="footer-top">
                 <div class="footer-logo-col">
