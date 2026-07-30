@@ -1,0 +1,412 @@
+/* Contact Page Specific Styles */
+.contact-page {
+    /* Rely on the global font */
+    color: #1e293b;
+    background-color: #f8fafc;
+    padding-bottom: 6rem;
+}
+
+/* Main Content Grid */
+.contact-main {
+    position: relative;
+    z-index: 2;
+    margin-top: 4rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 2rem;
+}
+
+.contact-simple-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.contact-simple-header h1 {
+    font-size: 3.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+}
+
+.contact-simple-header p {
+    font-size: 1.8rem;
+    color: #64748b;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (max-width: 991px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .plant-decor {
+        display: none;
+    }
+}
+
+/* Cards */
+.contact-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.06);
+    padding: 3.5rem;
+    border: 1px solid #f1f5f9;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.card-header h2 {
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.card-header i {
+    font-size: 2.4rem;
+}
+
+.text-primary {
+    color: #059669;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 2.4rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    color: #334155;
+    font-size: 1.6rem;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1.6rem;
+    color: #1e293b;
+    transition: all 0.3s ease;
+    background-color: #fcfcfc;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #059669;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+    background-color: #ffffff;
+}
+
+/* Reason Radio Buttons */
+.reason-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+}
+
+.reason-option {
+    cursor: pointer;
+    position: relative;
+}
+
+.reason-option input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.reason-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.2rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #64748b;
+    transition: all 0.2s ease;
+    background-color: #fcfcfc;
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.reason-option input:checked ~ .reason-content {
+    border-color: #059669;
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+@media (max-width: 600px) {
+    .reason-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Phone Input Group */
+.phone-input-group {
+    display: flex;
+    direction: ltr; /* Keeps the phone number ltr layout */
+}
+
+.phone-input-group input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+    flex: 1;
+    text-align: left;
+}
+
+.country-code {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0 12px 12px 0;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.country-code select {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    color: #334155;
+    outline: none;
+    cursor: pointer;
+    font-size: 1.6rem;
+}
+
+/* Textarea & Counter */
+.textarea-wrapper {
+    position: relative;
+}
+
+.char-counter {
+    position: absolute;
+    bottom: 12px;
+    left: 12px; /* left in RTL places it on the bottom-left visually */
+    font-size: 1.2rem;
+    color: #94a3b8;
+}
+
+/* File Upload */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.file-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background-color: #fcfcfc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.file-upload-area:hover, .file-upload-area.dragover {
+    border-color: #059669;
+    background-color: #ecfdf5;
+}
+
+.upload-icon {
+    font-size: 3.2rem;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+}
+
+.file-upload-area:hover .upload-icon, .file-upload-area.dragover .upload-icon {
+    color: #059669;
+}
+
+.upload-text strong {
+    display: block;
+    color: #334155;
+    margin-bottom: 0.4rem;
+    font-size: 1.6rem;
+}
+
+.upload-text p {
+    font-size: 1.4rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.6rem;
+    background-color: #059669;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn-submit:hover {
+    background-color: #047857;
+}
+
+/* Info Card */
+.info-card {
+    padding: 3.5rem 3rem;
+}
+
+.info-card h2 {
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #ecfdf5;
+    color: #059669;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.info-details {
+    flex: 1;
+}
+
+.info-details h4 {
+    font-size: 1.4rem;
+    color: #64748b;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+}
+
+.info-details p {
+    font-size: 1.6rem;
+    color: #1e293b;
+    margin: 0;
+}
+
+.info-details .fw-bold {
+    font-weight: 600;
+}
+
+.sub-text {
+    display: block;
+    font-size: 1.3rem;
+    color: #94a3b8;
+    margin-top: 0.2rem;
+}
+
+.btn-copy {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0.4rem;
+    transition: color 0.2s;
+    font-size: 1.8rem;
+}
+
+.btn-copy:hover {
+    color: #059669;
+}
+
+.btn-faq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 1.4rem;
+    margin-top: 3rem;
+    border: 2px solid #059669;
+    color: #059669;
+    background-color: transparent;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.6rem;
+    transition: all 0.3s ease;
+}
+
+.btn-faq:hover {
+    background-color: #059669;
+    color: white;
+}
+
+

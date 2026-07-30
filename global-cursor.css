@@ -1,0 +1,20 @@
+/* =========================================================================
+   GLOBAL CURSOR STYLES
+   This file ensures that the custom cursor and its effects are applied 
+   consistently across all pages and interactive elements efficiently.
+   ========================================================================= */
+
+/* 1. Default Cursor everywhere */
+body {
+    cursor: url('./images/cursor-images/cursor-rotated-resized.png'), auto !important;
+}
+
+/* 2. Hover Cursor on interactive items */
+a, button, input[type="submit"], input[type="button"], .btn, [role="button"], label, select {
+    cursor: url('./images/cursor-images/cursor-active-rotated-resized.png'), pointer !important;
+}
+
+/* 3. Global Click Effect (Physical Press Down) */
+html:active, body:active, *:active, a:active, button:active, input[type="submit"]:active, input[type="button"]:active, .btn:active {
+    cursor: url('./images/cursor-images/cursor-active-shifted.png'), pointer !important;
+}
