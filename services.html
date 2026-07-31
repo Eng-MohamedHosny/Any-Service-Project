@@ -17,7 +17,7 @@
 <body>
 
     <!-- ── Navbar ── -->
-    <div class="hero-card" style="padding-bottom: 0;">
+    <div class="hero-card" style="padding-bottom: 0; overflow: visible; z-index: 999; position: relative;">
         <header>
             <nav id="main-nav">
                 <div class="nav-wrapper">
@@ -39,7 +39,80 @@
                         <svg enable-background="new 0 0 512 512" height="40" viewBox="0 0 512 512" width="40" xmlns="http://www.w3.org/2000/svg"><g><path d="m495.484 90.839h-231.226l-255.258 176.661v146.833h486.484l16.516-9.688v-30.673l-10.75-10.222v-29l10.75-7.967v-47.189l-9.667-9.261v-29.667l9.667-8.262v-47.188l-9.667-8.549v-26l9.667-12.639v-30.673c0-9.122-7.395-16.516-16.516-16.516z" fill="#e5646e"/><path d="m256.333 138.028h255.667v47.189h-255.667z" fill="#f2f2f6"/><path d="m256 232.405 8.258 47.189h247.742v-47.189z" fill="#f2f2f6"/><path d="m16.516 355.097v-84.097l-16.516 8.594v47.189l7 5.967v31l-7 10.222v30.673c0 9.122 7.395 16.516 16.516 16.516h478.968c9.121 0 16.516-7.395 16.516-16.516h-445.935c-27.365 0-49.549-22.183-49.549-49.548z" fill="#db4655"/><path d="m264.258 90.839h-247.742l-10.516 16.516 10.516 172.239h247.742z" fill="#5055a0"/><path d="m16.516 90.839c-9.121 0-16.516 7.394-16.516 16.516v172.239h16.516z" fill="#3f3f8f"/></g></svg>
                         English
                     </button>
-                    <a href="login.html" class="btn-login">تسجيل الدخول</a>
+                    <div class="auth-container" id="authContainer">
+                        <a href="login.html" class="btn-login" id="loginBtn">تسجيل الدخول</a>
+                        
+                        <!-- Profile Dropdown (Hidden by default) -->
+                        <div class="profile-dropdown-container" id="profileContainer" style="display: none;">
+                            <!-- Notification Button -->
+                            <button class="notification-btn" aria-label="الإشعارات">
+                                <i class="fa-regular fa-bell"></i>
+                                <span class="notification-badge"></span>
+                            </button>
+                            <!-- Profile Button -->
+                            <button class="profile-btn" onclick="toggleProfileDropdown(event)">
+                                <i class="fa-regular fa-user"></i>
+                                <span>أحمد محمد</span>
+                                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </button>
+                            <div class="profile-dropdown-menu" id="profileDropdown">
+                                <div class="dropdown-header">إعدادات الحساب</div>
+                                <a href="#" class="dropdown-item">
+                                    <div class="item-content">
+                                        <i class="fa-regular fa-user"></i>
+                                        <span>البيانات الشخصية</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <div class="item-content">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <span>عناويني</span>
+                                    </div>
+                                </a>
+                                <a href="booking.html" class="dropdown-item">
+                                    <div class="item-content">
+                                        <i class="fa-regular fa-calendar-check"></i>
+                                        <span>حجوزاتي</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <div class="item-content">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <span>الأمان والخصوصية</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <div class="item-content">
+                                        <i class="fa-solid fa-globe"></i> 
+                                        <div class="text-group">
+                                            <span>اللغة</span>
+                                            <span class="sub-text">العربية</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="dropdown-item no-hover">
+                                    <div class="item-content">
+                                        <i class="fa-regular fa-moon"></i> 
+                                        <span>الوضع الليلي</span>
+                                    </div>
+                                    <label class="theme-switch">
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                
+
+                                
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item text-danger" onclick="logout(event)">
+                                    <div class="item-content">
+                                        <i class="fa-solid fa-arrow-right-from-bracket" style="transform: scaleX(-1);"></i>
+                                        <span>تسجيل خروج</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </nav>
             <div class="mobile-nav-menu" id="mobile-nav-menu">

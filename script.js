@@ -474,3 +474,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// Profile Dropdown Logic
+document.addEventListener('DOMContentLoaded', () => {
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn === 'true') {
+        const loginBtn = document.getElementById('loginBtn');
+        const profileContainer = document.getElementById('profileContainer');
+        if (loginBtn && profileContainer) {
+            loginBtn.style.display = 'none';
+            profileContainer.style.display = 'flex';
+        }
+    }
+});
+
+function toggleProfileDropdown(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('profileDropdown');
+    const arrow = document.querySelector('.dropdown-arrow');
+    dropdown.classList.toggle('show');
+    if(dropdown.classList.contains('show')){
+        arrow.style.transform = 'rotate(180deg)';
+    } else {
+        arrow.style.transform = 'rotate(0deg)';
+    }
+}
+
+function logout(event) {
+    event.preventDefault();
+    localStorage.removeItem('isLoggedIn');
+    window.location.reload();
+}
+
+window.addEventListener('click', function(event) {
+    if (!event.target.closest('.profile-dropdown-container')) {
+        const dropdown = document.getElementById('profileDropdown');
+        const arrow = document.querySelector('.dropdown-arrow');
+        if (dropdown && dropdown.classList.contains('show')) {
+            dropdown.classList.remove('show');
+            if(arrow) arrow.style.transform = 'rotate(0deg)';
+        }
+    }
+});

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - أي خدمة</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="images/logo.png" type="image/png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Global Style & Login Specific Style -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left side (visually) Form Section -->
+        <div class="login-form-wrapper">
+            <div class="login-card">
+                <div class="login-header">
+                    <img src="images/logo.png" alt="أي خدمة" class="login-logo">
+                    <h1>مرحباً بك مجدداً</h1>
+                    <p>سجل دخولك لمتابعة خدماتك</p>
+                </div>
+
+                <div class="user-type-toggle">
+                    <button class="toggle-btn active" id="btn-customer">
+                        <i class="fa-solid fa-user"></i> دخول كعميل
+                    </button>
+                    <button class="toggle-btn" id="btn-provider">
+                        <i class="fa-solid fa-user-tie"></i> دخول كمقدم خدمة
+                    </button>
+                </div>
+
+                <form class="login-form" action="index.html" onsubmit="return false;" id="login-form">
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                            <button type="button" class="password-toggle" id="toggle-password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                    </div>
+
+                    <button type="button" class="btn-submit" onclick="handleLogin()">تسجيل الدخول</button>
+
+                    <div class="divider">
+                        <span>أو</span>
+                    </div>
+
+                    <button type="button" class="btn-google">
+                        <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" alt="Google Logo" class="google-logo">
+                        الاستمرار باستخدام Google
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    ليس لديك حساب؟ <a href="#">إنشاء حساب جديد</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side (visually) Branding Section -->
+        <div class="login-branding">
+            <img src="images/logo.png" alt="أي خدمة" class="login-logo">
+            <p class="branding-text">
+                المنصة الأولى للخدمات المنزلية في مصر والوطن العربي،<br>
+                نجمعك مع أفضل مقدمي الخدمات بثقة وسهولة
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Password Visibility Toggle
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = togglePassword.querySelector('i');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            eyeIcon.classList.toggle('fa-eye');
+            eyeIcon.classList.toggle('fa-eye-slash');
+        });
+
+        // User Type Toggle
+        const btnCustomer = document.getElementById('btn-customer');
+        const btnProvider = document.getElementById('btn-provider');
+
+        btnCustomer.addEventListener('click', () => {
+            btnCustomer.classList.add('active');
+            btnProvider.classList.remove('active');
+        });
+
+        btnProvider.addEventListener('click', () => {
+            btnProvider.classList.add('active');
+            btnCustomer.classList.remove('active');
+        });
+
+        function handleLogin() {
+            localStorage.setItem('isLoggedIn', 'true');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
