@@ -41,6 +41,20 @@ document.addEventListener('DOMContentLoaded', () => {
             summaryServiceName.textContent = 'غير محدد';
         }
 
+        // Show cleaning service options if service is "تنظيف منازل"
+        const cleaningOptionsContainer = document.getElementById('cleaning-service-options');
+        if (cleaningOptionsContainer) {
+            if (bookingState.serviceName === 'تنظيف منازل') {
+                cleaningOptionsContainer.style.display = 'block';
+                document.body.classList.add('cleaning-service-active');
+                if (orderDescription) orderDescription.setAttribute('rows', '3');
+            } else {
+                cleaningOptionsContainer.style.display = 'none';
+                document.body.classList.remove('cleaning-service-active');
+                if (orderDescription) orderDescription.setAttribute('rows', '5');
+            }
+        }
+
         // Service Image
         const img = params.get('img');
         const summaryImg = document.getElementById('summary-img');
@@ -71,6 +85,41 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('summary-price-val').textContent = '250';
         }
     }
+
+    // Dynamic Price based on Area and Rooms (Cleaning Service)
+    function updateDynamicPrice() {
+        if (bookingState.serviceName !== 'تنظيف منازل') return;
+
+        let extraPrice = 0;
+        
+        // Area
+        const areaSelected = document.querySelector('input[name="area"]:checked');
+        if (areaSelected) {
+            const val = areaSelected.value;
+            if (val === '100_150') extraPrice += 50;
+            else if (val === '150_200') extraPrice += 100;
+            else if (val === 'more_200') extraPrice += 150;
+        }
+
+        // Rooms
+        const roomsSelected = document.querySelector('input[name="rooms"]:checked');
+        if (roomsSelected) {
+            const val = roomsSelected.value;
+            if (val === '2') extraPrice += 50;
+            else if (val === '3') extraPrice += 100;
+            else if (val === '4') extraPrice += 150;
+            else if (val === '5') extraPrice += 200;
+        }
+
+        const totalPrice = (bookingState.basePrice || 250) + extraPrice;
+        const priceValEl = document.getElementById('summary-price-val');
+        if (priceValEl) priceValEl.textContent = totalPrice;
+    }
+
+    // Attach event listeners for cleaning options
+    document.querySelectorAll('input[name="area"], input[name="rooms"]').forEach(radio => {
+        radio.addEventListener('change', updateDynamicPrice);
+    });
 
     // 3. Navigation & Stepper Engine
     function updateUI() {

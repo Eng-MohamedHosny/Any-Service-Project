@@ -350,11 +350,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Floating Navbar Logic
     const navBar = document.querySelector('nav');
-    const heroSection = document.getElementById('main-hero-section') || document.querySelector('.hero-section') || document.querySelector('.profile-header') || document.querySelector('.hero-card');
-    if (navBar && heroSection) {
+    if (navBar) {
         window.addEventListener('scroll', () => {
-            const rect = heroSection.getBoundingClientRect();
-            const triggerPoint = window.scrollY + rect.bottom - 80;
+            const triggerPoint = 150; // trigger point in pixels
             const wasFloating = navBar.classList.contains('floating');
             if (window.scrollY > triggerPoint) {
                 navBar.classList.add('floating');
@@ -417,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
         youtubeBtn.addEventListener('click', (e) => {
             e.preventDefault();
             videoModal.classList.add('active');
-            promoVideo.play();
+            // Removed promoVideo.play(); to prevent auto-start
         });
 
         closeVideoModal.addEventListener('click', () => {

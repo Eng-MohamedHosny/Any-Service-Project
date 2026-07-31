@@ -479,6 +479,23 @@ input[type="text"]:focus {
 	transition: all 0.3s ease;
 }
 
+/* Cleaning Service Active Overrides for Compact UI */
+.cleaning-service-active .gallery-drop-zone {
+	padding: 0.5rem 1rem;
+	gap: 0.5rem;
+}
+
+.cleaning-service-active .gallery-drop-zone .upload-text h3 {
+	font-size: 1rem;
+	margin-bottom: 0.2rem;
+}
+
+.cleaning-service-active .upload-icon-circle {
+	width: 36px;
+	height: 36px;
+	font-size: 1.2rem;
+}
+
 .gallery-drop-zone:hover .upload-icon-circle,
 .gallery-drop-zone.drag-active .upload-icon-circle {
 	background-color: var(--bg-white);
@@ -1490,8 +1507,14 @@ input[type="text"]:focus {
 	color: white;
 }
 @keyframes popIn {
-	0% { transform: scale(0.5); opacity: 0; }
-	100% { transform: scale(1); opacity: 1; }
+	0% {
+		transform: scale(0.5);
+		opacity: 0;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 1;
+	}
 }
 
 /* Bottom Action Bar */
@@ -1608,4 +1631,183 @@ span.flatpickr-weekday {
 	font-size: 1.3rem !important;
 	font-weight: 700 !important;
 	color: var(--text-muted) !important;
+}
+
+/* --- Cleaning Service Options --- */
+.cleaning-options-container {
+	background: transparent;
+	border-radius: var(--radius-lg);
+	padding: 0;
+	margin-bottom: 2rem;
+}
+
+.service-options-header {
+	margin-bottom: 2rem;
+}
+.service-options-header h3 {
+	font-size: 1.5rem;
+	font-weight: 600;
+	color: var(--text-dark);
+	margin-bottom: 0.5rem;
+}
+.service-options-header p {
+	color: var(--text-muted);
+	font-size: 0.95rem;
+}
+
+.options-group {
+	margin-bottom: 2rem;
+	border-top: 1px solid var(--border-color);
+	padding-top: 2rem;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 1.5rem;
+}
+.options-group:first-of-type {
+	border-top: none;
+	padding-top: 0;
+}
+
+.group-title {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	font-size: 1.6rem;
+	font-weight: 700;
+	color: var(--text-dark);
+	min-width: 150px;
+	justify-content: flex-start;
+}
+.group-title i {
+	font-size: 1.8rem;
+	color: #000;
+}
+
+.options-grid {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+	flex: 1;
+}
+.options-grid.cols-4 .option-card {
+	flex: 1 1 calc(25% - 1rem);
+	min-width: 120px;
+}
+.options-grid.cols-5 .option-card {
+	flex: 1 1 calc(20% - 1rem);
+	min-width: 100px;
+}
+.options-grid.cols-2 .option-card {
+	flex: 1 1 calc(50% - 1rem);
+	min-width: 150px;
+}
+.options-grid.cols-fit {
+	flex: 1;
+	gap: 16px;
+}
+.options-grid.cols-fit .option-card {
+	flex: 1;
+	min-width: unset;
+}
+
+.options-group.horizontal-group {
+	flex-direction: row;
+	align-items: center;
+}
+
+.option-card {
+	cursor: pointer;
+	position: relative;
+	display: block;
+}
+.option-card input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+}
+.option-card .card-content {
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-md);
+	padding: 1.5rem 1rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	transition: all 0.2s ease;
+	background: var(--bg-white);
+	height: 100%;
+}
+.option-card .card-content i {
+	font-size: 1.5rem;
+	color: var(--text-muted);
+}
+.option-card .card-content span {
+	font-size: 1.4rem;
+	font-weight: 500;
+	color: var(--text-main);
+	text-align: center;
+	font-family: system-ui;
+}
+
+.option-card input[type="radio"]:checked + .card-content {
+	border-color: #219653;
+	background: #f0fdf4;
+}
+.option-card input[type="radio"]:checked + .card-content i,
+.option-card input[type="radio"]:checked + .card-content span {
+	color: #219653;
+}
+.option-card input[type="radio"]:checked + .card-content::before {
+	content: "\f058";
+	font-family: "Font Awesome 6 Free";
+	font-weight: 900;
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	color: #219653;
+	font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+	.options-group {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.group-title {
+		justify-content: flex-start;
+		margin-bottom: 1rem;
+	}
+}
+
+/* Gender Cards Layout */
+.gender-card .row-content {
+	flex-direction: row;
+	justify-content: space-between;
+	padding: 1rem 1.5rem;
+}
+
+.gender-avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background-color: #f0f0f0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--text-muted);
+	transition: all 0.2s ease;
+}
+
+.gender-avatar i {
+	font-size: 1.2rem !important;
+	color: var(--text-muted) !important;
+}
+
+.option-card input[type="radio"]:checked + .row-content .gender-avatar {
+	background-color: #d1fae5;
+}
+
+.option-card input[type="radio"]:checked + .row-content .gender-avatar i {
+	color: #219653 !important;
 }

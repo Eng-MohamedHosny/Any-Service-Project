@@ -144,9 +144,128 @@
                 <h2>توصيف العطل / الطلب</h2>
                 <p class="section-subtitle">الرجاء كتابة تفاصيل طلبك بدقة لمساعدتنا في تقديم أفضل خدمة.</p>
                 
+                <!-- Cleaning Service Options -->
+                <div id="cleaning-service-options" class="cleaning-options-container" style="display: none;">
+                    <div class="service-options-header">
+                        <h3>اختر تفاصيل خدمتك</h3>
+                        <p>اختر المعلومات المناسبة لنقدم لك أفضل خدمة</p>
+                    </div>
+
+                    <!-- Area -->
+                    <div class="options-group">
+                        <div class="group-title">
+                            <i class="fa-solid fa-ruler"></i>
+                            <span>المساحة التقريبية</span>
+                        </div>
+                        <div class="options-grid cols-4">
+                            <label class="option-card">
+                                <input type="radio" name="area" value="less_70">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-house"></i>
+                                    <span>أقل من 70 م2</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="area" value="100_150">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-house"></i>
+                                    <span>100 - 150 م2</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="area" value="150_200">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-house"></i>
+                                    <span>150 - 200 م2</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="area" value="more_200">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-house"></i>
+                                    <span>أكثر من 200 م2</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Rooms -->
+                    <div class="options-group">
+                        <div class="group-title">
+                            <i class="fa-solid fa-bed"></i>
+                            <span>عدد الغرف</span>
+                        </div>
+                        <div class="options-grid cols-5">
+                            <label class="option-card">
+                                <input type="radio" name="rooms" value="1">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <span>غرفة واحدة</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="rooms" value="2">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <span>غرفتين</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="rooms" value="3">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <span>3 غرف</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="rooms" value="4">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <span>4 غرف</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="rooms" value="5">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <span>5 غرف أو أكثر</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Worker Gender -->
+                    <div class="options-group horizontal-group">
+                        <div class="group-title">
+                            <i class="fa-regular fa-user"></i>
+                            <span>نوع العامل المطلوب</span>
+                        </div>
+                        <div class="options-grid cols-fit">
+                            <label class="option-card gender-card">
+                                <input type="radio" name="worker_gender" value="female">
+                                <div class="card-content row-content">
+                                    <span class="gender-text">أنثى</span>
+                                    <div class="gender-avatar">
+                                        <i class="fa-solid fa-user-nurse"></i>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="option-card gender-card">
+                                <input type="radio" name="worker_gender" value="male">
+                                <div class="card-content row-content">
+                                    <span class="gender-text">ذكر</span>
+                                    <div class="gender-avatar">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="form-group">
                     <label for="order-description">تفاصيل الطلب</label>
-                    <textarea id="order-description" rows="5" placeholder="مثال: أحتاج إلى تنظيف شامل للشقة، 3 غرف وصالة..."></textarea>
+                    <textarea id="order-description" rows="3" placeholder="مثال: أحتاج إلى تنظيف شامل للشقة، 3 غرف وصالة..."></textarea>
                     <div class="char-counter"><span id="char-count">0</span>/300</div>
                 </div>
 

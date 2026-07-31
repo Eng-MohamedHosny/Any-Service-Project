@@ -10,7 +10,7 @@ body {
 }
 
 /* 2. Hover Cursor on interactive items */
-a, button, input[type="submit"], input[type="button"], .btn, [role="button"], label, select {
+a, button, input[type="submit"], input[type="button"], .btn, [role="button"], label, select, .sp-card, .qs-card {
     cursor: url('./images/cursor-images/cursor-active-rotated-resized.png'), pointer !important;
 }
 

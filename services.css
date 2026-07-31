@@ -111,7 +111,7 @@ nav {
 	margin-top: 2rem;
 	margin-inline: 10px;
 	width: calc(100% - 3.2rem);
-	max-width: 1400px;
+	max-width: 1600px;
 	background-color: transparent;
 	border-radius: 2rem;
 }
@@ -125,7 +125,7 @@ nav {
 	align-items: center;
 	justify-content: flex-start;
 	gap: 1.6rem;
-	width: 100%;
+	width: auto;
 }
 
 nav ul.nav-links {
@@ -157,6 +157,35 @@ nav ul li a.active {
 nav ul li a:not(.active):hover {
 	color: var(--main-color);
 	text-decoration: underline;
+}
+
+.nav-actions {
+	display: flex;
+	align-items: center;
+	gap: 1.2rem;
+}
+
+.btn-login {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--main-color);
+	color: white !important;
+	text-decoration: none;
+	font-weight: 600;
+	font-family: inherit;
+	font-size: 1.4rem;
+	padding: 0.8rem 2rem;
+	border-radius: 2rem;
+	border: none;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+	opacity: 0.9;
+	transform: translateY(-2px);
 }
 
 #btn-lang {
