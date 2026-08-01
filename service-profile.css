@@ -989,14 +989,17 @@ img-comparison-slider img {
 /* Sticky Booking Bar */
 .sticky-booking-bar {
 	position: fixed;
-	bottom: 0;
-	left: 0;
-	width: 100%;
+	bottom: 2rem;
+	left: 50%;
+	transform: translateX(-50%);
+	width: calc(100% - 4rem);
+	max-width: 1200px;
 	background: #fff;
-	box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
 	z-index: 100;
 	padding: 0.8rem 0;
-	border-top: 1px solid #eee;
+	border: 1px solid #eee;
+	border-radius: 20px;
 }
 
 .sticky-booking-bar .bar-content {

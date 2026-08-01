@@ -433,6 +433,60 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // FB Video Modal Logic
+    const fbBtn = document.querySelector('.fb-btn');
+    const fbVideoModal = document.getElementById('fb-video-modal');
+    const closeFbVideoModal = document.getElementById('close-fb-video-modal');
+    const fbPromoVideo = document.getElementById('fb-promo-video');
+
+    if (fbBtn && fbVideoModal && closeFbVideoModal && fbPromoVideo) {
+        fbBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            fbVideoModal.classList.add('active');
+        });
+
+        closeFbVideoModal.addEventListener('click', () => {
+            fbVideoModal.classList.remove('active');
+            fbPromoVideo.pause();
+            fbPromoVideo.currentTime = 0;
+        });
+
+        fbVideoModal.addEventListener('click', (e) => {
+            if (e.target === fbVideoModal) {
+                fbVideoModal.classList.remove('active');
+                fbPromoVideo.pause();
+                fbPromoVideo.currentTime = 0;
+            }
+        });
+    }
+
+    // IG Audio Modal Logic
+    const igBtn = document.querySelector('.ig-btn');
+    const igAudioModal = document.getElementById('ig-audio-modal');
+    const closeIgAudioModal = document.getElementById('close-ig-audio-modal');
+    const igPromoAudio = document.getElementById('ig-promo-audio');
+
+    if (igBtn && igAudioModal && closeIgAudioModal && igPromoAudio) {
+        igBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            igAudioModal.classList.add('active');
+        });
+
+        closeIgAudioModal.addEventListener('click', () => {
+            igAudioModal.classList.remove('active');
+            igPromoAudio.pause();
+            igPromoAudio.currentTime = 0;
+        });
+
+        igAudioModal.addEventListener('click', (e) => {
+            if (e.target === igAudioModal) {
+                igAudioModal.classList.remove('active');
+                igPromoAudio.pause();
+                igPromoAudio.currentTime = 0;
+            }
+        });
+    }
+
     // Quick Services Slider Logic
     const qsTrack = document.getElementById('qs-track');
     const qsBtnPrev = document.getElementById('qs-btn-prev');
