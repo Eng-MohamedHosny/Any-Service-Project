@@ -30,3 +30,7 @@ dist-ssr/
 
 # OS metadata
 Thumbs.db
+
+# Large files
+*.rar
+أي خدمة.rar
