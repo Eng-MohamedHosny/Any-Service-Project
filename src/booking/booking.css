@@ -1,10 +1,3 @@
-/* Basic Reset and Setup */
-* {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
-}
-
 body.booking-page {
 	font-family: var(--font-family);
 	background-color: var(--bg-main);
@@ -51,117 +44,6 @@ body.booking-page {
 
 .back-button:hover {
 	color: var(--primary-color);
-}
-
-/* Stepper */
-.stepper-wrapper {
-	display: flex;
-	justify-content: space-between;
-	align-items: flex-start;
-	max-width: 1000px;
-	margin: 0 auto;
-	position: relative;
-}
-
-.step {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 1rem;
-	z-index: 2;
-	background: transparent;
-	width: 25%;
-	text-align: center;
-}
-
-.step-circle {
-	width: 48px;
-	height: 48px;
-	border-radius: 50%;
-	background-color: var(--bg-white);
-	border: 2px solid var(--border-color);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-weight: 700;
-	font-size: 1.6rem;
-	color: var(--text-muted);
-	transition: var(--transition);
-	z-index: 2;
-}
-
-.step.active .step-circle {
-	background-color: var(--primary-color);
-	border-color: var(--primary-color);
-	color: var(--bg-white);
-	padding-top: 3px;
-	box-shadow:
-		0 0 0 5px var(--primary-light),
-		0 4px 10px rgba(23, 105, 74, 0.3);
-}
-
-.step.completed .step-circle {
-	background-color: var(--primary-color);
-	border-color: var(--primary-color);
-	color: transparent;
-	padding-top: 0;
-	position: relative;
-}
-
-.step.completed .step-circle::after {
-	content: "\f00c"; /* FontAwesome checkmark */
-	font-family: "Font Awesome 6 Free";
-	font-weight: 900;
-	color: var(--bg-white);
-	position: absolute;
-	font-size: 2rem;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-}
-
-.step-content {
-	display: flex;
-	flex-direction: column;
-	gap: 0.3rem;
-	padding: 0 0.5rem;
-}
-
-.step-label {
-	font-size: 1.6rem;
-	color: var(--text-main);
-	font-weight: 700;
-}
-
-.step-desc {
-	font-size: 1.4rem;
-	color: #94a3b8;
-	line-height: 1.4;
-	font-weight: 500;
-}
-
-.step.active .step-label {
-	color: var(--primary-color);
-}
-
-.step.active .step-desc {
-	color: var(--text-muted);
-}
-
-.step-line {
-	flex-grow: 1;
-	height: 4px;
-	background-color: var(--border-color);
-	margin: 0 -5%;
-	margin-top: 22px; /* align with center of 48px circles */
-	z-index: 1;
-	border-radius: 4px;
-	transition: all 0.5s ease;
-}
-
-.step-line.active {
-	background-color: var(--primary-color);
-	box-shadow: 0 0 8px rgba(23, 105, 74, 0.4);
 }
 
 /* Layout */
@@ -391,7 +273,7 @@ body.booking-page {
 	font-weight: 700;
 }
 
-.section-subtitle {
+.booking-section-subtitle {
 	color: var(--text-muted);
 	margin-bottom: 2rem;
 	font-size: 1.6rem;
@@ -399,11 +281,11 @@ body.booking-page {
 }
 
 /* Forms */
-.form-group {
+.booking-form-group {
 	margin-bottom: 1.5rem;
 }
 
-.form-group label {
+.booking-form-group label {
 	display: block;
 	margin-bottom: 0.8rem;
 	font-weight: 700;
@@ -411,8 +293,8 @@ body.booking-page {
 	font-size: 1.6rem;
 }
 
-textarea,
-input[type="text"] {
+.booking-page-root textarea,
+.booking-page-root input[type="text"] {
 	width: 100%;
 	padding: 1rem 1.2rem;
 	border: 1px solid var(--border-color);
@@ -423,14 +305,14 @@ input[type="text"] {
 	font-weight: 500;
 }
 
-textarea:focus,
-input[type="text"]:focus {
+.booking-page-root textarea:focus,
+.booking-page-root input[type="text"]:focus {
 	outline: none;
 	border-color: var(--primary-color);
 	box-shadow: 0 0 0 3px var(--primary-light);
 }
 
-.char-counter {
+.booking-char-counter {
 	text-align: left;
 	font-size: 1.3rem;
 	color: var(--text-muted);
@@ -1331,17 +1213,17 @@ input[type="text"]:focus {
 }
 
 /* General File Input Styling */
-.sr-only {
+.booking-sr-only {
 	display: none;
 }
-.btn-outline {
+.booking-btn-outline {
 	background: transparent;
 	border: 1px solid var(--border-color);
 	color: var(--text-main);
 	padding: 0.8rem 1.5rem;
 	font-size: 1.3rem;
 }
-.btn-outline:hover {
+.booking-btn-outline:hover {
 	background: var(--bg-main);
 }
 .compact-uploader {
@@ -1416,7 +1298,7 @@ input[type="text"]:focus {
 }
 
 /* Modals */
-.modal-overlay {
+.booking-modal-overlay {
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -1429,10 +1311,10 @@ input[type="text"]:focus {
 	z-index: 9999;
 	backdrop-filter: blur(4px);
 }
-.modal-overlay.hidden {
+.booking-modal-overlay.hidden {
 	display: none !important;
 }
-.modal-content {
+.booking-modal-content {
 	background: var(--bg-white);
 	border-radius: var(--radius-lg);
 	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
@@ -1527,7 +1409,7 @@ input[type="text"]:focus {
 	gap: 1.5rem;
 }
 
-button {
+.booking-page-root button {
 	padding: 1rem 2.5rem;
 	border-radius: var(--radius-sm);
 	font-family: var(--font-family);
@@ -1538,14 +1420,14 @@ button {
 	border: none;
 }
 
-.btn-primary {
+.booking-btn-primary {
 	background-color: var(--primary-color);
 	color: var(--bg-white);
 	font-size: 1.6rem;
 	font-weight: 600;
 }
 
-.btn-primary:hover {
+.booking-btn-primary:hover {
 	background-color: var(--primary-dark);
 }
 
@@ -1573,12 +1455,6 @@ button {
 	}
 	.datetime-container {
 		grid-template-columns: 1fr;
-	}
-	.stepper-wrapper {
-		flex-wrap: wrap;
-	}
-	.step-line {
-		display: none;
 	}
 }
 
