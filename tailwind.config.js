@@ -112,12 +112,17 @@ export default {
           '0%, 80%, 100%': { transform: 'scale(0)' },
           '40%': { transform: 'scale(1)' },
         },
+        zigzagMove: {
+          '0%': { backgroundPosition: '0 100%' },
+          '100%': { backgroundPosition: '-40px 100%' },
+        },
       },
       animation: {
         floatDown: 'floatDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
         slideDown: 'slideDown 0.25s ease-out forwards',
         fadeIn: 'fadeIn 0.3s ease forwards',
         typing: 'typing 1.4s infinite ease-in-out both',
+        zigzag: 'zigzagMove 3s linear infinite',
       },
     },
   },

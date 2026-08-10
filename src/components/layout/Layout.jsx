@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import Header from '@components/layout/Header'
 import Footer from '@components/layout/Footer'
 import MediaModal from '@components/modal/MediaModal'
-import LegacyChatbot from '@components/LegacyChatbot'
 
 export default function Layout({ children }) {
   const [modal, setModal] = useState({ isOpen: false, type: '', src: '' })
@@ -20,7 +19,6 @@ export default function Layout({ children }) {
       </main>
       <Footer />
       <MediaModal {...modal} onClose={closeModal} />
-      <LegacyChatbot />
     </div>
   )
 }
