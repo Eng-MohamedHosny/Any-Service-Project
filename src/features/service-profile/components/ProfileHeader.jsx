@@ -73,7 +73,7 @@ export default function ProfileHeader({ title, parent, desc, img, carouselImages
 				>
 					<div className="flex items-center justify-between flex-row md:flex-row">
 						<div className="flex-1 text-center md:text-center">
-							<h1 className="mb-[1rem] font-suisse text-[2.4rem] md:text-[3.8rem] font-bold text-[#222]" id="summary-title">
+							<h1 className="mb-[1rem] font-ibm text-[2.4rem] md:text-[3.8rem] font-bold text-[#222]" id="summary-title">
 								{title}
 							</h1>
 							<p className="mx-auto md:mx-0 max-w-[600px] text-[1.4rem] md:text-[2rem] font-medium text-[#555]" id="summary-desc">

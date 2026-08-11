@@ -1,6 +1,7 @@
 import AppRouter from "@app/router";
 import { AuthProvider } from "@app/providers/AuthProvider";
 import Chatbot from "@components/chatbot/Chatbot";
+import BrandLoader from "@components/ui/BrandLoader";
 import { Inspector } from "react-dev-inspector";
 
 // Check if we are in development mode.
@@ -13,6 +14,7 @@ export default function App() {
 			<div className="min-h-screen bg-white">
 				<AppRouter />
 				<Chatbot />
+				<BrandLoader />
 
 				{/* Drop the Inspector at the bottom of your main layout */}
 				{isDev && <Inspector />}

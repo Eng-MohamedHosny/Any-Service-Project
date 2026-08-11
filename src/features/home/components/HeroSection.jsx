@@ -12,7 +12,7 @@ export default function HeroSection() {
 				<section className="section--1 w-full  pt-[3.2rem] lg:pt-[7.2rem] flex flex-col lg:grid lg:grid-cols-[1.2fr_1fr] gap-[1.6rem] lg:gap-[4rem] items-center text-center lg:text-right">
 					<div className="content reveal max-w-full lg:max-w-[65.5rem] min-w-0">
 						<h3 className="text-brand text-[2rem] font-bold font-suisse leading-[4.8rem]">كل الخدمات المنزلية بين يديك</h3>
-						<h1 className="font-suisse text-[3.8rem] md:text-[4.8rem] leading-[1.3] md:leading-[6rem] font-semibold my-[1.6rem]">
+						<h1 className="font-suisse text-[3.8rem] md:text-[4.8rem] leading-[1.3] md:leading-[6rem] font-bold my-[1.6rem]">
 							احجز أفضل الفنيين
 							<br />
 							لجميع احتياجاتك المنزلية

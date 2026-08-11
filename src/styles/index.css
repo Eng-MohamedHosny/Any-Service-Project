@@ -152,9 +152,99 @@
 :root {
 	--main-color: #156e57;
 	--primary-color: #156e57;
-	--font-suisse: "Suisse Intl", "IBM Plex Sans Arabic", sans-serif;
+	--font-suisse: "IBM Plex Sans Arabic", sans-serif;
 	--font-ibm: "IBM Plex Sans Arabic", sans-serif;
 	--secondary-color: #8e9093;
+}
+
+html {
+	font-synthesis: none;
+}
+
+/* The loader keeps the first paint recognizable while the route and assets settle. */
+.brand-loader {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: grid;
+	place-items: center;
+	background: rgba(248, 246, 240, 0.82);
+	backdrop-filter: blur(9px);
+	-webkit-backdrop-filter: blur(9px);
+	opacity: 1;
+	transition: opacity 320ms ease;
+}
+
+.brand-loader--exiting {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.brand-loader__stage {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: min(280px, 58vw);
+	height: min(280px, 58vw);
+}
+
+.brand-loader__ring {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border: 2px solid #156e57;
+	border-radius: 50%;
+	opacity: 0;
+	animation: brand-loader-ring 1.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.brand-loader__ring--delay {
+	animation-delay: 0.55s;
+}
+
+.brand-loader__logo {
+	position: relative;
+	z-index: 3;
+	width: min(220px, 46vw);
+	height: auto;
+	object-fit: contain;
+	filter: drop-shadow(0 4px 12px rgba(21, 110, 87, 0.2));
+	animation: brand-loader-beat 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes brand-loader-ring {
+	0% {
+		transform: scale(0.55);
+		opacity: 0.45;
+	}
+	100% {
+		transform: scale(1.9);
+		opacity: 0;
+	}
+}
+
+@keyframes brand-loader-beat {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+	30% {
+		transform: scale(0.92);
+	}
+	60% {
+		transform: scale(1.06);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brand-loader__logo {
+		animation: none;
+	}
+
+	.brand-loader__ring {
+		animation: none;
+		opacity: 0;
+	}
 }
 
 /* ── 4. Global Base Layer ── */
@@ -194,6 +284,13 @@
 	h5,
 	h6 {
 		@apply break-words;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: "Suisse Intl", "IBM Plex Sans Arabic", sans-serif;
+		font-weight: bold;
 	}
 
 	p {

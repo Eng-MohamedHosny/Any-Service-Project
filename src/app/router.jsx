@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import Layout from '@components/layout/Layout'
 import ErrorBoundary from '@components/ErrorBoundary'
@@ -12,14 +12,12 @@ const ContactPage = lazy(() => import('@pages/ContactPage'))
 const LoginPage = lazy(() => import('@pages/LoginPage'))
 
 function PageLoader() {
-  return (
-    <div className="min-h-[60vh] flex items-center justify-center" role="status" aria-label="جاري التحميل">
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-12 h-12 border-4 border-brand border-t-transparent rounded-full animate-spin" />
-        <p className="text-text-secondary text-lg">جاري التحميل...</p>
-      </div>
-    </div>
-  )
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('brand-loader:show', { detail: { persistent: true } }))
+    return () => window.dispatchEvent(new Event('brand-loader:hide'))
+  }, [])
+
+  return null
 }
 
 function NotFoundPage() {
