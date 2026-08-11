@@ -131,12 +131,12 @@ function QuickServicesCarousel() {
 	const [isHovering, setIsHovering] = useState(false);
 
 	const quickServices = [
-		{ title: "تركيب حنفية", price: "120 ج.م", img: "/services-images/حنفية-Photoroom.png" },
-		{ title: "تركيب أنبوبة غاز", price: "150 ج.م", img: "/services-images/انبوبه-Photoroom.png" },
-		{ title: "تسليك مجاري", price: "180 ج.م", img: "/services-images/مصفاية حوض-Photoroom.png" },
-		{ title: "تركيب ستارة", price: "100 ج.م", img: "/services-images/ستاره-Photoroom.png" },
-		{ title: "تركيب تلفزيون", price: "150 ج.م", img: "/services-images/علاقة تلفيزيون-Photoroom.png" },
-		{ title: "تركيب مروحة سقف", price: "180 ج.م", img: "/services-images/مروحة-Photoroom.png" },
+		{ title: "تركيب حنفية", price: "120 ج.م", img: "/images/حنفية-Photoroom.png" },
+		{ title: "تركيب أنبوبة غاز", price: "150 ج.م", img: "/images/انبوبه-Photoroom.png" },
+		{ title: "تسليك مجاري", price: "180 ج.م", img: "/images/مصفاية حوض-Photoroom.png" },
+		{ title: "تركيب ستارة", price: "100 ج.م", img: "/images/ستاره-Photoroom.png" },
+		{ title: "تركيب تلفزيون", price: "150 ج.م", img: "/images/علاقة تلفيزيون-Photoroom.png" },
+		{ title: "تركيب مروحة سقف", price: "180 ج.م", img: "/images/مروحة-Photoroom.png" },
 	];
 	const numOriginalCards = quickServices.length;
 
