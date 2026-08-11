@@ -38,7 +38,7 @@ export function BookingProvider({ children }) {
   const [searchParams] = useSearchParams()
   const serviceTitle = searchParams.get('service')?.replace(/_/g, ' ') || 'خدمة عامة'
   const serviceDescription = searchParams.get('desc') || (serviceTitle === 'تنظيف منازل' ? 'تنظيف شامل للمنزل' : 'خدمة احترافية تلبي احتياجاتك')
-  const serviceImage = searchParams.get('img') || (serviceTitle === 'تنظيف منازل' ? '/images/house.png' : '/images/placeholder.png')
+  const serviceImage = searchParams.get('img') || (serviceTitle === 'تنظيف منازل' ? '/images/house.png' : '/images/placeholder.svg')
   const parsedPrice = Number.parseInt(searchParams.get('price') || '250', 10)
   const basePrice = Number.isFinite(parsedPrice) ? parsedPrice : 250
   const isCleaning = serviceTitle === 'تنظيف منازل'

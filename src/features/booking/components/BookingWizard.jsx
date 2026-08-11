@@ -92,7 +92,7 @@ function BookingWizardContent() {
                 <p className="text-right text-[1.5rem] font-semibold leading-[1.5] text-slate-500">{serviceDescription}</p>
               </div>
               <div className="flex items-center gap-[1rem]">
-                <img src={serviceImage} alt="الخدمة" className="w-[124px] aspect-square rounded-[0.5rem] object-contain mix-blend-multiply" onError={(e) => e.currentTarget.src = '/images/placeholder.png'} />
+                <img src={serviceImage} alt="الخدمة" className="w-[124px] aspect-square rounded-[0.5rem] object-contain mix-blend-multiply" onError={(e) => e.currentTarget.src = '/images/placeholder.svg'} />
                 <span className="flex">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#018556" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 18l-6-6 6-6"/>

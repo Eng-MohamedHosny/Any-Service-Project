@@ -46,7 +46,7 @@ export default function ServiceProfilePage() {
 	const title = searchParams.get("title") || "خدمة منزلية";
 	const parent = searchParams.get("parent") || "";
 	const desc = searchParams.get("desc") || "خدمة احترافية ومضمونة تلبي احتياجاتك";
-	const img = searchParams.get("img") || "/images/placeholder.png";
+	const img = searchParams.get("img") || "/images/placeholder.svg";
 
 	const profileData = getServiceProfileData(title);
 	const subcategory = getSubcategoryByTitle(title);

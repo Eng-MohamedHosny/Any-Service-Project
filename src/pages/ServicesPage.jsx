@@ -492,7 +492,7 @@ export default function ServicesPage() {
 											alt={selectedCategory.name}
 											className="w-[250px] h-[250px] object-contain transition-all duration-500 drop-shadow-[0_12px_32px_rgba(0,0,0,0.15)]"
 											onError={(e) => {
-												e.target.src = "/images/placeholder.png";
+												e.target.src = "/images/placeholder.svg";
 											}}
 										/>
 									</div>

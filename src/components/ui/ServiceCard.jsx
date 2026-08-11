@@ -24,11 +24,11 @@ export default function ServiceCard({ title, description, image, to, onClick }) 
 		<>
 			<div className="mb-[1.6rem] flex h-[10rem] lg:h-[14rem] w-full items-center justify-center">
 				<img
-					src={image || "/images/placeholder.png"}
+					src={image || "/images/placeholder.svg"}
 					alt={title}
 					className="max-w-full max-h-full object-contain"
 					onError={(event) => {
-						event.currentTarget.src = "/images/placeholder.png";
+						event.currentTarget.src = "/images/placeholder.svg";
 					}}
 					loading="lazy"
 				/>
