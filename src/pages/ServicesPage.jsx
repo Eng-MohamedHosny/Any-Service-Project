@@ -17,7 +17,6 @@ function AnimatedSearch({ value, onChange, placeholderPhrases = ["ابحث عن 
 		timeoutId: null,
 	});
 
-	// Use a ref to store phrases to avoid infinite re-renders if passed inline
 	const phrasesRef = useRef(placeholderPhrases);
 	useEffect(() => {
 		phrasesRef.current = placeholderPhrases;
@@ -31,7 +30,6 @@ function AnimatedSearch({ value, onChange, placeholderPhrases = ["ابحث عن 
 			return;
 		}
 
-		// Reset typing state on mount (useful for SPA nav and StrictMode)
 		typeState.current.charIndex = 0;
 		typeState.current.isDeleting = false;
 
@@ -64,7 +62,6 @@ function AnimatedSearch({ value, onChange, placeholderPhrases = ["ابحث عن 
 			state.timeoutId = setTimeout(type, typeSpeed);
 		};
 
-		// Start typing immediately
 		type();
 
 		return () => clearTimeout(typeState.current.timeoutId);
@@ -140,7 +137,6 @@ function QuickServicesCarousel() {
 	];
 	const numOriginalCards = quickServices.length;
 
-	// Clone cards for infinite loop
 	const displayServices = [...quickServices, ...quickServices];
 
 	const getItemWidth = () => {
@@ -164,7 +160,6 @@ function QuickServicesCarousel() {
 				setIsTransitioning(false);
 			}
 			const itemWidth = getItemWidth();
-			// In RTL, translating positive X moves the track right, revealing items on the left
 			track.style.transform = `translateX(${currentIndex * itemWidth}px)`;
 		},
 		[currentIndex],
@@ -173,7 +168,6 @@ function QuickServicesCarousel() {
 	useEffect(() => {
 		updateSliderPosition(true);
 
-		// Check loop condition
 		if (currentIndex === numOriginalCards) {
 			const timer = setTimeout(() => {
 				setCurrentIndex(0);
@@ -182,8 +176,6 @@ function QuickServicesCarousel() {
 		}
 	}, [currentIndex, numOriginalCards, updateSliderPosition]);
 
-	// Need an effect for handling the instant snap back when currentIndex drops to 0 (handled by above effect mostly)
-	// Actually, if we just snapped back to 0, we need to run updateSliderPosition(false) when currentIndex turns 0
 	useEffect(() => {
 		if (currentIndex === 0) {
 			updateSliderPosition(false);
@@ -198,12 +190,10 @@ function QuickServicesCarousel() {
 	const moveToPrev = useCallback(() => {
 		if (isTransitioning) return;
 		if (currentIndex === 0) {
-			// Instantly snap to the cloned version
 			const track = trackRef.current;
 			track.style.transition = "none";
 			const itemWidth = getItemWidth();
 			track.style.transform = `translateX(${numOriginalCards * itemWidth}px)`;
-			// Force a reflow
 			track.offsetHeight;
 			setCurrentIndex(numOriginalCards - 1);
 			setTimeout(() => {
@@ -261,13 +251,13 @@ function QuickServicesCarousel() {
 					<p className="text-[1.4rem] font-bold text-text-secondary">حلول سريعة لمشاكل يومية</p>
 				</div>
 
-				<div className="flex items-center w-full lg:w-auto flex-grow gap-[1rem] lg:gap-[1.5rem] overflow-hidden">
+				<div className="flex items-center justify-center w-full lg:w-auto flex-grow relative">
 					<button
 						onClick={() => {
 							moveToPrev();
 							resetAutoSlide();
 						}}
-						className="btn-icon-circular shrink-0"
+						className="btn-icon-circular absolute right-[-1rem] sm:right-0 lg:-right-[2rem] z-10 shrink-0 shadow-md"
 						aria-label="السابق"
 					>
 						<svg className="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -275,20 +265,23 @@ function QuickServicesCarousel() {
 						</svg>
 					</button>
 
-					<div className="flex-grow overflow-hidden relative">
-						<div ref={trackRef} className="flex gap-[1.5rem] w-max py-[1rem] will-change-transform">
-							{displayServices.map((service, index) => (
-								<div key={`${service.title}-${index}`} className="quick-service-card" aria-hidden={index >= numOriginalCards}>
-									<div className="flex flex-col gap-[0.5rem] text-right">
-										<h4 className="text-[1.6rem] text-text-dark m-0 font-semibold font-suisse">{service.title}</h4>
-										<p className="text-[1.3rem] text-text-secondary m-0">يبدأ من</p>
-										<span className="text-[1.6rem] font-bold text-emerald">{service.price}</span>
+					{/* Add padding to the wrapper, and put overflow-hidden on the inner div so cards clip cleanly */}
+					<div className="flex-grow relative w-full px-[2rem] sm:px-[3.5rem] lg:px-[1.5rem]">
+						<div className="overflow-hidden w-full">
+							<div ref={trackRef} className="flex gap-[1rem] sm:gap-[1.5rem] w-max py-[1rem] will-change-transform">
+								{displayServices.map((service, index) => (
+									<div key={`${service.title}-${index}`} className="quick-service-card" aria-hidden={index >= numOriginalCards}>
+										<div className="flex flex-col gap-[0.5rem] text-right">
+											<h4 className="text-[1.6rem] text-text-dark m-0 font-semibold font-suisse">{service.title}</h4>
+											<p className="text-[1.3rem] text-text-secondary m-0">يبدأ من</p>
+											<span className="text-[1.6rem] font-bold text-emerald">{service.price}</span>
+										</div>
+										<div className="w-[80px] h-[80px] sm:w-[90px] sm:h-[90px] flex items-center justify-center">
+											<img src={service.img} alt={service.title} className="max-w-full max-h-full object-contain" />
+										</div>
 									</div>
-									<div className="w-[90px] h-[90px] flex items-center justify-center">
-										<img src={service.img} alt={service.title} className="max-w-full max-h-full object-contain" />
-									</div>
-								</div>
-							))}
+								))}
+							</div>
 						</div>
 					</div>
 
@@ -297,7 +290,7 @@ function QuickServicesCarousel() {
 							moveToNext();
 							resetAutoSlide();
 						}}
-						className="btn-icon-circular shrink-0"
+						className="btn-icon-circular absolute left-[-1rem] sm:left-0 lg:-left-[2rem] z-10 shrink-0 shadow-md"
 						aria-label="التالي"
 					>
 						<svg className="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -337,19 +330,19 @@ function FeaturesBanner() {
 	];
 
 	return (
-		<div className="bg-surface-secondary rounded-[2.4rem] p-[3.2rem_2.4rem] md:p-[3.2rem_4.8rem] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 m-[1.2rem] min-[480px]:m-[2.4rem] lg:m-[2.4rem_auto] max-w-[1200px] gap-y-[4rem] gap-x-[2rem] lg:gap-[4rem]">
+		<div className="bg-surface-secondary rounded-[2.4rem] p-[2rem_0.5rem] sm:p-[3.2rem_2.4rem] md:p-[3.2rem_4.8rem] grid grid-cols-4 m-[1.2rem] min-[480px]:m-[2.4rem] lg:m-[2.4rem_auto] max-w-[1200px] gap-x-[0.5rem] sm:gap-x-[2rem] lg:gap-[4rem]">
 			{features.map((f, i) => (
-				<div key={i} className="relative flex flex-col items-center text-center gap-[1.2rem]">
-					<div className="w-[4.8rem] h-[4.8rem] flex items-center justify-center">
-						<svg className="w-[3.2rem] h-[3.2rem] text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+				<div key={i} className="relative flex flex-col items-center text-center gap-[0.5rem] sm:gap-[1.2rem]">
+					<div className="w-[3.2rem] h-[3.2rem] sm:w-[4.8rem] sm:h-[4.8rem] flex items-center justify-center">
+						<svg className="w-[2.2rem] h-[2.2rem] sm:w-[3.2rem] sm:h-[3.2rem] text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
 							{f.icon}
 						</svg>
 					</div>
 					<div>
-						<h4 className="text-text-dark text-[1.6rem] mb-[0.4rem] font-bold font-suisse">{f.title}</h4>
-						<p className="text-[1.4rem] text-text-secondary m-0">{f.desc}</p>
+						<h4 className="text-text-dark text-[1.1rem] sm:text-[1.6rem] mb-[0.2rem] sm:mb-[0.4rem] font-bold font-suisse leading-tight">{f.title}</h4>
+						<p className="text-[0.95rem] sm:text-[1.4rem] text-text-secondary m-0 leading-tight">{f.desc}</p>
 					</div>
-					{i < features.length - 1 && <div className="hidden lg:block absolute left-[-2rem] top-1/2 -translate-y-1/2 w-[1px] h-[6rem] bg-slate-200"></div>}
+					{i < features.length - 1 && <div className="hidden sm:block absolute left-[-1rem] lg:left-[-2rem] top-1/2 -translate-y-1/2 w-[1px] h-[6rem] bg-slate-200"></div>}
 				</div>
 			))}
 		</div>

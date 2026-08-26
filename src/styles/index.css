@@ -33,7 +33,7 @@
 	}
 
 	.quick-service-card {
-		@apply min-w-[260px] bg-white border border-[#e2e8f0] rounded-[12px] p-[2rem] flex flex-row-reverse justify-between items-center transition-all duration-300 cursor-pointer hover:-translate-y-[5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.05)] hover:border-[#cbd5e1];
+		@apply w-[210px] sm:w-[260px] shrink-0 bg-white border border-[#e2e8f0] rounded-[12px] p-[1.2rem] sm:p-[2rem] flex flex-row-reverse justify-between items-center transition-all duration-300 cursor-pointer hover:-translate-y-[5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.05)] hover:border-[#cbd5e1];
 	}
 
 	.payment-method-card {
